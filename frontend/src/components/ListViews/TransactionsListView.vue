@@ -18,7 +18,13 @@
       />
     </ListHeader>
     <ListRows v-slot="{ column, item }" :rows="rows">
-      <ListRowItem :item="item" :align="column.align" />
+      <ListRowItem :item="item" :align="column.align">
+        <template v-if="column.type === 'Datetime'" #default>
+          <Tooltip :text="item.label">
+            <div class="truncate text-base">{{ item.timeAgo }}</div>
+          </Tooltip>
+        </template>
+      </ListRowItem>
     </ListRows>
   </ListView>
   <ListFooter
@@ -31,6 +37,7 @@
 
 <script setup>
 import ListRows from '@/components/ListViews/ListRows.vue'
+import { Tooltip } from 'frappe-ui'
 import {
   ListView,
   ListHeader,

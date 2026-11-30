@@ -152,7 +152,10 @@
             v-model:date-to="tradeDateTo"
             class="mt-4"
           />
-          <TradeSummaryCards class="mt-3" :total-trades="tradesData.total_count" />
+          <TradeSummaryCards
+            class="mt-3"
+            :total-trades="tradesData.total_count"
+          />
           <TransactionsListView
             v-if="tradeRows.length"
             v-model:page-length="tradePageLength"
@@ -425,7 +428,12 @@ const transactionSummary = computed(() => ({
 
 const transactionColumns = [
   { label: __('ID'), key: 'name', width: '10rem' },
-  { label: __('Timestamp'), key: 'timestamp', width: '12rem' },
+  {
+    label: __('Timestamp'),
+    key: 'timestamp',
+    type: 'Datetime',
+    width: '12rem',
+  },
   { label: __('Type'), key: 'type', width: '7rem' },
   { label: __('Amount'), key: 'amount', align: 'right', width: '8rem' },
 ]

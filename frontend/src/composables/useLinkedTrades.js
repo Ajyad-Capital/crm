@@ -53,7 +53,12 @@ export function useLinkedTrades(contactId) {
   )
 
   const columns = [
-    { label: __('Timestamp'), key: 'timestamp', width: '13.5rem' },
+    {
+      label: __('Timestamp'),
+      key: 'timestamp',
+      type: 'Datetime',
+      width: '13.5rem',
+    },
     { label: __('Symbol ID'), key: 'symbol_id', width: '8rem' },
     { label: __('Symbol'), key: 'symbol', width: '6rem' },
     { label: __('Side'), key: 'side', width: '4rem' },
