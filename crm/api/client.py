@@ -5,6 +5,7 @@ from frappe.utils import add_days, cint, flt, get_first_day, getdate, nowdate
 MAX_PAGE_LENGTH = 500
 
 STATUSES = ("Approved", "Rejected", "Pending", "Blocked")
+DOCUMENT_STATUSES = ("Valid", "Expiring Soon", "Expired", "Missing")
 
 # Client check that is ticked once the client has a record of that doctype
 ACTIVITY_FLAGS = {"funded": "CRM Transaction", "traded": "CRM Trade"}
@@ -117,17 +118,30 @@ def get_status_counts(filters: str | dict | None = None):
 	A Status filter is ignored, so the counts of the other statuses stay visible while the list
 	is narrowed to one. get_list applies the client permissions of the current user.
 	"""
-	conditions = [c for c in filters_to_conditions(filters) if c[0] != "status"]
+	return count_by("status", STATUSES, filters)
+
+
+@frappe.whitelist()
+def get_document_status_counts(filters: str | dict | None = None):
+	"""How many clients have each Document Status, among those matching the list view `filters`.
+
+	Like get_status_counts, a Document Status filter is ignored.
+	"""
+	return count_by("document_status", DOCUMENT_STATUSES, filters)
+
+
+def count_by(fieldname, values, filters):
+	conditions = [c for c in filters_to_conditions(filters) if c[0] != fieldname]
 
 	rows = frappe.get_list(
 		"CRM Client",
 		filters=conditions,
-		fields=["status", {"COUNT": "*", "as": "count"}],
-		group_by="status",
+		fields=[fieldname, {"COUNT": "*", "as": "count"}],
+		group_by=fieldname,
 	)
-	counts = {row.status: cint(row.count) for row in rows}
+	counts = {row[fieldname]: cint(row.count) for row in rows}
 
-	return {status: counts.get(status, 0) for status in STATUSES}
+	return {value: counts.get(value, 0) for value in values}
 
 
 @frappe.whitelist()

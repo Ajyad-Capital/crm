@@ -20,6 +20,9 @@
   "id_card_expiry",
   "passport_number",
   "passport_expiry",
+  "document_status",
+  "expiring_documents",
+  "next_expiry",
   "column_break_activity",
   "exit_point",
   "funded",
@@ -121,6 +124,34 @@
    "label": "Passport Expiry"
   },
   {
+   "fieldname": "document_status",
+   "fieldtype": "Select",
+   "label": "Document Status",
+   "options": "\nValid\nExpiring Soon\nExpired\nMissing",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "description": "Worked out from the expiry dates when the client is saved, and again every night"
+  },
+  {
+   "fieldname": "expiring_documents",
+   "fieldtype": "Select",
+   "label": "Expiring Documents",
+   "options": "\nID Card\nPassport\nBoth",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "The documents that are expired or expire within 30 days"
+  },
+  {
+   "fieldname": "next_expiry",
+   "fieldtype": "Date",
+   "label": "Next Expiry",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "The earlier of the ID card and passport expiry dates"
+  },
+  {
    "fieldname": "column_break_activity",
    "fieldtype": "Column Break"
   },
@@ -155,7 +186,7 @@
  "image_field": "image",
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-08 12:00:00.000000",
+ "modified": "2026-12-08 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "FCRM",
  "name": "CRM Client",

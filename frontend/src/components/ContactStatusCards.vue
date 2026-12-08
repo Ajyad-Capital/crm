@@ -12,19 +12,8 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
-
-const props = defineProps({
-  approved: { type: Number, default: 0 },
-  rejected: { type: Number, default: 0 },
-  pending: { type: Number, default: 0 },
-  blocked: { type: Number, default: 0 },
+defineProps({
+  // [{ label, value }], already translated
+  cards: { type: Array, default: () => [] },
 })
-
-const cards = computed(() => [
-  { label: __('Approved'), value: props.approved },
-  { label: __('Rejected'), value: props.rejected },
-  { label: __('Pending'), value: props.pending },
-  { label: __('Blocked'), value: props.blocked },
-])
 </script>

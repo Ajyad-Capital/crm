@@ -219,7 +219,7 @@ def add_default_fields_layout(force=False):
 		},
 		"CRM Client-Side Panel": {
 			"doctype": "CRM Client",
-			"layout": '[{"label": "Details", "name": "details_section", "opened": true, "columns": [{"name": "column_cDt1", "fields": ["client_id", "full_name", "email", "phone", "account_id", "type", "status", "id_card_number", "id_card_expiry", "passport_number", "passport_expiry", "exit_point", "funded", "traded", "created_date"]}]}]',
+			"layout": '[{"label": "Details", "name": "details_section", "opened": true, "columns": [{"name": "column_cDt1", "fields": ["client_id", "full_name", "email", "phone", "account_id", "type", "status", "id_card_number", "id_card_expiry", "passport_number", "passport_expiry", "document_status", "expiring_documents", "next_expiry", "exit_point", "funded", "traded", "created_date"]}]}]',
 		},
 		"CRM Organization-Side Panel": {
 			"doctype": "CRM Organization",
@@ -527,7 +527,7 @@ def add_default_quick_filters():
 		"CRM Lead": ["lead_name", "email", "organization", "status", "source"],
 		"CRM Deal": ["organization", "status", "probability", "email"],
 		"Contact": ["status", "email_id", "phone"],
-		"CRM Client": ["status", "email", "phone", "account_id"],
+		"CRM Client": ["status", "email", "phone", "account_id", "document_status"],
 		"CRM Organization": ["organization_name", "no_of_employees", "territory", "industry"],
 		"CRM Task": ["title", "priority", "assigned_to", "status", "due_date"],
 		"CRM Call Log": ["telephony_medium", "type", "status", "from", "to"],

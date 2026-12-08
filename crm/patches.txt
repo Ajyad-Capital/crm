@@ -44,3 +44,4 @@ crm.patches.v1_0.remove_ajyad_contact_customizations
 crm.patches.v1_0.add_data_import_permissions
 crm.patches.v1_0.update_transaction_views
 crm.patches.v1_0.add_client_id_and_expiry_to_layouts
+crm.patches.v1_0.add_client_document_status
