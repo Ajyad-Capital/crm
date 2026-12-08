@@ -24,7 +24,10 @@
     v-model:updatedPageCount="updatedPageCount"
     doctype="CRM Client"
   />
-  <ContactStatusCards v-if="contacts.data" class="mb-4 mt-3" v-bind="statusCards" />
+  <template v-if="contacts.data">
+    <ContactStatusCards class="mt-3" :cards="statusCards" />
+    <ContactStatusCards class="mb-4 mt-3" :cards="documentStatusCards" />
+  </template>
   <ContactsListView
     v-if="contacts.data && rows.length"
     ref="contactsListView"
@@ -110,14 +113,31 @@ const triggerResize = ref(1)
 const updatedPageCount = ref(20)
 const viewControls = ref(null)
 
-// how many contacts have each Status, among those the list is filtered to
-const statusCounts = reactive({ Approved: 0, Rejected: 0, Pending: 0, Blocked: 0 })
-const statusCards = computed(() => ({
-  approved: statusCounts.Approved,
-  rejected: statusCounts.Rejected,
-  pending: statusCounts.Pending,
-  blocked: statusCounts.Blocked,
-}))
+// how many contacts have each Status and Document Status, among those the list is filtered to
+const statusCounts = reactive({
+  Approved: 0,
+  Rejected: 0,
+  Pending: 0,
+  Blocked: 0,
+})
+const documentStatusCounts = reactive({
+  Valid: 0,
+  'Expiring Soon': 0,
+  Expired: 0,
+  Missing: 0,
+})
+const statusCards = computed(() => [
+  { label: __('Approved'), value: statusCounts.Approved },
+  { label: __('Rejected'), value: statusCounts.Rejected },
+  { label: __('Pending'), value: statusCounts.Pending },
+  { label: __('Blocked'), value: statusCounts.Blocked },
+])
+const documentStatusCards = computed(() => [
+  { label: __('Valid Documents'), value: documentStatusCounts.Valid },
+  { label: __('Expiring Soon'), value: documentStatusCounts['Expiring Soon'] },
+  { label: __('Expired Documents'), value: documentStatusCounts.Expired },
+  { label: __('Missing Documents'), value: documentStatusCounts.Missing },
+])
 
 // the list reloads whenever its filters change, so refresh the counts with it
 let statusRequest = 0
@@ -126,11 +146,15 @@ watch(
   async (data) => {
     if (!data) return
     const request = ++statusRequest
-    const result = await call('crm.api.client.get_status_counts', {
-      filters: contacts.value.params?.filters || {},
-    })
+    const filters = contacts.value.params?.filters || {}
+    const [statuses, documentStatuses] = await Promise.all([
+      call('crm.api.client.get_status_counts', { filters }),
+      call('crm.api.client.get_document_status_counts', { filters }),
+    ])
     // a newer filter change has already asked again; drop this late answer
-    if (request === statusRequest) Object.assign(statusCounts, result)
+    if (request !== statusRequest) return
+    Object.assign(statusCounts, statuses)
+    Object.assign(documentStatusCounts, documentStatuses)
   },
 )
 
