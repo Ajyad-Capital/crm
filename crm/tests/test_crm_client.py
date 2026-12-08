@@ -17,6 +17,18 @@ class TestCRMClient(CRMTestCase):
 		self.assertEqual(str(client.created_date), frappe.utils.nowdate())
 		self.assertTrue(client.name.startswith("CLT-"))
 
+	def test_client_id_shows_the_record_id(self):
+		client = make_client("IdClient")
+		self.assertEqual(client.client_id, client.name)
+		self.assertEqual(frappe.get_doc("CRM Client", client.name).as_dict().client_id, client.name)
+
+	def test_expiry_dates_are_stored(self):
+		client = make_client("ExpiryClient", id_card_expiry="2030-01-31", passport_expiry="2031-06-30")
+		self.assertEqual(
+			frappe.db.get_value("CRM Client", client.name, ["id_card_expiry", "passport_expiry"]),
+			(frappe.utils.getdate("2030-01-31"), frappe.utils.getdate("2031-06-30")),
+		)
+
 	def test_email_and_account_id_are_unique(self):
 		make_client("UniqueOne", email="unique@example.com", account_id="CLI-UNQ")
 		with self.assertRaises(frappe.DuplicateEntryError):

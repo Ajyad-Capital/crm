@@ -11,12 +11,15 @@
   "email",
   "phone",
   "column_break_ids",
+  "client_id",
   "account_id",
   "type",
   "status",
   "section_break_identity",
   "id_card_number",
+  "id_card_expiry",
   "passport_number",
+  "passport_expiry",
   "column_break_activity",
   "exit_point",
   "funded",
@@ -60,6 +63,14 @@
    "fieldtype": "Column Break"
   },
   {
+   "fieldname": "client_id",
+   "fieldtype": "Data",
+   "label": "Client ID",
+   "is_virtual": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
    "fieldname": "account_id",
    "fieldtype": "Data",
    "label": "Account ID",
@@ -95,9 +106,19 @@
    "label": "ID Card Number"
   },
   {
+   "fieldname": "id_card_expiry",
+   "fieldtype": "Date",
+   "label": "ID Card Expiry"
+  },
+  {
    "fieldname": "passport_number",
    "fieldtype": "Data",
    "label": "Passport Number"
+  },
+  {
+   "fieldname": "passport_expiry",
+   "fieldtype": "Date",
+   "label": "Passport Expiry"
   },
   {
    "fieldname": "column_break_activity",
@@ -134,7 +155,7 @@
  "image_field": "image",
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-11-10 09:00:00.000000",
+ "modified": "2026-12-08 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "FCRM",
  "name": "CRM Client",
