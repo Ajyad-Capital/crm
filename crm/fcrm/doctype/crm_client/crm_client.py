@@ -18,19 +18,27 @@ class CRMClient(Document):
 		from frappe.types import DF
 
 		account_id: DF.Data | None
+		client_id: DF.Data | None
 		created_date: DF.Date | None
 		email: DF.Data | None
 		exit_point: DF.Data | None
 		full_name: DF.Data
 		funded: DF.Check
+		id_card_expiry: DF.Date | None
 		id_card_number: DF.Data | None
 		image: DF.AttachImage | None
+		passport_expiry: DF.Date | None
 		passport_number: DF.Data | None
 		phone: DF.Data | None
 		status: DF.Literal["", "Approved", "Rejected", "Pending", "Blocked"]
 		traded: DF.Check
 		type: DF.Literal["", "Employee", "Client"]
 	# end: auto-generated types
+
+	@property
+	def client_id(self):
+		"""The auto-generated record ID (CLT-#####), as a field so layouts can show it."""
+		return self.name
 
 	@staticmethod
 	def default_list_data():

@@ -180,7 +180,7 @@ def add_default_fields_layout(force=False):
 		},
 		"CRM Client-Quick Entry": {
 			"doctype": "CRM Client",
-			"layout": '[{"name": "full_name_section", "columns": [{"name": "column_cFn1", "fields": ["full_name"]}]}, {"name": "email_phone_section", "hideBorder": true, "columns": [{"name": "column_cEm1", "fields": ["email"]}, {"name": "column_cPh1", "fields": ["phone"]}]}, {"name": "account_type_section", "hideBorder": true, "columns": [{"name": "column_cAc1", "fields": ["account_id"]}, {"name": "column_cTy1", "fields": ["type"]}]}, {"name": "identity_section", "hideBorder": true, "columns": [{"name": "column_cId1", "fields": ["id_card_number"]}, {"name": "column_cPp1", "fields": ["passport_number"]}]}, {"name": "status_exit_section", "hideBorder": true, "columns": [{"name": "column_cSt1", "fields": ["status"]}, {"name": "column_cEx1", "fields": ["exit_point"]}]}, {"name": "funded_traded_section", "hideBorder": true, "columns": [{"name": "column_cFu1", "fields": ["funded"]}, {"name": "column_cTr1", "fields": ["traded"]}]}]',
+			"layout": '[{"name": "full_name_section", "columns": [{"name": "column_cFn1", "fields": ["full_name"]}]}, {"name": "email_phone_section", "hideBorder": true, "columns": [{"name": "column_cEm1", "fields": ["email"]}, {"name": "column_cPh1", "fields": ["phone"]}]}, {"name": "account_type_section", "hideBorder": true, "columns": [{"name": "column_cAc1", "fields": ["account_id"]}, {"name": "column_cTy1", "fields": ["type"]}]}, {"name": "identity_section", "hideBorder": true, "columns": [{"name": "column_cId1", "fields": ["id_card_number", "id_card_expiry"]}, {"name": "column_cPp1", "fields": ["passport_number", "passport_expiry"]}]}, {"name": "status_exit_section", "hideBorder": true, "columns": [{"name": "column_cSt1", "fields": ["status"]}, {"name": "column_cEx1", "fields": ["exit_point"]}]}, {"name": "funded_traded_section", "hideBorder": true, "columns": [{"name": "column_cFu1", "fields": ["funded"]}, {"name": "column_cTr1", "fields": ["traded"]}]}]',
 		},
 		"CRM Organization-Quick Entry": {
 			"doctype": "CRM Organization",
@@ -219,7 +219,7 @@ def add_default_fields_layout(force=False):
 		},
 		"CRM Client-Side Panel": {
 			"doctype": "CRM Client",
-			"layout": '[{"label": "Details", "name": "details_section", "opened": true, "columns": [{"name": "column_cDt1", "fields": ["full_name", "email", "phone", "account_id", "type", "status", "id_card_number", "passport_number", "exit_point", "funded", "traded", "created_date"]}]}]',
+			"layout": '[{"label": "Details", "name": "details_section", "opened": true, "columns": [{"name": "column_cDt1", "fields": ["client_id", "full_name", "email", "phone", "account_id", "type", "status", "id_card_number", "id_card_expiry", "passport_number", "passport_expiry", "exit_point", "funded", "traded", "created_date"]}]}]',
 		},
 		"CRM Organization-Side Panel": {
 			"doctype": "CRM Organization",
