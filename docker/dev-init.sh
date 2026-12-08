@@ -50,6 +50,8 @@ bench --site $SITE list-apps | grep -qx crm || bench --site $SITE install-app cr
 bench --site $SITE set-config developer_mode 1
 bench --site $SITE set-config mute_emails 1
 bench --site $SITE set-config server_script_enabled 1
+# Vite boots with a POST that carries no CSRF token, so full reloads on :8080 fail without this
+bench --site $SITE set-config allowed_referrers '["http://crm.localhost:8080"]' --parse
 bench --site $SITE clear-cache
 bench use $SITE
 
