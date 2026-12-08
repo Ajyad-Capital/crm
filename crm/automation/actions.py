@@ -18,6 +18,7 @@ from frappe.automation_engine.actions.base import (
 	render_value,
 )
 from frappe.automation_engine.actions.core import resolve_recipients
+from frappe.utils.user import get_users_with_role
 
 from crm.automation.scoring import adjust_lead_score, set_lead_temperature, temperature_options
 from crm.fcrm.doctype.crm_lead.crm_lead import convert_to_deal, existing_deal
@@ -197,9 +198,9 @@ class ConvertLeadToDeal(AutomationAction):
 
 class SendEmailToRecord(AutomationAction):
 	action_type = "SendCRMEmail"
-	label = "Email the Lead or Deal"
+	label = "Email the Lead, Deal or Client"
 	description = "Send an email to the record's own address."
-	applicable_doctypes: ClassVar[list] = ["CRM Lead", "CRM Deal"]
+	applicable_doctypes: ClassVar[list] = ["CRM Lead", "CRM Deal", "CRM Client"]
 	output_schema: ClassVar[dict] = {"communication": {"doctype": "Communication"}}
 	params_schema: ClassVar[list] = [
 		{
@@ -267,15 +268,21 @@ class SendCRMNotification(AutomationAction):
 	action_type = "SendCRMNotification"
 	label = "Notify in CRM"
 	description = "Send an in-app notification to CRM's notification bell."
-	applicable_doctypes: ClassVar[list] = ["CRM Lead", "CRM Deal"]
+	applicable_doctypes: ClassVar[list] = ["CRM Lead", "CRM Deal", "CRM Client"]
 	params_schema: ClassVar[list] = [
 		{
 			"fieldname": "recipients",
 			"label": "Recipients",
 			"fieldtype": "JSON",
-			"reqd": 1,
 			"control": USER_CONTROL,
 			"options_source": "notification_recipients",
+		},
+		{
+			"fieldname": "role",
+			"label": "Users with Role",
+			"fieldtype": "Link",
+			"options": "Role",
+			"description": "Also notify every enabled user who has this role.",
 		},
 		{
 			"fieldname": "notification_text",
@@ -295,14 +302,18 @@ class SendCRMNotification(AutomationAction):
 
 	def validate(self, params, doctype):
 		require_doctype(doctype, self.applicable_doctypes, self.label)
-		if not as_list(params.get("recipients")):
-			raise AutomationParamError(_("At least one recipient is required"), fieldname="recipients")
+		if not (as_list(params.get("recipients")) or params.get("role")):
+			raise AutomationParamError(_("Pick recipients or a role"), fieldname="recipients")
+		if params.get("role") and not frappe.db.exists("Role", params["role"]):
+			raise AutomationParamError(_("Unknown Role"), fieldname="role")
 		if not params.get("notification_text"):
 			raise AutomationParamError(_("Write the notification text"), fieldname="notification_text")
 
 	def execute(self, doc, params, context):
 		require_doctype(doc and doc.doctype, self.applicable_doctypes, self.label)
 		recipients = resolve_recipients(as_list(params.get("recipients")), doc)
+		if params.get("role"):
+			recipients = list(dict.fromkeys(recipients + get_users_with_role(params["role"])))
 		if not recipients:
 			return _("No recipients to notify")
 		text = render_value(params.get("notification_text") or "", doc, context)

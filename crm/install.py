@@ -38,8 +38,20 @@ def after_install(force=False):
 	create_assignment_rule_custom_fields()
 	add_assignment_rule_property_setters()
 	add_data_import_permissions()
+	add_documents_follow_up_role()
 	seed_default_rules_and_mappings()
 	frappe.db.commit()  # persist seeded defaults, also run from restore_defaults  # nosemgrep
+
+
+# Users with this role get the alert when a client's documents are still missing after the reminders
+DOCUMENTS_FOLLOW_UP_ROLE = "Documents Follow-up"
+
+
+def add_documents_follow_up_role():
+	if not frappe.db.exists("Role", DOCUMENTS_FOLLOW_UP_ROLE):
+		frappe.get_doc({"doctype": "Role", "role_name": DOCUMENTS_FOLLOW_UP_ROLE, "desk_access": 0}).insert(
+			ignore_permissions=True
+		)
 
 
 def add_default_lead_statuses():
@@ -219,7 +231,7 @@ def add_default_fields_layout(force=False):
 		},
 		"CRM Client-Side Panel": {
 			"doctype": "CRM Client",
-			"layout": '[{"label": "Details", "name": "details_section", "opened": true, "columns": [{"name": "column_cDt1", "fields": ["client_id", "full_name", "email", "phone", "account_id", "type", "status", "id_card_number", "id_card_expiry", "passport_number", "passport_expiry", "document_status", "expiring_documents", "next_expiry", "exit_point", "funded", "traded", "created_date"]}]}]',
+			"layout": '[{"label": "Details", "name": "details_section", "opened": true, "columns": [{"name": "column_cDt1", "fields": ["client_id", "full_name", "email", "phone", "account_id", "type", "status", "id_card_number", "id_card_expiry", "passport_number", "passport_expiry", "document_status", "expiring_documents", "next_expiry", "reminders_done_for", "exit_point", "funded", "traded", "created_date"]}]}]',
 		},
 		"CRM Organization-Side Panel": {
 			"doctype": "CRM Organization",
