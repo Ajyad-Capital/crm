@@ -1,6 +1,9 @@
 import frappe
 from frappe.query_builder import Order
 
+# The page a notification opens, by the doctype it is about; anything else opens as a lead
+REFERENCE_TYPES = {"CRM Lead": "lead", "CRM Deal": "deal", "CRM Client": "contact"}
+
 
 @frappe.whitelist()
 def get_notifications():
@@ -29,9 +32,9 @@ def get_notifications():
 				"notification_text": notification.notification_text,
 				"notification_type_doctype": notification.notification_type_doctype,
 				"notification_type_doc": notification.notification_type_doc,
-				"reference_doctype": ("deal" if notification.reference_doctype == "CRM Deal" else "lead"),
+				"reference_doctype": REFERENCE_TYPES.get(notification.reference_doctype, "lead"),
 				"reference_name": notification.reference_name,
-				"route_name": ("Deal" if notification.reference_doctype == "CRM Deal" else "Lead"),
+				"route_name": REFERENCE_TYPES.get(notification.reference_doctype, "lead").title(),
 			}
 		)
 

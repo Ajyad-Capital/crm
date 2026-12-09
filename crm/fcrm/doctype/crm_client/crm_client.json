@@ -23,6 +23,7 @@
   "document_status",
   "expiring_documents",
   "next_expiry",
+  "reminders_done_for",
   "column_break_activity",
   "exit_point",
   "funded",
@@ -152,6 +153,14 @@
    "description": "The earlier of the ID card and passport expiry dates"
   },
   {
+   "fieldname": "reminders_done_for",
+   "fieldtype": "Data",
+   "label": "Reminders Done For",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "The expiring documents and expiry date the reminder emails were completed for, set by the reminder automation"
+  },
+  {
    "fieldname": "column_break_activity",
    "fieldtype": "Column Break"
   },
@@ -186,7 +195,7 @@
  "image_field": "image",
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-08 15:00:00.000000",
+ "modified": "2026-12-08 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "FCRM",
  "name": "CRM Client",

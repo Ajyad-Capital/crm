@@ -38,6 +38,7 @@ class CRMClient(Document):
 		passport_expiry: DF.Date | None
 		passport_number: DF.Data | None
 		phone: DF.Data | None
+		reminders_done_for: DF.Data | None
 		status: DF.Literal["", "Approved", "Rejected", "Pending", "Blocked"]
 		traded: DF.Check
 		type: DF.Literal["", "Employee", "Client"]
