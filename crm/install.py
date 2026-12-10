@@ -39,6 +39,7 @@ def after_install(force=False):
 	add_assignment_rule_property_setters()
 	add_data_import_permissions()
 	add_documents_follow_up_role()
+	add_document_reminder_flow()
 	seed_default_rules_and_mappings()
 	frappe.db.commit()  # persist seeded defaults, also run from restore_defaults  # nosemgrep
 
@@ -52,6 +53,13 @@ def add_documents_follow_up_role():
 		frappe.get_doc({"doctype": "Role", "role_name": DOCUMENTS_FOLLOW_UP_ROLE, "desk_access": 0}).insert(
 			ignore_permissions=True
 		)
+
+
+def add_document_reminder_flow():
+	# imported here: document_reminders imports this module
+	from crm.automation.document_reminders import setup_default_reminder_flow
+
+	setup_default_reminder_flow()
 
 
 def add_default_lead_statuses():
