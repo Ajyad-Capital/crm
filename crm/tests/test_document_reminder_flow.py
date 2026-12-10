@@ -6,13 +6,7 @@ import json
 import frappe
 from frappe.automation_engine.dispatch import matches_rule
 
-from crm.automation.document_reminders import (
-	DEFAULT_TEMPLATES,
-	DONE_FOR_TEMPLATE,
-	FLOW_TITLE,
-	create_reminder_flow,
-	setup_default_reminder_flow,
-)
+from crm.automation.document_reminders import DONE_FOR_TEMPLATE, create_reminder_flow
 from crm.tests import CRMTestCase
 
 TEMPLATES = {
@@ -119,32 +113,3 @@ class TestDocumentReminderFlow(CRMTestCase):
 		create_flow(title="Reminder Flow Test Twice")
 		with self.assertRaises(frappe.ValidationError):
 			create_flow(title="Reminder Flow Test Twice")
-
-
-class TestDefaultReminderFlow(CRMTestCase):
-	def setUp(self):
-		# start from a site that has neither, as before the patch; rolled back after the test
-		for name in frappe.get_all("Automation Flow", filters={"title": FLOW_TITLE}, pluck="name"):
-			frappe.delete_doc("Automation Flow", name, force=True, ignore_permissions=True)
-		for name, _documents in DEFAULT_TEMPLATES.values():
-			frappe.delete_doc_if_exists("Email Template", name, force=True)
-
-	def test_sets_up_draft_templates_and_a_disabled_flow_for_employees(self):
-		flow = frappe.get_doc("Automation Flow", setup_default_reminder_flow())
-
-		templates = [name for name, _documents in DEFAULT_TEMPLATES.values()]
-		for template in templates:
-			self.assertTrue(frappe.db.get_value("Email Template", template, "subject").startswith("[DRAFT]"))
-		used = [json.loads(step.params).get("email_template") for step in flow.actions[:3]]
-		self.assertEqual(used, templates)
-		self.assertEqual(flow.enabled, 0)
-		self.assertIn(["type", "in", ["Employee"]], json.loads(flow.filters))
-
-	def test_leaves_an_existing_flow_and_edited_templates_alone(self):
-		setup_default_reminder_flow()
-		template = DEFAULT_TEMPLATES["Passport"][0]
-		frappe.db.set_value("Email Template", template, "subject", "Edited on the site")
-
-		self.assertIsNone(setup_default_reminder_flow())
-		self.assertEqual(frappe.db.count("Automation Flow", {"title": FLOW_TITLE}), 1)
-		self.assertEqual(frappe.db.get_value("Email Template", template, "subject"), "Edited on the site")

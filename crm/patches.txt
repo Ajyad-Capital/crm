@@ -46,4 +46,3 @@ crm.patches.v1_0.update_transaction_views
 crm.patches.v1_0.add_client_id_and_expiry_to_layouts
 crm.patches.v1_0.add_client_document_status
 crm.patches.v1_0.add_client_document_reminders
-crm.patches.v1_0.add_document_reminder_flow

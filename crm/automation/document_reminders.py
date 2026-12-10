@@ -3,9 +3,7 @@
 
 """Set up the Automation Flow that emails CRM Clients whose documents have expired.
 
-The flow is site data, not code. `bench migrate` sets it up once per site through a patch
-(`setup_default_reminder_flow`), with draft email templates and limited to Employees. It can also be
-created by hand, e.g. with other templates or scope:
+The flow is site data, not code, so each site gets it by running, once per site:
 
 	bench --site <site> execute crm.automation.document_reminders.create_reminder_flow --kwargs "{
 		'id_card_template': '<Email Template>',
@@ -13,7 +11,7 @@ created by hand, e.g. with other templates or scope:
 		'both_template': '<Email Template>',
 	}"
 
-Either way it is created disabled; review the templates and filters, then switch it on from Settings > Workflow Automations once the templates, the
+It is created disabled; switch it on from Settings > Workflow Automations once the templates, the
 outgoing mailbox and the Documents Follow-up role are ready.
 
 On each run of the schedule, every Expired client with an email that has not finished a sequence
@@ -44,51 +42,6 @@ ALERT_TEXT = (
 	"{{{{ doc.full_name }}}} ({{{{ doc.name }}}}): no updated {{{{ doc.expiring_documents }}}} after "
 	"{reminders} reminders - please call"
 )
-
-# The templates set up with the default flow: name and the documents they ask for. Draft wording and
-# links, to be replaced in Email Template before the flow is switched on.
-DEFAULT_TEMPLATES = {
-	"ID Card": ("Document Reminder - ID Card", "ID card"),
-	"Passport": ("Document Reminder - Passport", "passport"),
-	"Both": ("Document Reminder - ID Card and Passport", "ID card and passport"),
-}
-DEFAULT_CLIENT_TYPES = ["Employee"]
-
-
-def setup_default_reminder_flow():
-	"""Create the draft email templates and the reminder flow (disabled), unless they exist.
-
-	Existing templates and an existing flow are left as they are, so edits made on the site are kept.
-	"""
-	for name, documents in DEFAULT_TEMPLATES.values():
-		if not frappe.db.exists("Email Template", name):
-			frappe.get_doc(get_default_template(name, documents)).insert(ignore_permissions=True)
-
-	if frappe.db.exists("Automation Flow", {"title": FLOW_TITLE}):
-		return None
-
-	return create_reminder_flow(
-		*(name for name, _documents in DEFAULT_TEMPLATES.values()),
-		client_types=DEFAULT_CLIENT_TYPES,
-	)
-
-
-def get_default_template(name, documents):
-	slug = documents.replace(" ", "-").lower()
-	return {
-		"doctype": "Email Template",
-		"name": name,
-		"subject": f"[DRAFT] Please update your {documents}",
-		"use_html": 1,
-		"response_html": (
-			"<p>[DRAFT - replace this wording and the link below before switching on the reminders]</p>"
-			"<p>Dear {{ doc.full_name }},</p>"
-			f"<p>Our records show that your {documents} on file has expired. Please share the updated "
-			f'document using this link: <a href="https://example.com/journey/{slug}">'
-			f"https://example.com/journey/{slug}</a></p>"
-			"<p>Thank you,<br>Ajyad Capital</p>"
-		),
-	}
 
 
 def create_reminder_flow(
