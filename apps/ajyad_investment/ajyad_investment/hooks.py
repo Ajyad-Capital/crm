@@ -14,14 +14,38 @@ fixtures = [
 	"Client Document Type",
 ]
 
+after_install = "ajyad_investment.install.after_install"
+
+_OC = "ajyad_investment.organization_contacts"
+_RULES = "ajyad_investment.client_rules"
+
 doc_events = {
 	"CRM Organization": {
-		"validate": "ajyad_investment.organization_contacts.validate_organization",
-		"on_update": "ajyad_investment.organization_contacts.sync_company_name_from_organization",
-		"after_rename": "ajyad_investment.organization_contacts.rename_company_name",
+		"validate": [
+			f"{_OC}.validate_organization",
+			f"{_RULES}.validate_organization_keeps_clients_complete",
+		],
+		"on_update": [
+			f"{_OC}.sync_company_name_from_organization",
+			f"{_RULES}.update_names_for_organization",
+		],
+		"after_rename": [
+			f"{_OC}.rename_company_name",
+			f"{_RULES}.update_names_for_organization",
+		],
 	},
 	"Contact": {
-		"on_update": "ajyad_investment.organization_contacts.sync_organization_from_contact",
+		"on_update": [
+			f"{_OC}.sync_organization_from_contact",
+			f"{_RULES}.update_names_for_contact",
+		],
+	},
+	"CRM Deal": {
+		"validate": f"{_RULES}.validate_client",
+	},
+	"CRM Lead": {
+		"before_validate": f"{_RULES}.fill_prospect_standard_fields",
+		"validate": f"{_RULES}.validate_prospect",
 	},
 }
 
