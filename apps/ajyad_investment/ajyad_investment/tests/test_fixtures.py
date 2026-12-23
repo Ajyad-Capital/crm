@@ -59,3 +59,6 @@ class TestFixtures(IntegrationTestCase):
 	def test_change_tracking_is_on(self):
 		for doctype in ("Contact", "CRM Organization", "Address", "Client Document", "Client Bank"):
 			self.assertTrue(frappe.get_meta(doctype).track_changes, doctype)
+
+	def test_compliance_role_is_shipped(self):
+		self.assertTrue(frappe.db.exists("Role", "Compliance"))

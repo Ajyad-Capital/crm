@@ -1,0 +1,123 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "bank",
+  "bank_name",
+  "iban",
+  "currency",
+  "is_primary",
+  "column_break_verification",
+  "is_verified",
+  "verification_method",
+  "verification_date",
+  "verified_by",
+  "shared_iban_section",
+  "allow_shared_iban",
+  "shared_iban_allowed_by"
+ ],
+ "fields": [
+  {
+   "fieldname": "bank",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Bank",
+   "options": "Client Bank",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "bank.bank_name",
+   "fieldname": "bank_name",
+   "fieldtype": "Data",
+   "label": "Bank Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "iban",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "IBAN",
+   "reqd": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_primary",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Primary"
+  },
+  {
+   "fieldname": "column_break_verification",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_verified",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Verified"
+  },
+  {
+   "depends_on": "is_verified",
+   "fieldname": "verification_method",
+   "fieldtype": "Select",
+   "label": "Verification Method",
+   "options": "\nCall-back\nBank confirmation letter\nBank statement\nOther"
+  },
+  {
+   "depends_on": "is_verified",
+   "fieldname": "verification_date",
+   "fieldtype": "Date",
+   "label": "Verification Date"
+  },
+  {
+   "depends_on": "is_verified",
+   "fieldname": "verified_by",
+   "fieldtype": "Link",
+   "label": "Verified By",
+   "options": "User"
+  },
+  {
+   "fieldname": "shared_iban_section",
+   "fieldtype": "Section Break",
+   "label": "Shared IBAN"
+  },
+  {
+   "default": "0",
+   "description": "Only Compliance may allow an IBAN that another client also uses.",
+   "fieldname": "allow_shared_iban",
+   "fieldtype": "Check",
+   "label": "Shared IBAN Allowed"
+  },
+  {
+   "fieldname": "shared_iban_allowed_by",
+   "fieldtype": "Link",
+   "label": "Allowed By",
+   "options": "User",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-23 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Ajyad Investment",
+ "name": "Client Bank Account",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
