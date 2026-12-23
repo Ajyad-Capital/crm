@@ -1,0 +1,152 @@
+[
+ {
+  "doctype": "Client Document Type",
+  "name": "Passport",
+  "document_type": "Passport",
+  "applies_to": "Person",
+  "is_mandatory": 0,
+  "has_number": 1,
+  "has_expiry": 1,
+  "modified": "2026-12-23 10:00:00.000000"
+ },
+ {
+  "doctype": "Client Document Type",
+  "name": "National ID (CPR)",
+  "document_type": "National ID (CPR)",
+  "applies_to": "Person",
+  "is_mandatory": 0,
+  "has_number": 1,
+  "has_expiry": 1,
+  "modified": "2026-12-23 10:00:00.000000"
+ },
+ {
+  "doctype": "Client Document Type",
+  "name": "Proof of Address",
+  "document_type": "Proof of Address",
+  "applies_to": "Person",
+  "is_mandatory": 0,
+  "has_number": 0,
+  "has_expiry": 0,
+  "modified": "2026-12-23 10:00:00.000000"
+ },
+ {
+  "doctype": "Client Document Type",
+  "name": "Source of Wealth Evidence",
+  "document_type": "Source of Wealth Evidence",
+  "applies_to": "Person",
+  "is_mandatory": 0,
+  "has_number": 0,
+  "has_expiry": 0,
+  "modified": "2026-12-23 10:00:00.000000"
+ },
+ {
+  "doctype": "Client Document Type",
+  "name": "CR Certificate",
+  "document_type": "CR Certificate",
+  "applies_to": "Company",
+  "is_mandatory": 0,
+  "has_number": 1,
+  "has_expiry": 1,
+  "modified": "2026-12-23 10:00:00.000000"
+ },
+ {
+  "doctype": "Client Document Type",
+  "name": "Memorandum and Articles",
+  "document_type": "Memorandum and Articles",
+  "applies_to": "Company",
+  "is_mandatory": 0,
+  "has_number": 0,
+  "has_expiry": 0,
+  "modified": "2026-12-23 10:00:00.000000"
+ },
+ {
+  "doctype": "Client Document Type",
+  "name": "Board Resolution",
+  "document_type": "Board Resolution",
+  "applies_to": "Company",
+  "is_mandatory": 0,
+  "has_number": 0,
+  "has_expiry": 0,
+  "modified": "2026-12-23 10:00:00.000000"
+ },
+ {
+  "doctype": "Client Document Type",
+  "name": "Shareholder Register / UBO Declaration",
+  "document_type": "Shareholder Register / UBO Declaration",
+  "applies_to": "Company",
+  "is_mandatory": 0,
+  "has_number": 0,
+  "has_expiry": 0,
+  "modified": "2026-12-23 10:00:00.000000"
+ },
+ {
+  "doctype": "Client Document Type",
+  "name": "Authorised Signatory List",
+  "document_type": "Authorised Signatory List",
+  "applies_to": "Company",
+  "is_mandatory": 0,
+  "has_number": 0,
+  "has_expiry": 0,
+  "modified": "2026-12-23 10:00:00.000000"
+ },
+ {
+  "doctype": "Client Document Type",
+  "name": "Audited Financial Statements",
+  "document_type": "Audited Financial Statements",
+  "applies_to": "Company",
+  "is_mandatory": 0,
+  "has_number": 0,
+  "has_expiry": 0,
+  "modified": "2026-12-23 10:00:00.000000"
+ },
+ {
+  "doctype": "Client Document Type",
+  "name": "Subscription Agreement",
+  "document_type": "Subscription Agreement",
+  "applies_to": "Subscription",
+  "is_mandatory": 0,
+  "has_number": 0,
+  "has_expiry": 0,
+  "modified": "2026-12-23 10:00:00.000000"
+ },
+ {
+  "doctype": "Client Document Type",
+  "name": "Bank Letter / IBAN Certificate",
+  "document_type": "Bank Letter / IBAN Certificate",
+  "applies_to": "All",
+  "is_mandatory": 0,
+  "has_number": 0,
+  "has_expiry": 0,
+  "modified": "2026-12-23 10:00:00.000000"
+ },
+ {
+  "doctype": "Client Document Type",
+  "name": "FATCA / CRS Form",
+  "document_type": "FATCA / CRS Form",
+  "applies_to": "All",
+  "is_mandatory": 0,
+  "has_number": 0,
+  "has_expiry": 0,
+  "modified": "2026-12-23 10:00:00.000000"
+ },
+ {
+  "doctype": "Client Document Type",
+  "name": "Investor Questionnaire",
+  "document_type": "Investor Questionnaire",
+  "applies_to": "All",
+  "is_mandatory": 0,
+  "has_number": 0,
+  "has_expiry": 0,
+  "modified": "2026-12-23 10:00:00.000000"
+ },
+ {
+  "doctype": "Client Document Type",
+  "name": "Client Declaration and Data Consent",
+  "document_type": "Client Declaration and Data Consent",
+  "applies_to": "All",
+  "is_mandatory": 0,
+  "has_number": 0,
+  "has_expiry": 0,
+  "modified": "2026-12-23 10:00:00.000000"
+ }
+]
