@@ -40,6 +40,7 @@ services:
       - bench:/home/frappe/frappe-bench
       # your code, live
       - ..:/home/frappe/frappe-bench/apps/crm
+      - ../apps/ajyad_investment:/home/frappe/frappe-bench/apps/ajyad_investment
       # Linux node_modules must not live on the macOS bind mount
       - crm-node-modules:/home/frappe/frappe-bench/apps/crm/node_modules
       - crm-frontend-node-modules:/home/frappe/frappe-bench/apps/crm/frontend/node_modules

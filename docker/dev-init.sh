@@ -29,6 +29,8 @@ echo 'vite: cd apps/crm/frontend && yarn dev --host 0.0.0.0 --port 8080' >> Proc
 # Register the bind-mounted CRM checkout as an app
 ./env/bin/pip install -q -e apps/crm
 grep -qx crm sites/apps.txt || printf '\ncrm\n' >> sites/apps.txt
+./env/bin/pip install -q -e apps/ajyad_investment
+grep -qx ajyad_investment sites/apps.txt || printf '\najyad_investment\n' >> sites/apps.txt
 
 # CRM's frontend links ../../whatsapp/ui and ../../frappe/ui
 [ -d apps/whatsapp ] || bench get-app whatsapp --branch main
@@ -54,5 +56,20 @@ bench --site $SITE set-config server_script_enabled 1
 bench --site $SITE set-config allowed_referrers '["http://crm.localhost:8080"]' --parse
 bench --site $SITE clear-cache
 bench use $SITE
+
+# ajyad_investment is installed only on a separate site that holds dummy data, never on $SITE
+TEST_SITE=ajyad-test.localhost
+if [ ! -d "sites/$TEST_SITE" ]; then
+    bench new-site $TEST_SITE \
+        --mariadb-root-password 123 \
+        --admin-password admin \
+        --no-mariadb-socket
+fi
+bench --site $TEST_SITE list-apps | grep -qx crm || bench --site $TEST_SITE install-app crm
+bench --site $TEST_SITE list-apps | grep -qx ajyad_investment || bench --site $TEST_SITE install-app ajyad_investment
+bench --site $TEST_SITE set-config developer_mode 1
+bench --site $TEST_SITE set-config mute_emails 1
+bench --site $TEST_SITE set-config allow_tests true
+bench --site $TEST_SITE migrate
 
 bench start
