@@ -109,7 +109,7 @@ Principles:
 | contacts (standard) **[VERIFIED]** | Table: CRM Contacts | Account owners. Individual and Joint only |
 | organization (standard) **[VERIFIED]** | Link CRM Organization | Corporate, Trust and Endowment only |
 | lead (standard) **[VERIFIED]** | Link CRM Lead | The Prospect it came from |
-| status (standard) | Link CRM Deal Status | Exactly four: Active, Dormant, Suspended, Closed. They replace the default deal statuses **[DECIDED]**. Status types: Active and Closed are Won, Dormant and Suspended are On Hold; none is Lost **[ASSUMED]** |
+| status (standard) | Link CRM Deal Status | Exactly four: Active, Dormant, Suspended, Closed. They replace the default deal statuses **[DECIDED]**. Status types: Active is Open (a new deal takes the first Open status), Dormant and Suspended are On Hold, Closed is Won (moving to Won records closed_date); none is Lost, which would demand a lost reason **[ASSUMED]** |
 | deal_owner (standard) | Link User | Label: Relationship Manager |
 | client_services_officer | Link User | |
 | source (standard) | Link CRM Lead Source | Lead source or referred by |
@@ -623,7 +623,7 @@ Build the default, and make each one easy to change.
 | 6 | Does Ajyad accept joint clients? | Yes; none exist today |
 | 7 | The first quarter ends 6 August and the second starts 7 August, so one day earns nothing. Is that intended? | Yes, follow the past sheets |
 | 8 | Is "Maturity / Exit Date" a product date or a client date? | Active: product. Otherwise: subscription |
-| 9 | Which client statuses apply? | **Answered:** Active, Dormant, Suspended, Closed **[DECIDED]**. Open part: their status types (Active and Closed as Won, Dormant and Suspended as On Hold) |
+| 9 | Which client statuses apply? | **Answered:** Active, Dormant, Suspended, Closed **[DECIDED]**. Open part: their status types (Active as Open, Dormant and Suspended as On Hold, Closed as Won) |
 | 10 | Which documents are required for signatories, directors and UBOs? | Show as a warning until Compliance confirms |
 | 11 | Who may see restricted fields, ID numbers and IBANs? | System Manager and Compliance |
 | 12 | Can a company be a shareholder of a corporate client? | Not supported; people only |

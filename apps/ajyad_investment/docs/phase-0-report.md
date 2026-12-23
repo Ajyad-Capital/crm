@@ -12,20 +12,9 @@ These findings override the build spec where they differ.
 | 3 | Address city and country | Mandatory. An import row without them is an error and rolls back the import. |
 | 4 | CRM Product | Investment Product stays a separate DocType. The standard Products tab is hidden on Clients and Prospects. |
 
-### Status types (assumed, easy to change)
+### Status types
 
-Each CRM Deal Status has a type. Only the type **Lost** changes behaviour: it requires a lost
-reason. The `closed_date` field is set only for a status literally named "Won", so none of the
-four statuses touch it.
-
-| Status | Type |
-| --- | --- |
-| Active | Won |
-| Dormant | On Hold |
-| Suspended | On Hold |
-| Closed | Won |
-
-None of them uses Lost, so no client ever asks for a lost reason.
+Revised in phase 2; see [phase-2-notes.md](phase-2-notes.md).
 
 ## Field names in the installed code
 

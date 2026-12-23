@@ -34,3 +34,4 @@ docker compose -p crm-investments -f docker/docker-compose.dev.yml exec frappe \
 - [Phase 0 report](docs/phase-0-report.md): the installed CRM's real field names, the
   conversion function, and the owner's decisions so far.
 - [Phase 1 notes](docs/phase-1-notes.md): what phase 1 built and the choices to confirm.
+- [Phase 2 notes](docs/phase-2-notes.md): client rules, statuses and the choices to confirm.
