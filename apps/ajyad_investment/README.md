@@ -29,5 +29,7 @@ docker compose -p crm-investments -f docker/docker-compose.dev.yml exec frappe \
 
 ## Docs
 
+- [Build specification](docs/CRM_BUILD_SPEC.md): the source of truth, with the owner's
+  answers applied.
 - [Phase 0 report](docs/phase-0-report.md): the installed CRM's real field names, the
   conversion function, and the owner's decisions so far.
