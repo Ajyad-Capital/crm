@@ -1,0 +1,80 @@
+name: Ajyad Investment
+
+on:
+    pull_request:
+        paths:
+            - "apps/ajyad_investment/**"
+            - "crm/**/*.py"
+            - "crm/**/*.json"
+            - ".github/workflows/ajyad-investment-tests.yml"
+    push:
+        branches:
+            - investments-production
+        paths:
+            - "apps/ajyad_investment/**"
+            - ".github/workflows/ajyad-investment-tests.yml"
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    test:
+        name: Server tests
+        runs-on: ubuntu-latest
+        timeout-minutes: 45
+
+        services:
+            mariadb:
+                image: mariadb:10.6
+                env:
+                    MYSQL_ROOT_PASSWORD: root
+                ports:
+                    - 3306:3306
+                options: --health-cmd="mysqladmin ping" --health-interval=5s --health-timeout=2s --health-retries=5
+
+        steps:
+            - name: Clone
+              uses: actions/checkout@v6
+
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.14"
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: "24"
+
+            - name: Install system packages
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install -y redis-server mariadb-client libmariadb-dev
+                  npm install -g yarn
+                  pip install frappe-bench
+                  echo "127.0.0.1 test_site" | sudo tee -a /etc/hosts
+                  printf '[client]\nskip-ssl\n' > ~/.my.cnf
+
+            - name: Set up bench and site
+              working-directory: /home/runner
+              env:
+                  BENCH_USE_UV: "1"
+                  YARN_IGNORE_SCRIPTS: "true"
+              run: |
+                  bench init --skip-assets --frappe-branch version-16 --python "$(which python)" frappe-bench
+                  cd frappe-bench
+                  sed -i '/watch:/d;/schedule:/d;/socketio:/d' Procfile
+                  bench get-app --skip-assets crm "${GITHUB_WORKSPACE}"
+                  # The app is a subfolder of the CRM repo, not its own git repo, so copy it in.
+                  cp -r "${GITHUB_WORKSPACE}/apps/ajyad_investment" apps/ajyad_investment
+                  ./env/bin/pip install -e apps/ajyad_investment
+                  echo ajyad_investment >> sites/apps.txt
+                  bench setup requirements --dev
+                  mkdir -p sites/assets && echo '{}' > sites/assets/assets.json
+                  bench start &> bench_start.log &
+                  bench new-site test_site --db-root-password root --admin-password admin --mariadb-user-host-login-scope='%' --db-host 127.0.0.1
+                  bench --site test_site install-app crm ajyad_investment
+                  bench --site test_site set-config allow_tests true
+
+            - name: Run tests
+              working-directory: /home/runner/frappe-bench
+              run: bench --site test_site run-tests --app ajyad_investment
