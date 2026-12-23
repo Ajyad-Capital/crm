@@ -12,6 +12,7 @@ fixtures = [
 	{"dt": "Custom Field", "filters": [["module", "=", "Ajyad Investment"]]},
 	{"dt": "Property Setter", "filters": [["module", "=", "Ajyad Investment"]]},
 	"Client Document Type",
+	{"dt": "Role", "filters": [["role_name", "in", ["Compliance"]]]},
 ]
 
 after_install = "ajyad_investment.install.after_install"
@@ -41,7 +42,12 @@ doc_events = {
 		],
 	},
 	"CRM Deal": {
-		"validate": f"{_RULES}.validate_client",
+		"before_insert": "ajyad_investment.conversion.block_standard_conversion",
+		"validate": [
+			"ajyad_investment.cif.validate_cif",
+			f"{_RULES}.validate_client",
+			"ajyad_investment.bank_accounts.validate_bank_accounts",
+		],
 	},
 	"CRM Lead": {
 		"before_validate": f"{_RULES}.fill_prospect_standard_fields",

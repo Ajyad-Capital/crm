@@ -81,15 +81,66 @@ def throw_problems(problems: list[str]):
 		)
 
 
+# Changing one of these can make a saved client lose its related-party minimum.
+MINIMUM_FIELDS = ("client_type", "organization", "investing_on_own_behalf")
+
+
 def validate_client(doc, method=None):
 	if not doc.get("client_type"):
 		return
 	throw_problems(client_type_problems(doc, complete=True))
 	set_client_name(doc)
+	if not doc.is_new():
+		validate_related_party_minimum(doc)
+
+
+def validate_related_party_minimum(doc):
+	"""Refuse a change that breaks the minimum. A client imported without related parties only warns."""
+	from ajyad_investment.related_parties import client_minimum_problems
+
+	problems = client_minimum_problems(doc)
+	if not problems:
+		return
+	if not frappe.flags.in_ajyad_import and any(doc.has_value_changed(f) for f in MINIMUM_FIELDS):
+		throw_problems(problems)
+	for message in problems:
+		frappe.msgprint(message, indicator="orange", alert=True)
+
+
+# Fields a user edits on a Prospect; once it is converted they are read only.
+PROSPECT_FIELDS = (
+	"client_type",
+	"client_organization",
+	"client_services_officer",
+	"converted_client",
+	"salutation",
+	"first_name",
+	"middle_name",
+	"last_name",
+	"email",
+	"mobile_no",
+	"phone",
+	"organization",
+	"lead_owner",
+	"source",
+	"status",
+)
 
 
 def validate_prospect(doc, method=None):
 	throw_problems(client_type_problems(doc, complete=False))
+	validate_converted_prospect_is_read_only(doc)
+
+
+def validate_converted_prospect_is_read_only(doc):
+	before = doc.get_doc_before_save()
+	if not before or not before.get("converted_client") or frappe.flags.ajyad_converting:
+		return
+	changed = [f for f in PROSPECT_FIELDS if doc.has_value_changed(f)]
+	if [r.contact for r in doc.get("contacts") or []] != [r.contact for r in before.get("contacts") or []]:
+		changed.append("contacts")
+	if changed:
+		frappe.throw(_("This prospect was converted to client {0} and is read only.").format(before.converted_client))
 
 
 # ---------------------------------------------------------------- client name (4.3)
@@ -177,7 +228,7 @@ def validate_organization_keeps_clients_complete(doc, method=None):
 
 def fill_prospect_standard_fields(doc, method=None):
 	"""Fill the standard lead name, email and phone, so standard CRM screens keep working."""
-	if not doc.get("client_type"):
+	if not doc.get("client_type") or doc.get("converted_client"):
 		return
 
 	contact = None
