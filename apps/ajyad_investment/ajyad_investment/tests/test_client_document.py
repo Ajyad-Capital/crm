@@ -30,8 +30,12 @@ class TestClientDocument(IntegrationTestCase):
 		make_document("CR Certificate", organization=self.organization)
 
 	def test_subscription_document_needs_a_subscription(self):
+		from ajyad_investment.tests.utils import make_product, make_subscription
+
 		with self.assertRaises(frappe.MandatoryError):
 			make_document("Subscription Agreement", contact=self.contact)
+		subscription = make_subscription("D1", make_product("Dummy Fund D1")).name
+		make_document("Subscription Agreement", subscription=subscription)
 
 	def test_all_document_needs_some_link(self):
 		with self.assertRaises(frappe.MandatoryError):

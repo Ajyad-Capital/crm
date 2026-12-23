@@ -14,6 +14,7 @@
   "contact",
   "organization",
   "client",
+  "subscription",
   "details_section",
   "document_number",
   "issuing_country",
@@ -88,6 +89,13 @@
    "in_standard_filter": 1,
    "label": "Client",
    "options": "CRM Deal"
+  },
+  {
+   "fieldname": "subscription",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Subscription",
+   "options": "Client Subscription"
   },
   {
    "fieldname": "details_section",

@@ -81,3 +81,46 @@ def company_client(suffix, client_type="Corporate"):
 	doc = client(client_type, organization=org).insert()
 	related_party(doc.name, person, ["Director"]).insert()
 	return doc, person
+
+
+def make_product(name="Dummy Fund", rate=10, basis=360, **kw):
+	if not frappe.db.exists("Investment Product", name):
+		frappe.get_doc(
+			{
+				"doctype": "Investment Product",
+				"product_name": name,
+				"asset_class": "Real Estate",
+				"currency": "USD",
+				"annual_return_percent": rate,
+				"day_count_basis": basis,
+				**kw,
+			}
+		).insert()
+	return name
+
+
+def make_subscription(suffix, product, commitment=1_000_000, status="Active"):
+	deal = client("Individual", [make_person(f"Dummy Investor {suffix}")]).insert()
+	return frappe.get_doc(
+		{
+			"doctype": "Client Subscription",
+			"client": deal.name,
+			"product": product,
+			"commitment_amount": commitment,
+			"subscription_date": "2026-01-01",
+			"status": status,
+		}
+	).insert()
+
+
+def deposit(subscription, amount, credit_date, submit=True):
+	doc = frappe.get_doc(
+		{
+			"doctype": "Investment Transaction",
+			"subscription": subscription,
+			"transaction_type": "Funds Added",
+			"transaction_date": credit_date,
+			"amount": amount,
+		}
+	).insert()
+	return doc.submit() or doc if submit else doc
