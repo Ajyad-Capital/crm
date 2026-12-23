@@ -27,3 +27,16 @@ AGENTS.md
 .claude
 .pi
 .patch
+
+# Client data (PDPL): never commit workbooks, signed PDFs or database dumps.
+# Only dummy test data under tests/dummy/ may be committed.
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.sql
+*.sql.gz
+private/
+import_data/
+!**/tests/dummy/
+!**/tests/dummy/**
