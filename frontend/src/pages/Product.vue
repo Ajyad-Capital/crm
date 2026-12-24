@@ -94,6 +94,13 @@
             v-if="tab.value === 'subscribed-clients'"
             :subscriptions="subscriptions"
           />
+          <NavHistoryList
+            v-else-if="tab.value === 'nav-history'"
+            :product="productId"
+            :currency="product.doc.currency"
+            :history="navHistory"
+            @changed="onNavChanged"
+          />
         </template>
       </Tabs>
     </div>
@@ -113,6 +120,8 @@ import LayoutHeader from '@/components/LayoutHeader.vue'
 import Resizer from '@/components/Resizer.vue'
 import SidePanelLayout from '@/components/SidePanelLayout.vue'
 import SubscribedClientsList from '@/components/Products/SubscribedClientsList.vue'
+import NavHistoryList from '@/components/Products/NavHistoryList.vue'
+import LucideTrendingUp from '~icons/lucide/trending-up'
 import { useDocument } from '@/data/document'
 import { formatCurrency } from '@/utils/numberFormat'
 import { getSettings } from '@/stores/settings'
@@ -169,7 +178,25 @@ const tabs = [
     iconLeft: DealsIcon,
     count: computed(() => subscriptions.data?.length ?? 0),
   },
+  {
+    value: 'nav-history',
+    label: 'NAV History',
+    iconLeft: LucideTrendingUp,
+    count: computed(() => navHistory.data?.length ?? 0),
+  },
 ]
+
+const navHistory = createResource({
+  url: 'ajyad_investment.products.get_nav_history',
+  params: { product: props.productId },
+  cache: ['productNavHistory', props.productId],
+  auto: true,
+})
+
+function onNavChanged() {
+  navHistory.reload()
+  product.reload() // the side panel's latest NAV
+}
 
 // The page's headline figures, over every subscription listed in Clients Subscribed.
 const stats = computed(() => {

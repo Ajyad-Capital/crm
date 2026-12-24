@@ -236,6 +236,8 @@ product_name* (unique), issuer, underlying_asset, asset_class* (Select: Private 
 
 Example: SOWA, Real Estate, USD, 10% a year, distributed quarterly.
 
+NAV history (owner's request): child table nav_history (Product NAV: nav_date* Date, nav* Float, 4 decimals), one row per month. latest_nav (Currency) and latest_nav_date are read-only and set from the newest row on save. Rules: NAV above zero, date not in the future, at most one NAV per calendar month. **[ASSUMED]** whether NAV is per unit or for the whole fund; it does not yet feed any calculation.
+
 ### 3.8 Client Subscription
 
 client*, product*, commitment_amount* (Currency), currency (fetched from product), units (Float), subscription_date*, agreement_signed (Check), status* (Select: Active, Partially Exited, Fully Exited, Matured), exit_date, remarks.

@@ -20,10 +20,13 @@ What opens when you click a product in the Products list (`/crm/products/<produc
 
 | Name | What it is |
 | --- | --- |
-| **Side panel** | The product's name, status badge and asset class, then the **Product Details** section (asset class, status, currency, annual return, day count basis, distribution frequency, issuer, underlying asset, closing and maturity dates), editable in place |
+| **Side panel** | The product's name, status badge and asset class, then the **Product Details** section (asset class, status, currency, annual return, day count basis, distribution frequency, issuer, underlying asset, closing and maturity dates, **Latest NAV** and its date), editable in place except the NAV |
 | **Headline figures** | Three tiles above the tabs: **Subscribers** (clients with a subscription), **Total commitment** and **Funds received** (sums over every subscription, in the product's currency; hover for the exact amount) |
-| **Page tabs** | **Clients Subscribed** (more tabs to come) |
+| **Page tabs** | **Clients Subscribed**, **NAV History** |
 | **Clients Subscribed tab** | The **subscribed clients list**: client, CIF, commitment, subscribed on, status, funds received, balance to pay, distributions. A search box and a status filter above it. Click a row to open the client |
+| **NAV** | Net asset value, one figure per product per month (month-end). Up to 4 decimals, in the product's currency. The newest one is the product's **Latest NAV**, also a column in the Products list |
+| **NAV History tab** | Every monthly NAV, newest first: month, NAV date, NAV, and **Change** from the month before (green up, red down). Row menu → **Remove** |
+| **Add NAV** | Button on the NAV History tab; a popup with NAV Date (starts at last month's end) and NAV. Refused if that month already has a NAV, the date is in the future, or the NAV is not above zero |
 | **Distributions button** | Top right; opens the product in Desk to generate and review distributions |
 | **Test site** | `ajyad-test.localhost`, holding dummy data only |
 | **Demo data** | The dummy records loaded for you to look at: clients 70001–70004, Dummy Import Fund, two dummy prospects |

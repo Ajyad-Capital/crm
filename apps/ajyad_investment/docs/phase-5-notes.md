@@ -127,3 +127,8 @@ permissions with masking. The owner chose these four options at the start of the
   `products.get_client_subscriptions`. The Related Records panel now lists documents only. **Add Subscription** opens a popup
   form (`components/Activities/addSubscription.js`).
 - The Related Records panel inside Data now lists documents and subscriptions only.
+- **Monthly NAV on products** (owner's request): child DocType Product NAV, fields latest_nav and
+  latest_nav_date on Investment Product (rules in `investment_product.py`, tests in `test_nav.py`),
+  endpoints `products.get_nav_history`, `add_nav`, `remove_nav`, a **NAV History** tab on the Product page
+  (`components/Products/NavHistoryList.vue`, popup `addNav.js`), Latest NAV in the side panel and the
+  Products list. The demo data adds made-up month-end NAVs from January 2025.
