@@ -24,6 +24,8 @@ after_migrate = "ajyad_investment.install.after_migrate"
 # The Contact page's Clients tab also lists clients the person is a related party of.
 override_whitelisted_methods = {
 	"crm.api.contact.get_linked_deals": "ajyad_investment.overrides.contact.get_linked_deals",
+	# Labels must show for users with no language set.
+	"crm.api.get_translations": "ajyad_investment.overrides.translations.get_translations",
 }
 
 # CRM limits non-managers to their own prospects and clients; Compliance must read all (section 8).

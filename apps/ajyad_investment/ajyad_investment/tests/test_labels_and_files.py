@@ -2,7 +2,7 @@ import frappe
 from frappe.tests import IntegrationTestCase
 from frappe.translate import get_all_translations
 
-from ajyad_investment.tests.utils import client, make_person
+from ajyad_investment.tests.utils import client, make_person, make_user
 
 
 class TestLabels(IntegrationTestCase):
@@ -56,3 +56,22 @@ class TestPrivateFiles(IntegrationTestCase):
 	def test_contact_photo_may_stay_public(self):
 		contact = make_person("Dummy File F2")
 		self.assertFalse(self.attach("Contact", contact, attached_to_field="image").is_private)
+
+
+class TestLabelsWithoutLanguage(IntegrationTestCase):
+	def test_users_with_no_language_get_the_labels(self):
+		from ajyad_investment.overrides.translations import get_translations
+
+		user = make_user("dummy.nolang.user@example.com", ["Sales User"])
+		frappe.db.set_value("User", user, "language", None)
+		frappe.set_user(user)
+		try:
+			self.assertEqual(get_translations().get("Deals"), "Clients")
+		finally:
+			frappe.set_user("Administrator")
+
+	def test_crm_endpoint_is_overridden(self):
+		self.assertEqual(
+			frappe.get_hooks("override_whitelisted_methods")["crm.api.get_translations"][-1],
+			"ajyad_investment.overrides.translations.get_translations",
+		)
