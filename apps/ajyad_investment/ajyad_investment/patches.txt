@@ -6,3 +6,4 @@ ajyad_investment.patches.v0_1.create_compliance_role
 # Patches added in this section will be executed after doctypes are migrated
 ajyad_investment.patches.v0_1.setup_client_statuses
 ajyad_investment.patches.v0_1.setup_permissions
+ajyad_investment.patches.v0_1.fill_client_list_columns

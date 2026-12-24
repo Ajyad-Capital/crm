@@ -27,6 +27,13 @@ before_job = ["ajyad_investment.permissions.exempt_compliance_from_crm_visibilit
 _OC = "ajyad_investment.organization_contacts"
 _RULES = "ajyad_investment.client_rules"
 
+extend_doctype_class = {
+	"CRM Deal": ["ajyad_investment.overrides.list_columns.ClientList"],
+	"CRM Lead": ["ajyad_investment.overrides.list_columns.ProspectList"],
+}
+
+_LIST = "ajyad_investment.client_list"
+
 doc_events = {
 	"File": {
 		"after_insert": "ajyad_investment.files.make_private",
@@ -39,6 +46,7 @@ doc_events = {
 		"on_update": [
 			f"{_OC}.sync_company_name_from_organization",
 			f"{_RULES}.update_names_for_organization",
+			f"{_LIST}.on_organization_change",
 		],
 		"after_rename": [
 			f"{_OC}.rename_company_name",
@@ -49,7 +57,12 @@ doc_events = {
 		"on_update": [
 			f"{_OC}.sync_organization_from_contact",
 			f"{_RULES}.update_names_for_contact",
+			f"{_LIST}.on_contact_change",
 		],
+	},
+	"Client Subscription": {
+		"on_update": f"{_LIST}.on_subscription_change",
+		"after_delete": f"{_LIST}.on_subscription_change",
 	},
 	"CRM Deal": {
 		"before_insert": "ajyad_investment.conversion.block_standard_conversion",
@@ -57,6 +70,7 @@ doc_events = {
 			"ajyad_investment.cif.validate_cif",
 			f"{_RULES}.validate_client",
 			"ajyad_investment.bank_accounts.validate_bank_accounts",
+			f"{_LIST}.set_client_columns",
 		],
 	},
 	"CRM Lead": {
