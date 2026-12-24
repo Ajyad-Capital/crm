@@ -18,8 +18,6 @@ MOVED = {
 	"verification_method": "verification_method",
 	"verification_date": "verification_date",
 	"verified_by": "verified_by",
-	"allow_shared_iban": "allow_shared_iban",
-	"shared_iban_allowed_by": "shared_iban_allowed_by",
 }
 
 

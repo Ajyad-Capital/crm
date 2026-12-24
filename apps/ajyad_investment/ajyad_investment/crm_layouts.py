@@ -41,13 +41,14 @@ CLIENT_SECTIONS = [
 		"Bank Account",
 		("bank_name", "bank_country", "account_holder_name", "iban"),
 		("swift_code", "account_currency", "primary_account", "bank_verified"),
-		("verification_method", "verification_date", "verified_by", "allow_shared_iban", "shared_iban_allowed_by"),
+		("verification_method", "verification_date", "verified_by"),
 	),
 	section("related_records", "Related Records", ("related_records",), hideLabel=True),
 ]
 
-# Sections this app added earlier, and the section that now takes each one's place.
-OLD_SECTIONS = {MARK + "bank_accounts": MARK + "bank_account"}
+# Sections this app added earlier, and the section that now takes each one's place. A section
+# mapped to itself is refreshed from its current definition (its fields changed).
+OLD_SECTIONS = {MARK + "bank_accounts": MARK + "bank_account", MARK + "bank_account": MARK + "bank_account"}
 
 # The Related Parties tab once added inside the Client details; it is now a page tab in /crm.
 OLD_TABS = {MARK + "related_parties_tab": "Client Details"}
@@ -121,7 +122,7 @@ def _swap_sections(doctype, old_sections, current):
 		sections = tab.get("sections", [])
 		for i, section in enumerate(sections):
 			new = old_sections.get(section.get("name"))
-			if new and new in by_name:
+			if new and new in by_name and sections[i] != by_name[new]:
 				sections[i] = by_name[new]
 				changed = True
 	if changed:

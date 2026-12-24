@@ -13,8 +13,6 @@ from frappe import _
 from ajyad_investment.client_rules import throw_problems
 from ajyad_investment.iban import is_valid_iban, normalize_iban
 
-COMPLIANCE = "Compliance"
-
 # What marks an account as entered (country and currency may arrive filled from site defaults).
 ENTERED = ("bank_name", "iban", "swift_code", "account_holder_name")
 REQUIRED = {
@@ -47,7 +45,6 @@ def validate_bank_account(doc, method=None):
 	doc.iban = normalize_iban(doc.get("iban")) or None
 	doc.swift_code = normalize_swift(doc.get("swift_code")) or None
 
-	check_shared_iban_permission(doc)
 	if not any(doc.get(field) for field in ENTERED):
 		return
 
@@ -61,10 +58,8 @@ def validate_bank_account(doc, method=None):
 		problems.append(
 			_("{0}: the SWIFT / BIC code must be 8 or 11 characters: bank, country, location and optional branch.").format(label)
 		)
-	if doc.iban and not doc.allow_shared_iban and frappe.db.exists(
-		"CRM Deal", {"iban": doc.iban, "name": ["!=", doc.name or ""]}
-	):
-		problems.append(_("{0}: another client already has this IBAN. Compliance can allow it.").format(label))
+	if doc.iban and frappe.db.exists("CRM Deal", {"iban": doc.iban, "name": ["!=", doc.name or ""]}):
+		problems.append(_("{0}: another client already has this IBAN.").format(label))
 	throw_problems(problems)
 
 	if doc.bank_country and doc.iban:
@@ -76,13 +71,3 @@ def validate_bank_account(doc, method=None):
 				alert=True,
 			)
 
-
-def check_shared_iban_permission(doc):
-	before = doc.get_doc_before_save()
-	newly_allowed = doc.allow_shared_iban and not (before and before.get("allow_shared_iban"))
-	if newly_allowed:
-		if COMPLIANCE not in frappe.get_roles():
-			throw_problems([_("Bank account: only Compliance can allow an IBAN that another client uses.")])
-		doc.shared_iban_allowed_by = frappe.session.user
-	if not doc.allow_shared_iban:
-		doc.shared_iban_allowed_by = None

@@ -67,22 +67,16 @@ class TestBankAccount(IntegrationTestCase):
 			with self.subTest(swift), self.assertRaises(frappe.ValidationError):
 				individual(f"K9-{i}", **bank_account(dummy_iban(f"0000000000014{i}"), swift_code=swift)).insert()
 
-	def test_iban_on_another_client_needs_compliance(self):
+	def test_iban_on_another_client_is_refused_even_for_compliance(self):
 		iban = dummy_iban("00000000000109")
 		individual("K10", **bank_account(iban)).insert()
 		with self.assertRaises(frappe.ValidationError):
 			individual("K11", **bank_account(iban)).insert()
-
-		sales = make_user("dummy.sales@example.com", ["Sales User"])
 		compliance = make_user("dummy.compliance@example.com", ["Sales User", "Compliance"])
 		try:
-			frappe.set_user(sales)
-			with self.assertRaises(frappe.ValidationError):
-				individual("K12", **bank_account(iban, allow_shared_iban=1)).insert(ignore_permissions=True)
-
 			frappe.set_user(compliance)
-			doc = individual("K13", **bank_account(iban, allow_shared_iban=1)).insert(ignore_permissions=True)
-			self.assertEqual(doc.shared_iban_allowed_by, compliance)
+			with self.assertRaises(frappe.ValidationError):
+				individual("K13", **bank_account(iban)).insert(ignore_permissions=True)
 		finally:
 			frappe.set_user("Administrator")
 

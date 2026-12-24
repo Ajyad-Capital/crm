@@ -124,7 +124,7 @@ Principles:
 | document_folder | Data | Location of scanned files |
 | client_remarks | Small Text | |
 
-**Bank account (fields on the Client, section "Bank Account"):** **[DECIDED, owner, after phase 6 review]** One account per client, entered as a form like the Client section. bank_name, bank_country (Link Country), account_holder_name, iban, swift_code ("SWIFT / BIC Code"), account_currency (Link Currency), primary_account (Yes/No), bank_verified ("Is Verified", Yes/No). Optional: verification_method (text), verification_date (Date), verified_by (Link User). Also kept from 4.6: allow_shared_iban and shared_iban_allowed_by (Compliance only). The account is optional; once any detail is entered, bank name, country, holder name, IBAN, SWIFT / BIC and currency are required. The Client Bank Account and Client Bank DocTypes were removed.
+**Bank account (fields on the Client, section "Bank Account"):** **[DECIDED, owner, after phase 6 review]** One account per client, entered as a form like the Client section. bank_name, bank_country (Link Country), account_holder_name, iban, swift_code ("SWIFT / BIC Code"), account_currency (Link Currency), primary_account (Yes/No), bank_verified ("Is Verified", Yes/No). Optional: verification_method (text), verification_date (Date), verified_by (Link User). The account is optional; once any detail is entered, bank name, country, holder name, IBAN, SWIFT / BIC and currency are required. The Client Bank Account and Client Bank DocTypes were removed.
 
 ### 3.2 Prospect (CRM Lead)
 
@@ -321,7 +321,7 @@ The standard "Convert to Deal" dialog and bulk action call the same function. Re
 ### 4.6 Bank accounts
 
 - Remove spaces from the IBAN, convert to upper case and validate the check digits.
-- The same IBAN cannot be on two clients, except where a user with the Compliance role allows it.
+- The same IBAN cannot be on two clients. **[DECIDED, owner]** No exception; the Shared IBAN Allowed field was removed.
 - One bank account per client.
 - The SWIFT / BIC code is cleaned (spaces removed, upper case) and must be 8 or 11 characters.
 - The verification details are optional **[DECIDED, owner]**.

@@ -26,7 +26,7 @@ What opens when you click a client in the Clients list.
 | **Data tab** | The client's details, in sections: |
 | — **Client section** | CIF, client type, client name, client since, owner, officer, account number, risk rating, country, total commitment, own-behalf, source of funds |
 | — **Preferences and records section** | Contact method, communication preference, statement frequency, document folder, remarks |
-| — **Bank Account section** | The client's one bank account, as a form in three columns: bank name, country, holder name, IBAN · SWIFT / BIC, currency, primary, verified · verification method, date, verified by, shared IBAN |
+| — **Bank Account section** | The client's one bank account, as a form in three columns: bank name, country, holder name, IBAN · SWIFT / BIC, currency, primary, verified · verification method, date, verified by |
 | — **Related Records panel** | The list of the client's documents and subscriptions, with links into Desk |
 | **Related Parties tab** | The people who sign on behalf of the client |
 | — **Related parties list** | A list like the Clients list. Columns: Name, Signing Authority, Mobile, Email; click a row to open the Contact page |
