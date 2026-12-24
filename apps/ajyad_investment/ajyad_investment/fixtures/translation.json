@@ -1,0 +1,1584 @@
+[
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-12a11d235a23",
+  "language": "en",
+  "source_text": "1 more deal",
+  "translated_text": "1 more client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-aa91d6a7afd9",
+  "language": "en",
+  "source_text": "1 more lead",
+  "translated_text": "1 more prospect"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-6489f34eb8b5",
+  "language": "en",
+  "source_text": "1 older deal conversation",
+  "translated_text": "1 older client conversation"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-4a1c71bf6296",
+  "language": "en",
+  "source_text": "1 older lead conversation",
+  "translated_text": "1 older prospect conversation"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-48ed64bc987f",
+  "language": "en",
+  "source_text": "A Lead requires either a person's name or an organization's name",
+  "translated_text": "A Prospect requires either a person's name or an organization's name"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-6eebdd70c4d4",
+  "language": "en",
+  "source_text": "A deal is a sale you are working on. Create one, or convert a lead into a deal once it looks promising.",
+  "translated_text": "A client is a sale you are working on. Create one, or convert a prospect into a client once it looks promising."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-c3bf49445ac2",
+  "language": "en",
+  "source_text": "A full web address, or a path in this site such as /crm/deals.",
+  "translated_text": "A full web address, or a path in this site such as /crm/clients."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-dc76034750c2",
+  "language": "en",
+  "source_text": "A lead is someone who might buy from you. Add one yourself, import a list, or capture them from a web form.",
+  "translated_text": "A prospect is someone who might buy from you. Add one yourself, import a list, or capture them from a web form."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-1ee62bb7ade3",
+  "language": "en",
+  "source_text": "A lead sync source is already enabled for this Facebook Lead Form!",
+  "translated_text": "A prospect sync source is already enabled for this Facebook Prospect Form!"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-803072920f84",
+  "language": "en",
+  "source_text": "Add and manage your lead sources here.",
+  "translated_text": "Add and manage your prospect sources here."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-cbc3510b4e04",
+  "language": "en",
+  "source_text": "Add, edit, and manage sources for automatic lead syncing to your CRM.",
+  "translated_text": "Add, edit, and manage sources for automatic prospect syncing to your CRM."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-b04bb5928817",
+  "language": "en",
+  "source_text": "Any failed lead syncs will show up here",
+  "translated_text": "Any failed prospect syncs will show up here"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-94996bd8fc81",
+  "language": "en",
+  "source_text": "Are you sure you want to convert {0} lead(s) to deal(s)?",
+  "translated_text": "Are you sure you want to convert {0} prospect(s) to client(s)?"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-854ada81d956",
+  "language": "en",
+  "source_text": "Are you sure you want to reset 'Create Quotation from CRM Deal' Form Script?",
+  "translated_text": "Are you sure you want to reset 'Create Quotation from CRM Client' Form Script?"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-9b425be14b54",
+  "language": "en",
+  "source_text": "Assign 1 lead with no owner",
+  "translated_text": "Assign 1 prospect with no owner"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-c9abae25ee7f",
+  "language": "en",
+  "source_text": "Assign {0} leads with no owner",
+  "translated_text": "Assign {0} prospects with no owner"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-c1dcc3ca1727",
+  "language": "en",
+  "source_text": "Auto Update Expected Deal Value",
+  "translated_text": "Auto Update Expected Client Value"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-9115aa6dac78",
+  "language": "en",
+  "source_text": "Auto-assign leads/deals to the right sales user based on predefined conditions.",
+  "translated_text": "Auto-assign prospects/clients to the right sales user based on predefined conditions."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-87e73d2b7df3",
+  "language": "en",
+  "source_text": "Automatically enrich new Leads, Deals and Organizations in the background when they have a website. When off, use the Enrich button on the record.",
+  "translated_text": "Automatically enrich new Prospects, Clients and Organizations in the background when they have a website. When off, use the Enrich button on the record."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-fd0482de715f",
+  "language": "en",
+  "source_text": "Automatically sets communication status to “Open” for the lead or deal when a new communication is created. Applies only when SLA is enabled",
+  "translated_text": "Automatically sets communication status to “Open” for the prospect or client when a new communication is created. Applies only when SLA is enabled"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-7231f47ce8f0",
+  "language": "en",
+  "source_text": "Automatically sets communication status to “Replied” for the lead or deal when a response is received. Applies only when SLA is enabled",
+  "translated_text": "Automatically sets communication status to “Replied” for the prospect or client when a response is received. Applies only when SLA is enabled"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-0b7549b3ec37",
+  "language": "en",
+  "source_text": "Automatically update \"Expected Deal Value\" based on the total value of associated products in a deal",
+  "translated_text": "Automatically update \"Expected Client Value\" based on the total value of associated products in a client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-3e57f4656b51",
+  "language": "en",
+  "source_text": "Average deal value of non won/lost deals",
+  "translated_text": "Average client value of non won/lost clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-7c251ea25ba9",
+  "language": "en",
+  "source_text": "Average deal value of ongoing & won deals",
+  "translated_text": "Average client value of ongoing & won clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-6749452ab49b",
+  "language": "en",
+  "source_text": "Average deal value of won deals",
+  "translated_text": "Average client value of won clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-e644c65b6735",
+  "language": "en",
+  "source_text": "Average time taken from deal creation to deal closure",
+  "translated_text": "Average time taken from client creation to client closure"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-351458d24534",
+  "language": "en",
+  "source_text": "Average time taken from lead creation to deal closure",
+  "translated_text": "Average time taken from prospect creation to client closure"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-708393ab7f79",
+  "language": "en",
+  "source_text": "Avg Deal Value",
+  "translated_text": "Avg Client Value"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-76ff957a8f60",
+  "language": "en",
+  "source_text": "Avg Ongoing Deal Value",
+  "translated_text": "Avg Ongoing Client Value"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-9455d3c605e6",
+  "language": "en",
+  "source_text": "Avg Time to Close a Deal",
+  "translated_text": "Avg Time to Close a Client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-b4c792f9adac",
+  "language": "en",
+  "source_text": "Avg Time to Close a Lead",
+  "translated_text": "Avg Time to Close a Prospect"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-9c6d4b9d5811",
+  "language": "en",
+  "source_text": "Avg Won Deal Value",
+  "translated_text": "Avg Won Client Value"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-8ce97c78fee5",
+  "language": "en",
+  "source_text": "Avg. deal value",
+  "translated_text": "Avg. client value"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-5314fb4e1690",
+  "language": "en",
+  "source_text": "Avg. ongoing deal value",
+  "translated_text": "Avg. ongoing client value"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-271be6fee11a",
+  "language": "en",
+  "source_text": "Avg. time to close a deal",
+  "translated_text": "Avg. time to close a client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-2427fff2fda6",
+  "language": "en",
+  "source_text": "Avg. time to close a lead",
+  "translated_text": "Avg. time to close a prospect"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-2fd837da71fc",
+  "language": "en",
+  "source_text": "Avg. won deal value",
+  "translated_text": "Avg. won client value"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-28dc8fb0ce8e",
+  "language": "en",
+  "source_text": "Bring in your leads",
+  "translated_text": "Bring in your prospects"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-4d6ae70ea4a0",
+  "language": "en",
+  "source_text": "CRM Deal",
+  "translated_text": "Client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-3c7ab09b1057",
+  "language": "en",
+  "source_text": "CRM Deal has no field {0}",
+  "translated_text": "CRM Client has no field {0}"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-9756be1f4e88",
+  "language": "en",
+  "source_text": "CRM Deals",
+  "translated_text": "Clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-e29f783e104a",
+  "language": "en",
+  "source_text": "CRM Lead",
+  "translated_text": "Prospect"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-c4ef19be14e7",
+  "language": "en",
+  "source_text": "CRM Leads",
+  "translated_text": "Prospects"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-b8707d765fbc",
+  "language": "en",
+  "source_text": "Calls made through Twilio or Exotel are logged here, along with calls you log by hand on a lead or deal.",
+  "translated_text": "Calls made through Twilio or Exotel are logged here, along with calls you log by hand on a prospect or client."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-5e9cf4b5ef68",
+  "language": "en",
+  "source_text": "Cannot convert a lead with status {0}",
+  "translated_text": "Cannot convert a prospect with status {0}"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-599662a79bc3",
+  "language": "en",
+  "source_text": "Cannot convert a lost lead to deal",
+  "translated_text": "Cannot convert a lost prospect to client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-3260efd9e8a2",
+  "language": "en",
+  "source_text": "Capture leads and deals from public forms you embed on your website.",
+  "translated_text": "Capture prospects and clients from public forms you embed on your website."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-85466e06f97e",
+  "language": "en",
+  "source_text": "Choose a lead temperature",
+  "translated_text": "Choose a prospect temperature"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-50a7dcc9be89",
+  "language": "en",
+  "source_text": "Choose how the dashboard forecasts deals and shows currency.",
+  "translated_text": "Choose how the dashboard forecasts clients and shows currency."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-426187901b21",
+  "language": "en",
+  "source_text": "Choose which leads/deals are affected by this policy.",
+  "translated_text": "Choose which prospects/clients are affected by this policy."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-0a3abcc8b8e6",
+  "language": "en",
+  "source_text": "Clear it when you're ready to add your own leads and deals.",
+  "translated_text": "Clear it when you're ready to add your own prospects and clients."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-eb62b1c049cc",
+  "language": "en",
+  "source_text": "Common reasons for losing deals",
+  "translated_text": "Common reasons for losing clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-3d0ea8aa05a8",
+  "language": "en",
+  "source_text": "Contact {0} new leads",
+  "translated_text": "Contact {0} new prospects"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-4c3c61e33044",
+  "language": "en",
+  "source_text": "Contacts are the people you talk to at your leads and customers. They are added when you convert a lead, or you can add them here.",
+  "translated_text": "Contacts are the people you talk to at your prospects and customers. They are added when you convert a prospect, or you can add them here."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-25986df45b87",
+  "language": "en",
+  "source_text": "Convert to Deal",
+  "translated_text": "Convert to Client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-6dda3a9287d7",
+  "language": "en",
+  "source_text": "Convert to deal",
+  "translated_text": "Convert to client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-d6e5d3e51fee",
+  "language": "en",
+  "source_text": "Create Deal",
+  "translated_text": "Create Client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-5d8a838ed53b",
+  "language": "en",
+  "source_text": "Create Lead",
+  "translated_text": "Create Prospect"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-4727ebaa21ae",
+  "language": "en",
+  "source_text": "Create Lead from Incoming Emails",
+  "translated_text": "Create Prospect from Incoming Emails"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-f775febf2bcc",
+  "language": "en",
+  "source_text": "Create a quotation from this deal to see it here.",
+  "translated_text": "Create a quotation from this client to see it here."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-9947ff8e0d60",
+  "language": "en",
+  "source_text": "Create customer in ERPNext when the deal status is changed",
+  "translated_text": "Create customer in ERPNext when the client status is changed"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-44e8753f8f60",
+  "language": "en",
+  "source_text": "Create one to start capturing leads.",
+  "translated_text": "Create one to start capturing prospects."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-6f06bc337ef0",
+  "language": "en",
+  "source_text": "Create quotation button on deal page and auto customer creation on deal status change will be disabled. Are you sure?",
+  "translated_text": "Create quotation button on client page and auto customer creation on client status change will be disabled. Are you sure?"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-8f6d9e58a7a7",
+  "language": "en",
+  "source_text": "Created Deal {0}",
+  "translated_text": "Created Client {0}"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-6e5c2c7b9723",
+  "language": "en",
+  "source_text": "Daily performance of leads, deals, and wins",
+  "translated_text": "Daily performance of prospects, clients, and wins"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-87078fc0ef8c",
+  "language": "en",
+  "source_text": "Deal",
+  "translated_text": "Client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-d4ac58fc50ad",
+  "language": "en",
+  "source_text": "Deal ID",
+  "translated_text": "Client ID"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-128b6b06d9a2",
+  "language": "en",
+  "source_text": "Deal Owner",
+  "translated_text": "Relationship Manager"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-023cdbd21e5d",
+  "language": "en",
+  "source_text": "Deal Status",
+  "translated_text": "Client Status"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-b21039c342cc",
+  "language": "en",
+  "source_text": "Deal field overrides must be a JSON object",
+  "translated_text": "Client field overrides must be a JSON object"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-b081cec699d7",
+  "language": "en",
+  "source_text": "Deal generation channel analysis",
+  "translated_text": "Client generation channel analysis"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-f2b17b918c4c",
+  "language": "en",
+  "source_text": "Deal owner",
+  "translated_text": "Relationship manager"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-59810d13bfed",
+  "language": "en",
+  "source_text": "Deal status is required",
+  "translated_text": "Client status is required"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-fc0ea17ee56f",
+  "language": "en",
+  "source_text": "Deal value",
+  "translated_text": "Client value"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-2c874671bfe1",
+  "language": "en",
+  "source_text": "Deals",
+  "translated_text": "Clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-5423a240aa17",
+  "language": "en",
+  "source_text": "Deals by Ongoing & Won Stage",
+  "translated_text": "Clients by Ongoing & Won Stage"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-446c7e0076a1",
+  "language": "en",
+  "source_text": "Deals by Salesperson",
+  "translated_text": "Clients by Salesperson"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-7eca02c55770",
+  "language": "en",
+  "source_text": "Deals by Source",
+  "translated_text": "Clients by Source"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-7bd395295989",
+  "language": "en",
+  "source_text": "Deals by Stage",
+  "translated_text": "Clients by Stage"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-a26d6e82b136",
+  "language": "en",
+  "source_text": "Deals by Territory",
+  "translated_text": "Clients by Territory"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-cd8fafb6937f",
+  "language": "en",
+  "source_text": "Deals by ongoing & won stage",
+  "translated_text": "Clients by ongoing & won stage"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-ef58472b8481",
+  "language": "en",
+  "source_text": "Deals by salesperson",
+  "translated_text": "Clients by salesperson"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-6379df103845",
+  "language": "en",
+  "source_text": "Deals by source",
+  "translated_text": "Clients by source"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-5e0194abf11f",
+  "language": "en",
+  "source_text": "Deals by stage",
+  "translated_text": "Clients by stage"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-b2d84c244e31",
+  "language": "en",
+  "source_text": "Deals by territory",
+  "translated_text": "Clients by territory"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-92b388b80d00",
+  "language": "en",
+  "source_text": "Deals created in",
+  "translated_text": "Clients created in"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-fbcd35230a0b",
+  "language": "en",
+  "source_text": "Deals won",
+  "translated_text": "Clients won"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-83e4d221cd9e",
+  "language": "en",
+  "source_text": "Email From Lead",
+  "translated_text": "Email From Prospect"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-cb75d49b241b",
+  "language": "en",
+  "source_text": "Error converting to deal: {0}",
+  "translated_text": "Error converting to client: {0}"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-0a6536ed692f",
+  "language": "en",
+  "source_text": "Error creating lead sync source",
+  "translated_text": "Error creating prospect sync source"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-8c2019f3bb1f",
+  "language": "en",
+  "source_text": "Error creating lead: {0}",
+  "translated_text": "Error creating prospect: {0}"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-3042f192de3e",
+  "language": "en",
+  "source_text": "Error syncing lead",
+  "translated_text": "Error syncing prospect"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-cce35192a299",
+  "language": "en",
+  "source_text": "Error syncing leads",
+  "translated_text": "Error syncing prospects"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-05c592d3bf50",
+  "language": "en",
+  "source_text": "Error updating lead sync source",
+  "translated_text": "Error updating prospect sync source"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-75e578a235c8",
+  "language": "en",
+  "source_text": "Every new lead and deal has an assignee.",
+  "translated_text": "Every new prospect and client has an assignee."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-02300dc800ae",
+  "language": "en",
+  "source_text": "Every open lead and deal has a next step.",
+  "translated_text": "Every open prospect and client has a next step."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-cf8f3a76d6be",
+  "language": "en",
+  "source_text": "Expected deal value is required.",
+  "translated_text": "Expected client value is required."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-4344e801f387",
+  "language": "en",
+  "source_text": "Expected deal value of open deals × the win probability of their stage.",
+  "translated_text": "Expected client value of open clients × the win probability of their stage."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-8521876245fd",
+  "language": "en",
+  "source_text": "Explore with sample leads, deals and tasks. Clear them anytime.",
+  "translated_text": "Explore with sample prospects, clients and tasks. Clear them anytime."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-49841761a3e1",
+  "language": "en",
+  "source_text": "Failed to delete lead sync source",
+  "translated_text": "Failed to delete prospect sync source"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-2a003fbe8f3b",
+  "language": "en",
+  "source_text": "Fill in company details on Leads, Deals and Organizations from their website.",
+  "translated_text": "Fill in company details on Prospects, Clients and Organizations from their website."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-a02d8b9e514f",
+  "language": "en",
+  "source_text": "Geographic distribution of deals and revenue",
+  "translated_text": "Geographic distribution of clients and revenue"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-56ebf4ba98a1",
+  "language": "en",
+  "source_text": "Home widget {0} can only be set to Lead, Deal or Both",
+  "translated_text": "Home widget {0} can only be set to Prospect, Client or Both"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-990f6e970a4d",
+  "language": "en",
+  "source_text": "If enabled, a lead will be automatically created when an incoming email is received from an unknown contact.",
+  "translated_text": "If enabled, a prospect will be automatically created when an incoming email is received from an unknown contact."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-df560d9107df",
+  "language": "en",
+  "source_text": "Import leads from CSV",
+  "translated_text": "Import prospects from CSV"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-441c5d781ec6",
+  "language": "en",
+  "source_text": "Import {0} leads",
+  "translated_text": "Import {0} prospects"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-c855e0ad50d2",
+  "language": "en",
+  "source_text": "Importing leads...",
+  "translated_text": "Importing prospects..."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-657d0f5a548f",
+  "language": "en",
+  "source_text": "Importing {0} of {1} leads...",
+  "translated_text": "Importing {0} of {1} prospects..."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-b52d27536264",
+  "language": "en",
+  "source_text": "Invalid deal",
+  "translated_text": "Invalid client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-fe6f8f28fda2",
+  "language": "en",
+  "source_text": "Invalid lead details supplied.",
+  "translated_text": "Invalid prospect details supplied."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-ffec3ef5c6bf",
+  "language": "en",
+  "source_text": "Largest open deals",
+  "translated_text": "Largest open clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-c6f71d85aeaa",
+  "language": "en",
+  "source_text": "Lead",
+  "translated_text": "Prospect"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-3c30a4d4c5f7",
+  "language": "en",
+  "source_text": "Lead Data",
+  "translated_text": "Prospect Data"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-dd33d7de5799",
+  "language": "en",
+  "source_text": "Lead ID",
+  "translated_text": "Prospect ID"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-111f31777357",
+  "language": "en",
+  "source_text": "Lead Owner cannot be same as the Lead Email Address",
+  "translated_text": "Prospect Owner cannot be same as the Prospect Email Address"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-00d1de19fed7",
+  "language": "en",
+  "source_text": "Lead Sources",
+  "translated_text": "Prospect Sources"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-eeff9d2496ca",
+  "language": "en",
+  "source_text": "Lead Syncing",
+  "translated_text": "Prospect Syncing"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-1cb809eb896f",
+  "language": "en",
+  "source_text": "Lead and deal visibility will no longer be restricted by the reporting tree. Are you sure?",
+  "translated_text": "Prospect and client visibility will no longer be restricted by the reporting tree. Are you sure?"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-5e2478f1fd80",
+  "language": "en",
+  "source_text": "Lead field",
+  "translated_text": "Prospect field"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-a73d967b318c",
+  "language": "en",
+  "source_text": "Lead field for {0}",
+  "translated_text": "Prospect field for {0}"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-59d9db9f2cfa",
+  "language": "en",
+  "source_text": "Lead from call {0}",
+  "translated_text": "Prospect from call {0}"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-2003f90259b3",
+  "language": "en",
+  "source_text": "Lead generation channel analysis",
+  "translated_text": "Prospect generation channel analysis"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-391ce66df218",
+  "language": "en",
+  "source_text": "Lead is now {0}",
+  "translated_text": "Prospect is now {0}"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-f3e0e040ccba",
+  "language": "en",
+  "source_text": "Lead owner",
+  "translated_text": "Prospect owner"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-ee3d51251f3e",
+  "language": "en",
+  "source_text": "Lead score {0} → {1}{2}",
+  "translated_text": "Prospect score {0} → {1}{2}"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-c9c283ad9990",
+  "language": "en",
+  "source_text": "Lead sync initiated.",
+  "translated_text": "Prospect sync initiated."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-d25e063e4313",
+  "language": "en",
+  "source_text": "Lead sync source created successfully",
+  "translated_text": "Prospect sync source created successfully"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-7874165aea95",
+  "language": "en",
+  "source_text": "Lead sync source deleted successfully",
+  "translated_text": "Prospect sync source deleted successfully"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-ba71092be089",
+  "language": "en",
+  "source_text": "Lead temperature must be one of {0}",
+  "translated_text": "Prospect temperature must be one of {0}"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-37c27ce7a302",
+  "language": "en",
+  "source_text": "Lead to deal conversion pipeline",
+  "translated_text": "Prospect to client conversion pipeline"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-a0217c033474",
+  "language": "en",
+  "source_text": "Lead {0} is already converted to Deal {1}",
+  "translated_text": "Prospect {0} is already converted to Client {1}"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-f12ee6d3aaf3",
+  "language": "en",
+  "source_text": "Leads",
+  "translated_text": "Prospects"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-cc947c040857",
+  "language": "en",
+  "source_text": "Leads & Deals",
+  "translated_text": "Prospects & Clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-cf187056aad3",
+  "language": "en",
+  "source_text": "Leads and deals created in",
+  "translated_text": "Prospects and clients created in"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-6971d24b882b",
+  "language": "en",
+  "source_text": "Leads and deals created in the period, by how far they got",
+  "translated_text": "Prospects and clients created in the period, by how far they got"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-43fa7b705eb5",
+  "language": "en",
+  "source_text": "Leads and deals you work on will show up here.",
+  "translated_text": "Prospects and clients you work on will show up here."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-318c8d9e286a",
+  "language": "en",
+  "source_text": "Leads by Source",
+  "translated_text": "Prospects by Source"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-79cea82989eb",
+  "language": "en",
+  "source_text": "Leads by source",
+  "translated_text": "Prospects by source"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-20faaa1fffb9",
+  "language": "en",
+  "source_text": "Leads created in",
+  "translated_text": "Prospects created in"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-16c3ac5e5295",
+  "language": "en",
+  "source_text": "Lost Deal Reasons",
+  "translated_text": "Lost Client Reasons"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-8e2bcbda2401",
+  "language": "en",
+  "source_text": "Lost deal reasons",
+  "translated_text": "Lost client reasons"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-acd23c86a04e",
+  "language": "en",
+  "source_text": "Makes \"Expected Closure Date\" and \"Expected Deal Value\" mandatory for deal value forecasting",
+  "translated_text": "Makes \"Expected Closure Date\" and \"Expected Client Value\" mandatory for client value forecasting"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-af80a68c9804",
+  "language": "en",
+  "source_text": "Mark lead/deal as replied on response",
+  "translated_text": "Mark prospect/client as replied on response"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-0cf0150fa8b1",
+  "language": "en",
+  "source_text": "Match each column in your file to a lead field.",
+  "translated_text": "Match each column in your file to a prospect field."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-1d11e99150e9",
+  "language": "en",
+  "source_text": "My Open Deals",
+  "translated_text": "My Open Clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-9ccb2fed1a26",
+  "language": "en",
+  "source_text": "My deals",
+  "translated_text": "My clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-63800ddb38ca",
+  "language": "en",
+  "source_text": "My leads",
+  "translated_text": "My prospects"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-eb9085df988c",
+  "language": "en",
+  "source_text": "My leads and deals",
+  "translated_text": "My prospects and clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-adff16d23b27",
+  "language": "en",
+  "source_text": "New Deal",
+  "translated_text": "New Client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-c29fab4ed29b",
+  "language": "en",
+  "source_text": "New Lead Sync Source",
+  "translated_text": "New Prospect Sync Source"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-3ea5c55ceb3c",
+  "language": "en",
+  "source_text": "No deals yet",
+  "translated_text": "No clients yet"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-f0e52581761f",
+  "language": "en",
+  "source_text": "No leads or deals in this period.",
+  "translated_text": "No prospects or clients in this period."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-d1b908935f69",
+  "language": "en",
+  "source_text": "No leads yet",
+  "translated_text": "No prospects yet"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-000b587f334a",
+  "language": "en",
+  "source_text": "No open deals with a value yet.",
+  "translated_text": "No open clients with a value yet."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-a7a4ab550f1f",
+  "language": "en",
+  "source_text": "No tasks outside your leads and deals.",
+  "translated_text": "No tasks outside your prospects and clients."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-20f453cf7709",
+  "language": "en",
+  "source_text": "Not allowed to add contact to Deal",
+  "translated_text": "Not allowed to add contact to Client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-4c6b6e6a96c3",
+  "language": "en",
+  "source_text": "Not allowed to convert Lead to Deal",
+  "translated_text": "Not allowed to convert Prospect to Client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-78d35b578122",
+  "language": "en",
+  "source_text": "Not allowed to remove contact from Deal",
+  "translated_text": "Not allowed to remove contact from Client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-e97272d6c5ce",
+  "language": "en",
+  "source_text": "Not allowed to set primary contact for Deal",
+  "translated_text": "Not allowed to set primary contact for Client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-687a55c6026b",
+  "language": "en",
+  "source_text": "Notes keep what you learned on a call or in a meeting next to the lead or deal it belongs to.",
+  "translated_text": "Notes keep what you learned on a call or in a meeting next to the prospect or client it belongs to."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-855b55c9f6d6",
+  "language": "en",
+  "source_text": "Number of deals",
+  "translated_text": "Number of clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-3e395de54e54",
+  "language": "en",
+  "source_text": "Number of deals and total value per salesperson",
+  "translated_text": "Number of clients and total value per salesperson"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-27f4068257bc",
+  "language": "en",
+  "source_text": "Ongoing Deals",
+  "translated_text": "Ongoing Clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-58e99865c44f",
+  "language": "en",
+  "source_text": "Ongoing deals",
+  "translated_text": "Ongoing clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-4da4fdf23298",
+  "language": "en",
+  "source_text": "Open deal",
+  "translated_text": "Open client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-51135f943ca5",
+  "language": "en",
+  "source_text": "Open lead",
+  "translated_text": "Open prospect"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-8e5f0605d93b",
+  "language": "en",
+  "source_text": "Open leads and deals",
+  "translated_text": "Open prospects and clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-43dddfbb83b6",
+  "language": "en",
+  "source_text": "Open leads and deals nobody is assigned to",
+  "translated_text": "Open prospects and clients nobody is assigned to"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-740acb5a8c99",
+  "language": "en",
+  "source_text": "Open leads and deals with no follow-up and no activity in 7 days",
+  "translated_text": "Open prospects and clients with no follow-up and no activity in 7 days"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-3d1da98aab05",
+  "language": "en",
+  "source_text": "Or create leads manually",
+  "translated_text": "Or create prospects manually"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-5bd186ed15c0",
+  "language": "en",
+  "source_text": "Organization does not match the CRM Deal",
+  "translated_text": "Organization does not match the CRM Client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-b5e155e9c2b5",
+  "language": "en",
+  "source_text": "Organizations are the companies your contacts and deals belong to.",
+  "translated_text": "Organizations are the companies your contacts and clients belong to."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-d83db8fe4050",
+  "language": "en",
+  "source_text": "Please select a lead gen form before syncing!",
+  "translated_text": "Please select a prospect gen form before syncing!"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-175611d6e620",
+  "language": "en",
+  "source_text": "Please specify a reason for losing the deal.",
+  "translated_text": "Please specify a reason for losing the client."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-2ba08dc3e713",
+  "language": "en",
+  "source_text": "Please specify a reason for losing the lead.",
+  "translated_text": "Please specify a reason for losing the prospect."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-efb384e13913",
+  "language": "en",
+  "source_text": "Please specify the reason for losing the deal.",
+  "translated_text": "Please specify the reason for losing the client."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-201b8f518b18",
+  "language": "en",
+  "source_text": "Please specify the reason for losing the lead.",
+  "translated_text": "Please specify the reason for losing the prospect."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-bf41b60bfcc1",
+  "language": "en",
+  "source_text": "Projected vs actual revenue based on deal probability",
+  "translated_text": "Projected vs actual revenue based on client probability"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-78db8a7f6f99",
+  "language": "en",
+  "source_text": "Reopen lead/deal on new communication",
+  "translated_text": "Reopen prospect/client on new communication"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-03f6bb2c2a07",
+  "language": "en",
+  "source_text": "Restrict visibility of Leads and Deals based on a reporting tree.",
+  "translated_text": "Restrict visibility of Prospects and Clients based on a reporting tree."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-018934270002",
+  "language": "en",
+  "source_text": "Reused Deal {0}",
+  "translated_text": "Reused Client {0}"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-14cc08b61579",
+  "language": "en",
+  "source_text": "Select the deal status to trigger the auto customer creation in ERPNext",
+  "translated_text": "Select the client status to trigger the auto customer creation in ERPNext"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-199c9f478cee",
+  "language": "en",
+  "source_text": "Send and receive email from the CRM, and keep every conversation on the right lead or deal.",
+  "translated_text": "Send and receive email from the CRM, and keep every conversation on the right prospect or client."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-54caa1263c99",
+  "language": "en",
+  "source_text": "Start with sample 10 leads",
+  "translated_text": "Start with sample 10 prospects"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-0b47497a7841",
+  "language": "en",
+  "source_text": "Start with the leads you already have, or explore the CRM with sample data first.",
+  "translated_text": "Start with the prospects you already have, or explore the CRM with sample data first."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-d554b7e0f0b8",
+  "language": "en",
+  "source_text": "Sync Successful, CRM Lead: {0}!",
+  "translated_text": "Sync Successful, CRM Prospect: {0}!"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-bba7fba328c7",
+  "language": "en",
+  "source_text": "Tasks are to-dos for you and your team, like a follow-up call or sending a quote. Add them here or from a lead or deal.",
+  "translated_text": "Tasks are to-dos for you and your team, like a follow-up call or sending a quote. Add them here or from a prospect or client."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-8b29bcd31b42",
+  "language": "en",
+  "source_text": "The brief can only show Lead, Deal or Both",
+  "translated_text": "The brief can only show Prospect, Client or Both"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-413a164d589f",
+  "language": "en",
+  "source_text": "Total Leads",
+  "translated_text": "Total Prospects"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-8c8043c3e8d6",
+  "language": "en",
+  "source_text": "Total leads",
+  "translated_text": "Total prospects"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-4813f37c2494",
+  "language": "en",
+  "source_text": "Total number of leads",
+  "translated_text": "Total number of prospects"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-9fc86edb7f65",
+  "language": "en",
+  "source_text": "Total number of non won/lost deals",
+  "translated_text": "Total number of non won/lost clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-2ad688f931c3",
+  "language": "en",
+  "source_text": "Total number of won deals based on its closure date",
+  "translated_text": "Total number of won clients based on its closure date"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-f1e9e1246d17",
+  "language": "en",
+  "source_text": "Update the modified timestamp on new email communication & comments for leads & deals",
+  "translated_text": "Update the modified timestamp on new email communication & comments for prospects & clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-6eb6dad4eb65",
+  "language": "en",
+  "source_text": "Upload a spreadsheet of your existing leads.",
+  "translated_text": "Upload a spreadsheet of your existing prospects."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-4b2d2c2fa3c5",
+  "language": "en",
+  "source_text": "Use New Deal to create a deal for this contact.",
+  "translated_text": "Use New Client to create a client for this contact."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-553c9524c69c",
+  "language": "en",
+  "source_text": "Use New Deal to create a deal for this organization.",
+  "translated_text": "Use New Client to create a client for this organization."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-95b15072dea1",
+  "language": "en",
+  "source_text": "View 1 deal",
+  "translated_text": "View 1 client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-b6aaa08ff369",
+  "language": "en",
+  "source_text": "View 1 lead",
+  "translated_text": "View 1 prospect"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-bc5fe70adc6c",
+  "language": "en",
+  "source_text": "View deals",
+  "translated_text": "View clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-50f1dc4149e3",
+  "language": "en",
+  "source_text": "View leads",
+  "translated_text": "View prospects"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-165dec8a0ae0",
+  "language": "en",
+  "source_text": "View {0} deals",
+  "translated_text": "View {0} clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-dc7128560af7",
+  "language": "en",
+  "source_text": "View {0} leads",
+  "translated_text": "View {0} prospects"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-3f6bcd7392d2",
+  "language": "en",
+  "source_text": "Welcome {0}, lets add your first lead",
+  "translated_text": "Welcome {0}, lets add your first prospect"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-2e1c34afbc8a",
+  "language": "en",
+  "source_text": "Which deals have stalled?",
+  "translated_text": "Which clients have stalled?"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-61c9433e5040",
+  "language": "en",
+  "source_text": "Won Deals",
+  "translated_text": "Won Clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-004ecfc8a0ae",
+  "language": "en",
+  "source_text": "Won deals",
+  "translated_text": "Won clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-6c40b615b450",
+  "language": "en",
+  "source_text": "You are not permitted to create leads.",
+  "translated_text": "You are not permitted to create prospects."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-b06ed06af324",
+  "language": "en",
+  "source_text": "You will need a Meta developer account and an access token to sync leads from Facebook. Read more",
+  "translated_text": "You will need a Meta developer account and an access token to sync prospects from Facebook. Read more"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-41b369319e77",
+  "language": "en",
+  "source_text": "You won't see this guided setup again. You can still connect email, import leads and invite your team from Settings.",
+  "translated_text": "You won't see this guided setup again. You can still connect email, import prospects and invite your team from Settings."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-7169e2535c2d",
+  "language": "en",
+  "source_text": "Your biggest open deals by value",
+  "translated_text": "Your biggest open clients by value"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-4106049f4e0c",
+  "language": "en",
+  "source_text": "converted the lead to this deal",
+  "translated_text": "converted the prospect to this client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-c86b0a4c515f",
+  "language": "en",
+  "source_text": "created this deal",
+  "translated_text": "created this client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-2016ac771a69",
+  "language": "en",
+  "source_text": "created this lead",
+  "translated_text": "created this prospect"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-60f59e2b541c",
+  "language": "en",
+  "source_text": "deal",
+  "translated_text": "client"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-4b5d7ce55386",
+  "language": "en",
+  "source_text": "deals",
+  "translated_text": "clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-8cb33b2754e5",
+  "language": "en",
+  "source_text": "lead",
+  "translated_text": "prospect"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-68c165671716",
+  "language": "en",
+  "source_text": "leads",
+  "translated_text": "prospects"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-28617dd82f0f",
+  "language": "en",
+  "source_text": "{0} leads are ready to import. Here are the first few rows.",
+  "translated_text": "{0} prospects are ready to import. Here are the first few rows."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-e8d9ff5f0a14",
+  "language": "en",
+  "source_text": "{0} leads imported",
+  "translated_text": "{0} prospects imported"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-dbf9b7762a40",
+  "language": "en",
+  "source_text": "{0} leads imported, {1} rows failed.",
+  "translated_text": "{0} prospects imported, {1} rows failed."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-9f4522b5c7d2",
+  "language": "en",
+  "source_text": "{0} leads imported.",
+  "translated_text": "{0} prospects imported."
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-8bf889abf9b5",
+  "language": "en",
+  "source_text": "{0} more deals",
+  "translated_text": "{0} more clients"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-eb7ba53bcdfa",
+  "language": "en",
+  "source_text": "{0} more leads",
+  "translated_text": "{0} more prospects"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-52fa930296e5",
+  "language": "en",
+  "source_text": "{0} older deal conversations",
+  "translated_text": "{0} older client conversations"
+ },
+ {
+  "doctype": "Translation",
+  "name": "ajyad-en-c3bda00fb4cc",
+  "language": "en",
+  "source_text": "{0} older lead conversations",
+  "translated_text": "{0} older prospect conversations"
+ }
+]
