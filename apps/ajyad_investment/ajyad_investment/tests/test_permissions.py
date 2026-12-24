@@ -83,15 +83,14 @@ class TestRolePermissions(IntegrationTestCase):
 
 	def test_iban_is_masked_for_sales_user(self):
 		iban = dummy_iban("00000000000901")
-		deal = client("Individual", [make_person("Dummy Perm C3")], deal_owner=SU)
-		deal.append("bank_accounts", bank_account(iban))
+		deal = client("Individual", [make_person("Dummy Perm C3")], deal_owner=SU, **bank_account(iban))
 		deal.insert()
 		for user, visible in ((MGR, True), (CO, True), (SU, False)):
 			with self.subTest(user=user):
 				frappe.set_user(user)
 				doc = frappe.get_doc("CRM Deal", deal.name)
 				doc.apply_fieldlevel_read_permissions()
-				self.assertEqual(doc.bank_accounts[0].iban == iban, visible)
+				self.assertEqual(doc.iban == iban, visible)
 
 	def test_compliance_reads_every_client_and_sales_user_only_their_own(self):
 		other = client("Individual", [make_person("Dummy Perm C4")], deal_owner=MGR).insert()

@@ -10,6 +10,7 @@ from frappe.tests import IntegrationTestCase
 from ajyad_investment.importer import ImportFailed, run
 from ajyad_investment.tests import dummy_workbook
 from ajyad_investment.tests.dummy_workbook import CIFS, PRODUCT
+from ajyad_investment.tests.utils import dummy_iban
 
 COUNTED = ["CRM Deal", "Contact", "CRM Organization", "Related Party", "Client Document", "Client Subscription", "Investment Transaction", "Address"]
 
@@ -70,12 +71,11 @@ class TestImporter(IntegrationTestCase):
 		self.assertEqual((person.risk_rating, person.document_folder, person.investing_on_own_behalf), ("Low", "Dummy/Folder/A", "No"))
 		self.assertEqual(person.client_country, "Bahrain")
 		self.assertEqual(person.total_commitment, "USD 100,000.00")
-		[account] = person.bank_accounts
 		self.assertEqual(
-			(account.bank_name, account.country, account.account_holder_name, account.swift_code),
+			(person.bank_name, person.bank_country, person.account_holder_name, person.swift_code),
 			("Dummy Bank", "Bahrain", "Dummy Import Person A", "DUMYBHBM"),
 		)
-		self.assertEqual((account.currency, account.is_primary, account.is_verified), ("USD", "Yes", "No"))
+		self.assertEqual((person.account_currency, person.primary_account, person.bank_verified), ("USD", "Yes", "No"))
 		contact = frappe.get_doc("Contact", person.contacts[0].contact)
 		self.assertEqual(contact.first_name, "Dummy Import Person A")  # no guessed split
 		self.assertEqual([p.phone for p in contact.phone_nos], ["+97330000001", "+97330000002"])  # code not doubled
@@ -150,6 +150,16 @@ class TestImporter(IntegrationTestCase):
 		self.assertIn("column V (Email)", errors)
 		for value in ("Dummy Unknown Manager", "BAD", "not-an-email", "Dummy Import", "DUMYBHBM", "Dummy Road"):
 			self.assertNotIn(value, errors)
+
+	def test_a_second_bank_account_for_a_client_is_an_error(self):
+		def two_accounts(rows):
+			second = dict(rows["Bank Details"][0])
+			second["E"] = dummy_iban("00000000080009")
+			rows["Bank Details"].append(second)
+
+		result = run(**self.files(two_accounts))
+		errors = "\n".join(result["errors"])
+		self.assertIn("tab 'Bank Details', row 9, column A (Client): this client already has a bank account", errors)
 
 	def test_a_changed_header_stops_before_reading_rows(self):
 		files = self.files()

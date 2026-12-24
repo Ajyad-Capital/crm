@@ -35,7 +35,7 @@ def layout_fields(doctype, type):
 class TestLayouts(IntegrationTestCase):
 	def test_client_page_shows_client_fields_not_products(self):
 		fields = layout_fields("CRM Deal", "Data Fields")
-		for field in ("cif", "client_type", "client_name", "bank_accounts", "related_records", "total_commitment"):
+		for field in ("cif", "client_type", "client_name", "bank_name", "iban", "swift_code", "related_records", "total_commitment"):
 			self.assertIn(field, fields)
 		self.assertNotIn("products", fields)
 

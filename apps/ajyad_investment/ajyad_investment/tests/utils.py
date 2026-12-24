@@ -45,14 +45,14 @@ def dummy_iban(account="00000000000001", bank="DUMY", country="BH"):
 
 
 def bank_account(iban, **kw):
-	"""A dummy bank account row for a client's Bank Accounts table."""
+	"""Dummy bank account fields for a client."""
 	return {
 		"bank_name": "Dummy Bank",
-		"country": "Bahrain",
+		"bank_country": "Bahrain",
 		"account_holder_name": "Dummy Holder",
 		"iban": iban,
 		"swift_code": "DUMYBHBM",
-		"currency": "USD",
+		"account_currency": "USD",
 		**kw,
 	}
 

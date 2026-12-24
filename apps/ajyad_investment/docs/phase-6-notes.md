@@ -66,8 +66,8 @@ The report never prints a cell value, except the text of a header row, which hol
   other rows are skipped with a warning. Role text (B) and ownership (H) are not kept. Rows with no
   name are skipped with a warning. The ID number becomes a National ID if it is 9 digits,
   otherwise a Passport.
-- **Bank Details:** each account keeps its own bank name, country, holder name and SWIFT / BIC
-  code (the separate bank list was removed after review). A bad SWIFT code stops the import. A
+- **Bank Details:** the account is kept on the client, one per client; a second row for the
+  same client stops the import. Bank name, country, holder name and SWIFT / BIC are stored with it. A bad SWIFT code stops the import. A
   holder name different from the client name, a blank holder name (the client name is used) and
   IBAN country differences are warnings. Primary and Verified become Yes or No.
 - **KYC & Compliance:** risk rating, and three documents ("Completed" means Valid). Phase 2 columns

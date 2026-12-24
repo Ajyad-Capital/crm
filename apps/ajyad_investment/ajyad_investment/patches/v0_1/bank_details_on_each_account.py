@@ -9,6 +9,8 @@ TABLE = "`tabClient Bank Account`"
 
 
 def execute():
+	if not frappe.db.table_exists("Client Bank Account"):
+		return
 	if frappe.db.has_column("Client Bank Account", "bank") and frappe.db.table_exists("Client Bank"):
 		frappe.db.sql(
 			f"""update {TABLE} a join `tabClient Bank` b on b.name = a.bank

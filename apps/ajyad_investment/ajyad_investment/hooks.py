@@ -77,7 +77,7 @@ doc_events = {
 		"validate": [
 			"ajyad_investment.cif.validate_cif",
 			f"{_RULES}.validate_client",
-			"ajyad_investment.bank_accounts.validate_bank_accounts",
+			"ajyad_investment.bank_accounts.validate_bank_account",
 			"ajyad_investment.related_parties.validate_related_parties",
 			f"{_LIST}.set_client_columns",
 		],

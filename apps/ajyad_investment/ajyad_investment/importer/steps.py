@@ -33,6 +33,10 @@ DEAL = "CRM Deal"
 ORG = "CRM Organization"
 DOC = "Client Document"
 TX_FILE = "transactions.csv"
+def _bank_label():
+	return frappe._("Bank account")
+
+
 TX_HEADERS = ["cif", "product", "credit_date", "amount", "bank_reference"]
 
 # Columns whose values identify people; removed from every error message, not only their row's.
@@ -613,6 +617,7 @@ class Importer:
 	# ---- 7. Bank accounts -------------------------------------------------------------
 
 	def bank_accounts(self):
+		"""One bank account per client, kept on the client: a second row for a client is an error."""
 		rows_by_client = {}
 		for row in self.sheets[config.BANKS].rows():
 			client = self.find_client(row)
@@ -620,47 +625,45 @@ class Importer:
 				rows_by_client.setdefault(client.cif, []).append(row)
 		for cif, rows in rows_by_client.items():
 			client = self.clients[cif]
+			for extra in rows[1:]:
+				extra.error("A", "this client already has a bank account on an earlier row; a client has one")
+			row = rows[0]
 			deal = frappe.get_doc(DEAL, client.deal)
-			for row in rows:
-				holder = row.get("D")
-				if not holder:
-					holder = deal.client_name
-					row.warn("D", "account holder name is blank; used the client name")
-				elif norm(holder) != norm(deal.client_name):
-					row.warn("D", "account holder name differs from the client name")
-				yes_no = lambda column: "Yes" if row.get(column, as_check) else "No"  # noqa: E731
-				iban = normalize_iban(row.get("E"))
-				if not iban:
-					row.error("E", "IBAN is blank")
-					continue
-				values = {
-					"bank_name": row.get("B"),
-					"country": self.country(row, "C"),
-					"account_holder_name": holder,
-					"iban": iban,
-					"swift_code": row.get("F"),
-					"currency": self.currency(row, "G"),
-					"is_primary": yes_no("H"),
-					"is_verified": yes_no("I"),
-					"verification_method": row.get("J"),
-					"verification_date": row.get("K", as_date),
-					"verified_by": self.user(row, "L"),
-				}
-				with self.guard(row, "E") as g:
-					deal = frappe.get_doc(DEAL, client.deal)
-					existing = next((r for r in deal.bank_accounts if normalize_iban(r.iban) == iban), None)
-					if existing:
-						existing.update(values)
-					else:
-						deal.append("bank_accounts", values)
-					deal.save()
-					self.report.count("Client Bank Account", "updated" if existing else "created")
-				if g.ok:
-					# Bank warnings (IBAN country, verification); client warnings are reported later.
-					for message in frappe.get_message_log():
-						text = message.get("message") if isinstance(message, dict) else str(message)
-						if "related party" not in text.lower():
-							row.warn("E", redact(text, [*row.values(), *self.sensitive]))
+			holder = row.get("D")
+			if not holder:
+				holder = deal.client_name
+				row.warn("D", "account holder name is blank; used the client name")
+			elif norm(holder) != norm(deal.client_name):
+				row.warn("D", "account holder name differs from the client name")
+			iban = normalize_iban(row.get("E"))
+			if not iban:
+				row.error("E", "IBAN is blank")
+				continue
+			values = {
+				"bank_name": row.get("B"),
+				"bank_country": self.country(row, "C"),
+				"account_holder_name": holder,
+				"iban": iban,
+				"swift_code": row.get("F"),
+				"account_currency": self.currency(row, "G"),
+				"primary_account": "Yes" if row.get("H", as_check) else "No",
+				"bank_verified": "Yes" if row.get("I", as_check) else "No",
+				"verification_method": row.get("J"),
+				"verification_date": row.get("K", as_date),
+				"verified_by": self.user(row, "L"),
+			}
+			with self.guard(row, "E") as g:
+				deal = frappe.get_doc(DEAL, client.deal)
+				existing = bool(deal.get("iban"))
+				deal.update(values)
+				deal.save()
+				self.report.count("Bank account", "updated" if existing else "created")
+			if g.ok:
+				# Bank warnings (IBAN country); client warnings are reported later.
+				for message in frappe.get_message_log():
+					text = message.get("message") if isinstance(message, dict) else str(message)
+					if text.startswith(_bank_label()):
+						row.warn("E", redact(text, [*row.values(), *self.sensitive]))
 
 	# ---- 8. Related parties: the people who sign for the client (Sole or Joint) -------
 

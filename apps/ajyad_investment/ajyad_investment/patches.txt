@@ -10,3 +10,4 @@ ajyad_investment.patches.v0_1.setup_permissions
 ajyad_investment.patches.v0_1.fill_client_list_columns
 ajyad_investment.patches.v0_1.remove_inner_related_parties_tab
 ajyad_investment.patches.v0_1.bank_details_on_each_account
+ajyad_investment.patches.v0_1.bank_account_on_client

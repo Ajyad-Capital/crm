@@ -63,7 +63,7 @@ These store lines that the diagram shows inside a box. They are not separate mod
 | Diagram line | Stored in |
 | --- | --- |
 | KYC documents, KYB documents, CR number | Client Document + Client Document Type |
-| Bank details | Client Bank Account (child of Client) |
+| Bank details | Fields on the Client (one account per client) |
 | Linked contacts, on Client and Prospect | CRM Contacts (existing child table) |
 | Linked contacts, on Organization | Organization Contact (child) |
 | Tax residency | Tax Residency (child of Contact and Organization) |
@@ -120,11 +120,11 @@ Principles:
 | statement_frequency | Select: Monthly, Quarterly, Semi-annual, Annual | |
 | source_of_funds | Small Text | |
 | investing_on_own_behalf | Select: Yes, No | Individual and Joint only. Recorded only; no UBO rule **[DECIDED, owner]** |
-| bank_accounts | Table: Client Bank Account | |
+| Bank account fields | See below | One account per client |
 | document_folder | Data | Location of scanned files |
 | client_remarks | Small Text | |
 
-**Client Bank Account (child):** **[DECIDED, owner, after phase 6 review]** bank_name*, country* (Link Country), account_holder_name*, iban*, swift_code* ("SWIFT / BIC Code"), currency* ("Account Currency", Link Currency), is_primary* ("Primary Account": Yes/No), is_verified* (Yes/No). Optional: verification_method (text), verification_date (Date), verified_by (Link User). Also kept from 4.6: allow_shared_iban and shared_iban_allowed_by (Compliance only). The separate Client Bank list was removed; each account holds its own bank details.
+**Bank account (fields on the Client, section "Bank Account"):** **[DECIDED, owner, after phase 6 review]** One account per client, entered as a form like the Client section. bank_name, bank_country (Link Country), account_holder_name, iban, swift_code ("SWIFT / BIC Code"), account_currency (Link Currency), primary_account (Yes/No), bank_verified ("Is Verified", Yes/No). Optional: verification_method (text), verification_date (Date), verified_by (Link User). Also kept from 4.6: allow_shared_iban and shared_iban_allowed_by (Compliance only). The account is optional; once any detail is entered, bank name, country, holder name, IBAN, SWIFT / BIC and currency are required. The Client Bank Account and Client Bank DocTypes were removed.
 
 ### 3.2 Prospect (CRM Lead)
 
@@ -322,7 +322,7 @@ The standard "Convert to Deal" dialog and bulk action call the same function. Re
 
 - Remove spaces from the IBAN, convert to upper case and validate the check digits.
 - The same IBAN cannot be on two clients, except where a user with the Compliance role allows it.
-- At most one primary account per client.
+- One bank account per client.
 - The SWIFT / BIC code is cleaned (spaces removed, upper case) and must be 8 or 11 characters.
 - The verification details are optional **[DECIDED, owner]**.
 - A warning, not an error, when the IBAN's country differs from the account's country.
@@ -502,6 +502,7 @@ In every data tab, row 4 holds the headers, row 5 the hints, row 6 an example ro
 | A | client |
 | B, C, F | bank_name, country, swift_code |
 | D | account_holder_name. Warn if it differs from the client name; if blank, use the client name and warn |
+| (rows) | One row per client. A second row for the same client stops the import |
 | E, G, H, I | iban, currency, is_primary (Yes/No), is_verified (Yes/No) |
 | J, K, L | verification_method, verification_date, verified_by |
 | M | Skip (calculated) |

@@ -36,9 +36,18 @@ CLIENT_SECTIONS = [
 		("preferred_contact_method", "communication_preference", "statement_frequency"),
 		("document_folder", "client_remarks"),
 	),
-	section("bank_accounts", "Bank Accounts", ("bank_accounts",)),
+	section(
+		"bank_account",
+		"Bank Account",
+		("bank_name", "bank_country", "account_holder_name", "iban"),
+		("swift_code", "account_currency", "primary_account", "bank_verified"),
+		("verification_method", "verification_date", "verified_by", "allow_shared_iban", "shared_iban_allowed_by"),
+	),
 	section("related_records", "Related Records", ("related_records",), hideLabel=True),
 ]
+
+# Sections this app added earlier, and the section that now takes each one's place.
+OLD_SECTIONS = {MARK + "bank_accounts": MARK + "bank_account"}
 
 # The Related Parties tab once added inside the Client details; it is now a page tab in /crm.
 OLD_TABS = {MARK + "related_parties_tab": "Client Details"}
@@ -95,9 +104,29 @@ PRODUCT_FIELDS = {"products", "total", "net_total"}
 def setup_crm_layouts():
 	_tabs_layout("CRM Deal", CLIENT_SECTIONS)
 	_remove_old_tabs("CRM Deal")
+	_swap_sections("CRM Deal", OLD_SECTIONS, CLIENT_SECTIONS)
 	_tabs_layout("CRM Lead", PROSPECT_SECTIONS)
 	_side_panel("Contact", CONTACT_SECTIONS)
 	_side_panel("CRM Organization", ORGANIZATION_SECTIONS)
+
+
+def _swap_sections(doctype, old_sections, current):
+	"""In a layout set up earlier, put each replaced section's successor in its place."""
+	doc, tabs = _load(doctype, "Data Fields")
+	if not tabs or "sections" not in tabs[0]:
+		return
+	by_name = {s["name"]: s for s in current}
+	changed = False
+	for tab in tabs:
+		sections = tab.get("sections", [])
+		for i, section in enumerate(sections):
+			new = old_sections.get(section.get("name"))
+			if new and new in by_name:
+				sections[i] = by_name[new]
+				changed = True
+	if changed:
+		doc.layout = json.dumps(tabs)
+		doc.save(ignore_permissions=True)
 
 
 def _has_ours(sections) -> bool:
