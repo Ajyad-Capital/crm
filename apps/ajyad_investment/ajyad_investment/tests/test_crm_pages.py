@@ -39,6 +39,21 @@ class TestLayouts(IntegrationTestCase):
 			self.assertIn(field, fields)
 		self.assertNotIn("products", fields)
 
+	def test_client_page_has_a_related_parties_tab(self):
+		from crm.fcrm.doctype.crm_fields_layout.crm_fields_layout import get_fields_layout
+
+		tabs = get_fields_layout("CRM Deal", "Data Fields")
+		self.assertEqual([t.get("label") for t in tabs[:2]], ["Client Details", "Related Parties"])
+		second = [
+			f["fieldname"] if isinstance(f, dict) else f
+			for s in tabs[1]["sections"]
+			for c in s["columns"]
+			for f in c["fields"]
+		]
+		self.assertEqual(second, ["related_parties_html"])
+		setup_crm_layouts()  # running again adds no second copy
+		self.assertEqual(len(get_fields_layout("CRM Deal", "Data Fields")), len(tabs))
+
 	def test_prospect_page_shows_prospect_fields(self):
 		fields = layout_fields("CRM Lead", "Data Fields")
 		for field in ("client_type", "client_organization", "contacts", "converted_client"):
