@@ -70,6 +70,7 @@ bench --site $TEST_SITE list-apps | grep -qx ajyad_investment || bench --site $T
 bench --site $TEST_SITE set-config developer_mode 1
 bench --site $TEST_SITE set-config mute_emails 1
 bench --site $TEST_SITE set-config allow_tests true
+bench --site $TEST_SITE set-config allowed_referrers '["http://ajyad-test.localhost:8080"]' --parse
 bench --site $TEST_SITE migrate
 
 bench start
