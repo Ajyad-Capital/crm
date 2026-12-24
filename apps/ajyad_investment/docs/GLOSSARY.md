@@ -30,6 +30,7 @@ What opens when you click a client in the Clients list.
 | — **Related Records panel** | The list of the client's documents and subscriptions, with links into Desk |
 | **Related Parties tab** | The people who sign on behalf of the client |
 | — **Related parties list** | A list like the Clients list. Columns: Name, Signing Authority, Mobile, Email; click a row to open the Contact page |
+| — **Filters** | Above the list: a **search box** (name, mobile or email) and a **signing authority filter** (All, Sole, Joint), with **Clear** |
 | — **Add Related Party button** | Top right of the tab; opens the **Add Related Party form** |
 | — **Row menu** (⋯) | At the end of each row: **Make Sole / Make Joint**, **Remove** |
 | **Side panel** | The column on the right of the page, with the client's contacts or organization and other details |
