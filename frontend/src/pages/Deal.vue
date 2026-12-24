@@ -343,6 +343,7 @@ import EmailIcon from '@/components/Icons/EmailIcon.vue'
 import Email2Icon from '@/components/Icons/Email2Icon.vue'
 import CommentIcon from '@/components/Icons/CommentIcon.vue'
 import DetailsIcon from '@/components/Icons/DetailsIcon.vue'
+import ContactsIcon from '@/components/Icons/ContactsIcon.vue'
 import PhoneIcon from '@/components/Icons/PhoneIcon.vue'
 import TaskIcon from '@/components/Icons/TaskIcon.vue'
 import NoteIcon from '@/components/Icons/NoteIcon.vue'
@@ -774,6 +775,14 @@ const tabs = computed(() => {
       value: 'data',
       label: __('Data'),
       iconLeft: DetailsIcon,
+    },
+    {
+      // Ajyad Capital: investment clients (ajyad_investment app) only.
+      name: 'Related Parties',
+      value: 'related-parties',
+      label: __('Related Parties'),
+      iconLeft: ContactsIcon,
+      condition: () => Boolean(doc.value.client_type),
     },
     {
       name: 'Calls',

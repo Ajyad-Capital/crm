@@ -11,6 +11,10 @@
   />
   <FadedScrollableDiv class="flex flex-col h-full overflow-y-auto">
     <QuotationsList v-if="title == 'Quotations'" :deal="docname" />
+    <RelatedPartiesList
+      v-else-if="title == 'Related Parties'"
+      :deal="docname"
+    />
     <div
       v-else-if="all_activities?.loading"
       class="flex flex-1 flex-col items-center justify-center gap-3 text-2xl-medium text-ink-gray-4"
@@ -523,6 +527,7 @@ import { useNoteView } from '@/composables/noteView'
 import TaskArea from '@/components/Activities/TaskArea.vue'
 import AttachmentArea from '@/components/Activities/AttachmentArea.vue'
 import QuotationsList from '@/components/Activities/QuotationsList.vue'
+import RelatedPartiesList from '@/components/Activities/RelatedPartiesList.vue'
 import DataFields from '@/components/Activities/DataFields.vue'
 import UserAvatar from '@/components/UserAvatar.vue'
 import ActivityIcon from '@/components/Icons/ActivityIcon.vue'
