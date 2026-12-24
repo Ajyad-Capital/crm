@@ -37,3 +37,4 @@ docker compose -p crm-investments -f docker/docker-compose.dev.yml exec frappe \
 - [Phase 2 notes](docs/phase-2-notes.md): client rules, statuses and the choices to confirm.
 - [Phase 3 notes](docs/phase-3-notes.md): related parties, bank accounts, CIF and conversion.
 - [Phase 4 notes](docs/phase-4-notes.md): products, subscriptions, transactions and distributions.
+- [Phase 5 notes](docs/phase-5-notes.md): screens, client list, reports and what each role can see.
