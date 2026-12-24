@@ -15,7 +15,12 @@ fixtures = [
 	{"dt": "Role", "filters": [["role_name", "in", ["Compliance"]]]},
 ]
 
+before_install = "ajyad_investment.install.before_install"
 after_install = "ajyad_investment.install.after_install"
+
+# CRM limits non-managers to their own prospects and clients; Compliance must read all (section 8).
+before_request = ["ajyad_investment.permissions.exempt_compliance_from_crm_visibility"]
+before_job = ["ajyad_investment.permissions.exempt_compliance_from_crm_visibility"]
 
 _OC = "ajyad_investment.organization_contacts"
 _RULES = "ajyad_investment.client_rules"

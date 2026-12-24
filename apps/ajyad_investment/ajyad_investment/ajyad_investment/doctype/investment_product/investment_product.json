@@ -151,6 +151,12 @@
    "report": 1,
    "role": "Sales User",
    "share": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Compliance"
   }
  ],
  "sort_field": "creation",
