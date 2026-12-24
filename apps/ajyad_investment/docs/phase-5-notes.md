@@ -107,4 +107,6 @@ permissions with masking. The owner chose these four options at the start of the
 - **Emails tab hidden on investment clients** (owner's request). `Deal.vue` hides the Emails page tab
   when the client has a client type; the header's email button opens the email box in the Activity
   tab instead. Ordinary CRM deals keep the tab.
+- **Data tab first on investment clients** (owner's request). `Deal.vue` moves the Data tab to the
+  front when the client has a client type.
 - The Related Records panel inside Data now lists documents and subscriptions only.

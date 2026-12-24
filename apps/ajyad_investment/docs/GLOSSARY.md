@@ -22,7 +22,7 @@ What opens when you click a client in the Clients list.
 | Name | What it is |
 | --- | --- |
 | **Header** | The top bar: the breadcrumb (Clients / client name) and the **status button** (Active, Dormant, Suspended, Closed) |
-| **Page tabs** | The row of tabs: Activity, Emails, Comments, **Data**, **Related Parties**, Calls, Tasks, Notes, Attachments |
+| **Page tabs** | The row of tabs: **Data**, Activity, Comments, **Related Parties**, Calls, Tasks, Notes, Attachments |
 | **Data tab** | The client's details, in sections: |
 | — **Client section** | CIF, client type, client name, client since, owner, officer, account number, risk rating, country, total commitment, own-behalf, source of funds |
 | — **Preferences and records section** | Contact method, communication preference, statement frequency, document folder, remarks |

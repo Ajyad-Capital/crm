@@ -825,6 +825,11 @@ const tabs = computed(() => {
       condition: () => canViewQuotations.value,
     },
   ]
+  // Ajyad Capital: on investment clients (ajyad_investment app) the Data tab comes first.
+  if (doc.value.client_type) {
+    const data = tabOptions.findIndex((tab) => tab.name === 'Data')
+    tabOptions.unshift(...tabOptions.splice(data, 1))
+  }
   return tabOptions.filter((tab) => (tab.condition ? tab.condition() : true))
 })
 
