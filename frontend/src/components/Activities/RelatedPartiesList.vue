@@ -31,7 +31,36 @@
       <span>{{ __('No related parties yet') }}</span>
     </div>
     <div v-else class="flex min-h-0 flex-1 flex-col pb-8">
+      <div class="mb-3 flex flex-wrap items-center gap-2">
+        <TextInput
+          v-model="search"
+          class="w-60"
+          type="text"
+          :placeholder="__('Search name, mobile or email')"
+        >
+          <template #prefix>
+            <FeatherIcon name="search" class="h-4 w-4 text-ink-gray-5" />
+          </template>
+        </TextInput>
+        <Select v-model="signing" class="w-44" :options="signingOptions" />
+        <Button
+          v-if="search || signing"
+          variant="ghost"
+          :label="__('Clear')"
+          @click="clearFilters"
+        />
+        <span class="ml-auto text-sm text-ink-gray-5">
+          {{ __('{0} of {1}', [rows.length, parties.data.length]) }}
+        </span>
+      </div>
+      <div
+        v-if="!rows.length"
+        class="flex flex-1 flex-col items-center justify-center gap-2 py-10 text-base text-ink-gray-5"
+      >
+        {{ __('No related parties match these filters') }}
+      </div>
       <ListView
+        v-else
         :columns="columns"
         :rows="rows"
         :options="{
@@ -108,14 +137,24 @@ import ListRows from '@/components/ListViews/ListRows.vue'
 import LoadingIndicator from '@/components/Icons/LoadingIndicator.vue'
 import { addRelatedParty } from '@/components/Activities/addRelatedParty'
 import { useDocument } from '@/data/document'
-import { Avatar, Badge, Dropdown, call, createResource, toast } from 'frappe-ui'
+import {
+  Avatar,
+  Badge,
+  Dropdown,
+  FeatherIcon,
+  Select,
+  TextInput,
+  call,
+  createResource,
+  toast,
+} from 'frappe-ui'
 import {
   ListView,
   ListHeader,
   ListHeaderItem,
   ListRowItem,
 } from 'frappe-ui/experimental'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 const props = defineProps({
   deal: { type: String, required: true },
@@ -139,9 +178,33 @@ const columns = [
 ]
 
 // The list keys rows by `name`: the contact.
-const rows = computed(() =>
-  (parties.data || []).map((r) => ({ ...r, name: r.contact, actions: '' })),
-)
+// Filters, applied in the browser: the list holds one client's related parties.
+const search = ref('')
+const signing = ref('')
+const signingOptions = [
+  { label: __('All signing authorities'), value: '' },
+  { label: __('Sole'), value: 'Sole' },
+  { label: __('Joint'), value: 'Joint' },
+]
+
+function clearFilters() {
+  search.value = ''
+  signing.value = ''
+}
+
+const rows = computed(() => {
+  const text = search.value.trim().toLowerCase()
+  return (parties.data || [])
+    .filter((r) => !signing.value || r.signing_authority === signing.value)
+    .filter(
+      (r) =>
+        !text ||
+        [r.contact_name, r.mobile_no, r.email_id].some((v) =>
+          (v || '').toLowerCase().includes(text),
+        ),
+    )
+    .map((r) => ({ ...r, name: r.contact, actions: '' }))
+})
 
 function refresh() {
   parties.reload()
