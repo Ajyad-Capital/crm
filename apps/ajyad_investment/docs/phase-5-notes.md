@@ -124,5 +124,6 @@ permissions with masking. The owner chose these four options at the start of the
   The Products list now opens it; distributions stay in Desk.
 - **Subscriptions page tab on investment clients** (owner's request): `Deal.vue`, `Activities.vue`,
   `ActivityHeader.vue` and `components/Activities/ClientSubscriptionsList.vue`, with data from
-  `products.get_client_subscriptions`. The Related Records panel now lists documents only.
+  `products.get_client_subscriptions`. The Related Records panel now lists documents only. **Add Subscription** opens a popup
+  form (`components/Activities/addSubscription.js`).
 - The Related Records panel inside Data now lists documents and subscriptions only.

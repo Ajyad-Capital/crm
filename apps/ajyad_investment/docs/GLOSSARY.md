@@ -47,7 +47,8 @@ What opens when you click a client in the Clients list.
 | — **Filters** | Above the list: a **search box** (name, mobile or email) and a **signing authority filter** (All, Sole, Joint), with **Clear** |
 | — **Add Related Party button** | Top right of the tab; opens the **Add Related Party form** |
 | — **Row menu** (⋯) | At the end of each row: **Make Sole / Make Joint**, **Remove** |
-| **Subscriptions tab** | The client's **subscriptions list**: product, commitment, subscribed on, status, funds received, balance to pay, distributions. Click a row to open the product; **Add Subscription** opens a new one in Desk with the client filled in |
+| **Subscriptions tab** | The client's **subscriptions list**: product, commitment, subscribed on, status, funds received, balance to pay, distributions. Click a row to open the product; **Add Subscription** opens the **Add Subscription form** |
+| — **Add Subscription form** | A popup: Product, Commitment Amount, Units, Subscription Date, Status, Agreement Signed, Remarks. The client is filled in and the currency comes from the product |
 | **Side panel** | The narrow column beside the page tabs. Its top line shows the client's **CIF** (click to copy); below are the client's contacts or organization and other details |
 
 ### Add Related Party form

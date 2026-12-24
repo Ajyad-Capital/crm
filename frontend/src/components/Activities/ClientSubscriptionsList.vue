@@ -11,7 +11,6 @@
         :label="__('Add Subscription')"
         variant="solid"
         iconLeft="lucide-plus"
-        :tooltip="__('Opens a new subscription in Desk')"
         @click="addSubscription"
       />
     </div>
@@ -82,7 +81,8 @@ import ListRows from '@/components/ListViews/ListRows.vue'
 import { formatDate } from '@/utils'
 import { formatCurrency } from '@/utils/numberFormat'
 import LucidePackage from '~icons/lucide/package'
-import { Badge, createResource } from 'frappe-ui'
+import { addSubscription as addSubscriptionForm } from '@/components/Activities/addSubscription'
+import { Badge, createResource, toast } from 'frappe-ui'
 import {
   ListView,
   ListHeader,
@@ -148,8 +148,12 @@ const rows = computed(() =>
   })),
 )
 
-function addSubscription() {
-  window.location.href = `/app/client-subscription/new?client=${encodeURIComponent(props.deal)}`
+async function addSubscription() {
+  const data = await addSubscriptionForm(props.deal)
+  if (data) {
+    toast.success(__('Subscription added'))
+    subscriptions.reload()
+  }
 }
 
 function statusTheme(value) {
