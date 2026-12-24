@@ -21,6 +21,7 @@ What opens when you click a product in the Products list (`/crm/products/<produc
 | Name | What it is |
 | --- | --- |
 | **Side panel** | The product's name, status badge and asset class, then the **Product Details** section (asset class, status, currency, annual return, day count basis, distribution frequency, issuer, underlying asset, closing and maturity dates), editable in place |
+| **Headline figures** | Three tiles above the tabs: **Subscribers** (clients with a subscription), **Total commitment** and **Funds received** (sums over every subscription, in the product's currency; hover for the exact amount) |
 | **Page tabs** | **Clients Subscribed** (more tabs to come) |
 | **Clients Subscribed tab** | The **subscribed clients list**: client, CIF, commitment, subscribed on, status, funds received, balance to pay, distributions. A search box and a status filter above it. Click a row to open the client |
 | **Distributions button** | Top right; opens the product in Desk to generate and review distributions |

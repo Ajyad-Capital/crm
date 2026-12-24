@@ -57,30 +57,46 @@
         />
       </div>
     </Resizer>
-    <Tabs
-      v-model="activeTab"
-      as="div"
-      :tabs="tabs"
-      class="flex flex-1 overflow-hidden flex-col [&_[role='tablist']]:gap-7.5 [&_[role='tablist']]:px-5 [&_[role='tablist']::-webkit-scrollbar]:h-0 [&_[role='tablist']]:min-h-[45px] [&>[role='tabpanel']:not([hidden])]:flex [&>[role='tabpanel']:not([hidden])]:grow [&>[data-slot=tab-list]]:overflow-x-auto [&_[data-slot=tab-indicator]]:translate-y-0 [&>[data-slot=tab-panel]]:min-h-0 [&>[data-slot=tab-panel]]:flex-col [&>[data-slot=tab-panel]]:overflow-auto"
-    >
-      <template #tab-label="{ tab }">{{ __(tab.label) }}</template>
-      <template #tab-suffix="{ tab, active }">
-        <Badge
-          :class="[active ? 'bg-surface-gray-10' : 'bg-gray-600']"
-          variant="solid"
-          theme="gray"
-          size="sm"
+    <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
+      <div class="grid shrink-0 grid-cols-1 gap-3 border-b p-5 sm:grid-cols-3">
+        <div
+          v-for="stat in stats"
+          :key="stat.label"
+          class="rounded-lg border px-4 py-3"
         >
-          {{ tab.count }}
-        </Badge>
-      </template>
-      <template #tab-panel="{ tab }">
-        <SubscribedClientsList
-          v-if="tab.value === 'subscribed-clients'"
-          :subscriptions="subscriptions"
-        />
-      </template>
-    </Tabs>
+          <div class="text-sm text-ink-gray-5">{{ stat.label }}</div>
+          <Tooltip :text="stat.exact">
+            <div class="mt-1 text-2xl-semibold text-ink-gray-9">
+              {{ stat.value }}
+            </div>
+          </Tooltip>
+        </div>
+      </div>
+      <Tabs
+        v-model="activeTab"
+        as="div"
+        :tabs="tabs"
+        class="flex flex-1 overflow-hidden flex-col [&_[role='tablist']]:gap-7.5 [&_[role='tablist']]:px-5 [&_[role='tablist']::-webkit-scrollbar]:h-0 [&_[role='tablist']]:min-h-[45px] [&>[role='tabpanel']:not([hidden])]:flex [&>[role='tabpanel']:not([hidden])]:grow [&>[data-slot=tab-list]]:overflow-x-auto [&_[data-slot=tab-indicator]]:translate-y-0 [&>[data-slot=tab-panel]]:min-h-0 [&>[data-slot=tab-panel]]:flex-col [&>[data-slot=tab-panel]]:overflow-auto"
+      >
+        <template #tab-label="{ tab }">{{ __(tab.label) }}</template>
+        <template #tab-suffix="{ tab, active }">
+          <Badge
+            :class="[active ? 'bg-surface-gray-10' : 'bg-gray-600']"
+            variant="solid"
+            theme="gray"
+            size="sm"
+          >
+            {{ tab.count }}
+          </Badge>
+        </template>
+        <template #tab-panel="{ tab }">
+          <SubscribedClientsList
+            v-if="tab.value === 'subscribed-clients'"
+            :subscriptions="subscriptions"
+          />
+        </template>
+      </Tabs>
+    </div>
   </div>
   <ErrorPage
     v-else-if="error"
@@ -98,12 +114,14 @@ import Resizer from '@/components/Resizer.vue'
 import SidePanelLayout from '@/components/SidePanelLayout.vue'
 import SubscribedClientsList from '@/components/Products/SubscribedClientsList.vue'
 import { useDocument } from '@/data/document'
+import { formatCurrency } from '@/utils/numberFormat'
 import { getSettings } from '@/stores/settings'
 import LucidePackage from '~icons/lucide/package'
 import {
   Badge,
   Breadcrumbs,
   Tabs,
+  Tooltip,
   createResource,
   usePageMeta,
 } from 'frappe-ui'
@@ -152,6 +170,34 @@ const tabs = [
     count: computed(() => subscriptions.data?.length ?? 0),
   },
 ]
+
+// The page's headline figures, over every subscription listed in Clients Subscribed.
+const stats = computed(() => {
+  const rows = subscriptions.data || []
+  const currency = product.doc?.currency || rows[0]?.currency
+  const sum = (key) => rows.reduce((total, row) => total + (row[key] || 0), 0)
+  const money = (value) => ({
+    value: `${currency || ''} ${compact(value)}`.trim(),
+    exact: formatCurrency(value, '', currency),
+  })
+  const subscribers = new Set(rows.map((row) => row.client)).size
+  return [
+    {
+      label: __('Subscribers'),
+      value: subscribers.toLocaleString(),
+      exact: __('{0} clients', [subscribers]),
+    },
+    { label: __('Total commitment'), ...money(sum('commitment_amount')) },
+    { label: __('Funds received'), ...money(sum('funds_received')) },
+  ]
+})
+
+function compact(value) {
+  return new Intl.NumberFormat(undefined, {
+    notation: 'compact',
+    maximumFractionDigits: 1,
+  }).format(value)
+}
 
 function openInDesk() {
   window.location.href = `/app/investment-product/${encodeURIComponent(props.productId)}`
