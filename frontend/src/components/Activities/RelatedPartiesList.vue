@@ -30,47 +30,71 @@
       <ContactsIcon class="h-10 w-10" />
       <span>{{ __('No related parties yet') }}</span>
     </div>
-    <div v-else class="overflow-x-auto pb-8">
-      <table class="w-full text-left text-base">
-        <thead>
-          <tr class="border-b text-sm text-ink-gray-5">
-            <th class="py-2 pr-4 font-normal">{{ __('Name') }}</th>
-            <th class="py-2 pr-4 font-normal">{{ __('Signing Authority') }}</th>
-            <th class="py-2 pr-4 font-normal">{{ __('Mobile') }}</th>
-            <th class="py-2 pr-4 font-normal">{{ __('Email') }}</th>
-            <th class="w-10 py-2"></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            v-for="row in parties.data"
-            :key="row.contact"
-            class="border-b text-ink-gray-8 hover:bg-surface-gray-1"
+    <div v-else class="flex min-h-0 flex-1 flex-col pb-8">
+      <ListView
+        :columns="columns"
+        :rows="rows"
+        :options="{
+          getRowRoute: (row) => ({
+            name: 'Contact',
+            params: { contactId: row.name },
+          }),
+          selectable: false,
+          showTooltip: true,
+          resizeColumn: false,
+        }"
+        row-key="name"
+      >
+        <ListHeader class="!mx-0">
+          <ListHeaderItem
+            v-for="column in columns"
+            :key="column.key"
+            :item="column"
+          />
+        </ListHeader>
+        <ListRows
+          v-slot="{ column, item, row }"
+          class="!mx-0"
+          :rows="rows"
+          doctype="Contact"
+        >
+          <ListRowItem
+            :item="item"
+            :align="column.align"
+            class="overflow-hidden"
           >
-            <td class="py-2.5 pr-4">
-              <router-link
-                :to="{ name: 'Contact', params: { contactId: row.contact } }"
-                class="font-medium hover:underline"
-              >
-                {{ row.contact_name }}
-              </router-link>
-            </td>
-            <td class="py-2.5 pr-4">
-              <Badge
-                :label="__(row.signing_authority)"
-                :theme="row.signing_authority === 'Sole' ? 'blue' : 'orange'"
+            <template #prefix>
+              <Avatar
+                v-if="column.key === 'contact_name'"
+                class="flex items-center"
+                :label="item.label"
+                size="sm"
               />
-            </td>
-            <td class="py-2.5 pr-4">{{ row.mobile_no || '' }}</td>
-            <td class="py-2.5 pr-4">{{ row.email_id || '' }}</td>
-            <td class="py-2.5 text-right">
-              <Dropdown :options="rowOptions(row)" placement="right">
-                <Button variant="ghost" icon="more-horizontal" />
-              </Dropdown>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+              <PhoneIcon
+                v-else-if="column.key === 'mobile_no' && item.label"
+                class="h-4 w-4"
+              />
+            </template>
+            <template #default="{ label }">
+              <Badge
+                v-if="column.key === 'signing_authority'"
+                :label="__(label)"
+                :theme="label === 'Sole' ? 'blue' : 'orange'"
+              />
+              <div
+                v-else-if="column.key === 'actions'"
+                class="flex w-full justify-end"
+                @click.stop.prevent
+              >
+                <Dropdown :options="rowOptions(row)" placement="right">
+                  <Button variant="ghost" icon="more-horizontal" />
+                </Dropdown>
+              </div>
+              <div v-else class="truncate text-base">{{ label }}</div>
+            </template>
+          </ListRowItem>
+        </ListRows>
+      </ListView>
     </div>
   </div>
 </template>
@@ -79,10 +103,19 @@
 // contacts who sign on its behalf, Sole or Joint. Each change is saved through the server,
 // which checks the related-party rules.
 import ContactsIcon from '@/components/Icons/ContactsIcon.vue'
+import PhoneIcon from '@/components/Icons/PhoneIcon.vue'
+import ListRows from '@/components/ListViews/ListRows.vue'
 import LoadingIndicator from '@/components/Icons/LoadingIndicator.vue'
 import { addRelatedParty } from '@/components/Activities/addRelatedParty'
 import { useDocument } from '@/data/document'
-import { Badge, Dropdown, call, createResource, toast } from 'frappe-ui'
+import { Avatar, Badge, Dropdown, call, createResource, toast } from 'frappe-ui'
+import {
+  ListView,
+  ListHeader,
+  ListHeaderItem,
+  ListRowItem,
+} from 'frappe-ui/experimental'
+import { computed } from 'vue'
 
 const props = defineProps({
   deal: { type: String, required: true },
@@ -96,6 +129,19 @@ const parties = createResource({
   params: { client: props.deal },
   auto: true,
 })
+
+const columns = [
+  { label: __('Name'), key: 'contact_name', width: '14rem' },
+  { label: __('Signing Authority'), key: 'signing_authority', width: '10rem' },
+  { label: __('Mobile'), key: 'mobile_no', width: '11rem' },
+  { label: __('Email'), key: 'email_id', width: '16rem' },
+  { label: '', key: 'actions', width: '4rem', align: 'right' },
+]
+
+// The list keys rows by `name`: the contact.
+const rows = computed(() =>
+  (parties.data || []).map((r) => ({ ...r, name: r.contact, actions: '' })),
+)
 
 function refresh() {
   parties.reload()
