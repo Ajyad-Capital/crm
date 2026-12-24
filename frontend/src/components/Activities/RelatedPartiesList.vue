@@ -68,6 +68,7 @@
 import EmptyState from '@/components/ListViews/EmptyState.vue'
 import ArrowUpRightIcon from '@/components/Icons/ArrowUpRightIcon.vue'
 import LoadingIndicator from '@/components/Icons/LoadingIndicator.vue'
+import { RELATED_PARTY_ADDED } from '@/components/Activities/addRelatedParty'
 import { Badge, createResource } from 'frappe-ui'
 import { computed, onBeforeUnmount, onMounted } from 'vue'
 
@@ -94,12 +95,19 @@ function details(party) {
   return out
 }
 
-// Related parties are added and edited in Desk: refresh when the user comes back.
+// Refresh after the Add Related Party form saves, and when coming back from editing in Desk.
 function onVisible() {
   if (document.visibilityState === 'visible') summary.reload()
 }
-onMounted(() => document.addEventListener('visibilitychange', onVisible))
-onBeforeUnmount(() =>
-  document.removeEventListener('visibilitychange', onVisible),
-)
+function onAdded(event) {
+  if (event.detail?.client === props.deal) summary.reload()
+}
+onMounted(() => {
+  document.addEventListener('visibilitychange', onVisible)
+  window.addEventListener(RELATED_PARTY_ADDED, onAdded)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('visibilitychange', onVisible)
+  window.removeEventListener(RELATED_PARTY_ADDED, onAdded)
+})
 </script>

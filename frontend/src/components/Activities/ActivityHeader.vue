@@ -63,7 +63,7 @@
       variant="solid"
       :label="__('Add Related Party')"
       iconLeft="lucide-plus"
-      @click="addRelatedParty"
+      @click="addRelatedParty(doc.name)"
     />
     <Dropdown
       v-else-if="title != 'Quotations'"
@@ -92,6 +92,7 @@ import TaskIcon from '@/components/Icons/TaskIcon.vue'
 import AttachmentIcon from '@/components/Icons/AttachmentIcon.vue'
 import WhatsAppIcon from '@/components/Icons/WhatsAppIcon.vue'
 import { globalStore } from '@/stores/global'
+import { addRelatedParty } from '@/components/Activities/addRelatedParty'
 import { whatsappEnabled } from '@/composables/whatsapp'
 import { callEnabled } from '@/composables/telephony'
 import { Dropdown } from 'frappe-ui'
@@ -112,14 +113,6 @@ const showWhatsappTemplates = defineModel('showWhatsappTemplates', {
 })
 const showFilesUploader = defineModel('showFilesUploader', { type: Boolean })
 const emailBox = defineModel('emailBox', { type: Object, default: () => ({}) })
-
-// Ajyad Capital: related parties are added in Desk, with the client filled in.
-function addRelatedParty() {
-  window.open(
-    `/app/related-party/new?client=${encodeURIComponent(props.doc.name)}`,
-    '_blank',
-  )
-}
 
 const defaultActions = computed(() => {
   let actions = [
