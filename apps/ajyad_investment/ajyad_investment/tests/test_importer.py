@@ -23,7 +23,8 @@ class TestImporter(IntegrationTestCase):
 	def setUpClass(cls):
 		super().setUpClass()
 		# The importer rolls back the whole transaction, so the product it needs is committed here.
-		if not frappe.db.exists("Investment Product", PRODUCT):
+		cls.created_product = not frappe.db.exists("Investment Product", PRODUCT)
+		if cls.created_product:
 			frappe.get_doc(
 				{"doctype": "Investment Product", "product_name": PRODUCT, "asset_class": "Real Estate", "currency": "USD", "annual_return_percent": 10, "day_count_basis": 360}
 			).insert()
@@ -32,8 +33,9 @@ class TestImporter(IntegrationTestCase):
 	@classmethod
 	def tearDownClass(cls):
 		frappe.db.rollback()
-		frappe.delete_doc("Investment Product", PRODUCT, force=True, ignore_missing=True)
-		frappe.db.commit()
+		if cls.created_product:  # never delete a product that was there before, with its subscriptions
+			frappe.delete_doc("Investment Product", PRODUCT, force=True, ignore_missing=True)
+			frappe.db.commit()
 		super().tearDownClass()
 
 	def setUp(self):
