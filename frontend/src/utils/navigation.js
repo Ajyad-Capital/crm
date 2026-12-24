@@ -7,6 +7,7 @@ import PhoneIcon from '@/components/Icons/PhoneIcon.vue'
 import TaskIcon from '@/components/Icons/TaskIcon.vue'
 import LucideHouse from '~icons/lucide/house'
 import LucideLayoutDashboard from '~icons/lucide/layout-dashboard'
+import LucidePackage from '~icons/lucide/package'
 import router from '@/router'
 
 export const navigationItems = [
@@ -19,6 +20,8 @@ export const navigationItems = [
   },
   { label: 'Leads', icon: LeadsIcon, route: 'Leads' },
   { label: 'Deals', icon: DealsIcon, route: 'Deals' },
+  // Ajyad Capital: investment products (ajyad_investment app)
+  { label: 'Products', icon: LucidePackage, route: 'Products' },
   { label: 'Contacts', icon: ContactsIcon, route: 'Contacts' },
   { label: 'Organizations', icon: OrganizationsIcon, route: 'Organizations' },
   { label: 'Notes', icon: NoteIcon, route: 'Notes' },

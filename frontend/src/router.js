@@ -95,6 +95,13 @@ const routes = [
     props: true,
   },
   {
+    // Ajyad Capital: investment products (ajyad_investment app)
+    alias: '/products',
+    path: '/products/view/:viewType?',
+    name: 'Products',
+    component: () => import('@/pages/Products.vue'),
+  },
+  {
     alias: '/call-logs',
     path: '/call-logs/view/:viewType?',
     name: 'Call Logs',
@@ -239,6 +246,7 @@ router.beforeEach(async (to, from, next) => {
         Notes: 'FCRM Note',
         Tasks: 'CRM Task',
         'Call Logs': 'CRM Call Log',
+        Products: 'Investment Product',
         'Data Imports': 'Data Import',
       }
 
