@@ -1,11 +1,13 @@
 <template>
-  <!-- Ajyad Capital: investment products (ajyad_investment app). A product opens in Desk,
-       where its page and distributions live. -->
+  <!-- Ajyad Capital: investment products (ajyad_investment app). -->
   <ListView
     :columns="columns"
     :rows="rows"
     :options="{
-      onRowClick: (row) => openProduct(row.name),
+      getRowRoute: (row) => ({
+        name: 'Product',
+        params: { productId: row.name },
+      }),
       selectable: false,
       showTooltip: options.showTooltip,
       resizeColumn: options.resizeColumn,
@@ -109,10 +111,6 @@ const emit = defineEmits([
 ])
 
 const pageLengthCount = defineModel({ type: Number })
-
-function openProduct(name) {
-  window.location.href = `/app/investment-product/${encodeURIComponent(name)}`
-}
 
 function statusTheme(status) {
   return { Open: 'green', Closed: 'gray', Matured: 'blue' }[status] || 'gray'

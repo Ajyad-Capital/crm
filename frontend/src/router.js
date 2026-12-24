@@ -102,6 +102,13 @@ const routes = [
     component: () => import('@/pages/Products.vue'),
   },
   {
+    // Ajyad Capital: one investment product (ajyad_investment app)
+    path: '/products/:productId',
+    name: 'Product',
+    component: () => import('@/pages/Product.vue'),
+    props: true,
+  },
+  {
     alias: '/call-logs',
     path: '/call-logs/view/:viewType?',
     name: 'Call Logs',
