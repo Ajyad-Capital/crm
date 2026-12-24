@@ -113,4 +113,6 @@ permissions with masking. The owner chose these four options at the start of the
   record ID at the top of the side panel when the client has a CIF; clicking copies the CIF.
 - **No organization details on Individual clients** (owner's request). `Deal.vue` leaves out the
   side panel section that holds the organization field, and the header no longer offers to set one.
+- **CRM's Details section hidden on the Data tab** (owner's request), in `crm_layouts.HIDDEN_SECTIONS`;
+  applied on every migrate.
 - The Related Records panel inside Data now lists documents and subscriptions only.

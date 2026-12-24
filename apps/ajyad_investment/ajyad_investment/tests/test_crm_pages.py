@@ -38,6 +38,8 @@ class TestLayouts(IntegrationTestCase):
 		for field in ("cif", "client_type", "client_name", "bank_name", "iban", "swift_code", "related_records", "total_commitment"):
 			self.assertIn(field, fields)
 		self.assertNotIn("products", fields)
+		for field in ("company_description", "industry", "website", "territory", "probability"):
+			self.assertNotIn(field, fields)  # CRM's Details section is hidden
 
 	def test_the_old_inner_related_parties_tab_is_removed(self):
 		from ajyad_investment.crm_layouts import _remove_old_tabs

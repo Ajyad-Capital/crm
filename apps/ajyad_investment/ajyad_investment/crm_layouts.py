@@ -101,11 +101,16 @@ ORGANIZATION_SECTIONS = [
 # CRM's standard Products section holds fields hidden on Clients and Prospects (phase 0, answer 4).
 PRODUCT_FIELDS = {"products", "total", "net_total"}
 
+# CRM's own sections left out of the Client Data tab (owner's request). Their fields stay on the
+# record: the organization and deal owner are still in the side panel and the Client section.
+HIDDEN_SECTIONS = {"CRM Deal": {"details_section"}}
+
 
 def setup_crm_layouts():
 	_tabs_layout("CRM Deal", CLIENT_SECTIONS)
 	_remove_old_tabs("CRM Deal")
 	_swap_sections("CRM Deal", OLD_SECTIONS, CLIENT_SECTIONS)
+	_hide_sections("CRM Deal")
 	_tabs_layout("CRM Lead", PROSPECT_SECTIONS)
 	_side_panel("Contact", CONTACT_SECTIONS)
 	_side_panel("CRM Organization", ORGANIZATION_SECTIONS)
@@ -125,6 +130,23 @@ def _swap_sections(doctype, old_sections, current):
 			if new and new in by_name and sections[i] != by_name[new]:
 				sections[i] = by_name[new]
 				changed = True
+	if changed:
+		doc.layout = json.dumps(tabs)
+		doc.save(ignore_permissions=True)
+
+
+def _hide_sections(doctype):
+	doc, tabs = _load(doctype, "Data Fields")
+	hidden = HIDDEN_SECTIONS.get(doctype, set())
+	if not tabs or "sections" not in tabs[0] or not hidden:
+		return
+	changed = False
+	for tab in tabs:
+		sections = tab.get("sections", [])
+		kept = [s for s in sections if s.get("name") not in hidden]
+		if len(kept) != len(sections):
+			tab["sections"] = kept
+			changed = True
 	if changed:
 		doc.layout = json.dumps(tabs)
 		doc.save(ignore_permissions=True)
