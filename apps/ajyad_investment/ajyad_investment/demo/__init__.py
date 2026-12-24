@@ -293,6 +293,24 @@ def make_products():
 		}).insert()
 
 
+def make_navs(seed: int = 2026):
+	"""A made-up month-end NAV for each demo product, January 2025 to last month."""
+	import calendar
+
+	rnd = random.Random(seed)
+	today = datetime.date.today()
+	for name, *_rest in PRODUCTS:
+		doc = frappe.get_doc("Investment Product", name)
+		if doc.get("nav_history"):
+			continue
+		nav, year, month = 100.0, 2025, 1
+		while (year, month) < (today.year, today.month):
+			nav = round(nav * (1 + rnd.uniform(-0.01, 0.018)), 4)
+			doc.append("nav_history", {"nav_date": datetime.date(year, month, calendar.monthrange(year, month)[1]), "nav": nav})
+			year, month = (year + 1, 1) if month == 12 else (year, month + 1)
+		doc.save()
+
+
 QUARTERS = [
 	("Q1 2025", "2025-01-01", "2025-03-31"),
 	("Q2 2025", "2025-04-01", "2025-06-30"),
@@ -341,4 +359,5 @@ def load(seed: int = 2026):
 	with tempfile.TemporaryDirectory() as folder:
 		result = run(**build(folder, seed), dry_run=False)
 	distributions = make_distributions()
+	make_navs(seed)
 	return {"counts": result["counts"], "warnings": result["warnings"], "distributions": distributions}

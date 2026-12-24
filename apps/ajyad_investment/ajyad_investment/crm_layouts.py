@@ -96,6 +96,8 @@ PRODUCT_SECTIONS = [
 			"underlying_asset",
 			"closing_date",
 			"maturity_date",
+			"latest_nav",
+			"latest_nav_date",
 		),
 	)
 ]
@@ -136,6 +138,7 @@ def setup_crm_layouts():
 	_side_panel("Contact", CONTACT_SECTIONS)
 	_side_panel("CRM Organization", ORGANIZATION_SECTIONS)
 	_side_panel("Investment Product", PRODUCT_SECTIONS)
+	_refresh_side_panel("Investment Product", PRODUCT_SECTIONS)
 
 
 def _swap_sections(doctype, old_sections, current):
@@ -171,6 +174,18 @@ def _hide_sections(doctype):
 			changed = True
 	if changed:
 		doc.layout = json.dumps(tabs)
+		doc.save(ignore_permissions=True)
+
+
+def _refresh_side_panel(doctype, ours):
+	"""Bring this app's side panel sections set up earlier up to date (their fields changed)."""
+	doc, sections = _load(doctype, "Side Panel")
+	if not sections:
+		return
+	by_name = {s["name"]: s for s in ours}
+	updated = [dict(by_name[s.get("name")]) if s.get("name") in by_name else s for s in sections]
+	if updated != sections:
+		doc.layout = json.dumps(updated)
 		doc.save(ignore_permissions=True)
 
 

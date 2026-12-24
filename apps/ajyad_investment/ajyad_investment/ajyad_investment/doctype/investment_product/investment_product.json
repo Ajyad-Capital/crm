@@ -18,7 +18,11 @@
   "dates_section",
   "closing_date",
   "column_break_dates",
-  "maturity_date"
+  "maturity_date",
+  "nav_section",
+  "latest_nav",
+  "latest_nav_date",
+  "nav_history"
  ],
  "fields": [
   {
@@ -107,6 +111,32 @@
    "fieldname": "maturity_date",
    "fieldtype": "Date",
    "label": "Maturity Date"
+  },
+  {
+   "fieldname": "nav_section",
+   "fieldtype": "Section Break",
+   "label": "NAV"
+  },
+  {
+   "fieldname": "latest_nav",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Latest NAV",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "latest_nav_date",
+   "fieldtype": "Date",
+   "label": "Latest NAV Date",
+   "read_only": 1
+  },
+  {
+   "description": "One NAV per month.",
+   "fieldname": "nav_history",
+   "fieldtype": "Table",
+   "label": "NAV History",
+   "options": "Product NAV"
   }
  ],
  "index_web_pages_for_search": 0,

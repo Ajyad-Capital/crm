@@ -78,3 +78,40 @@ def with_amounts(rows):
 		row["distributions_to_date"] = totals.get((row.name, "Distribution"), 0)
 		row["balance_to_pay"] = flt(row.commitment_amount) - row["funds_received"]
 	return rows
+
+
+# ---- NAV history, from the Product page's NAV History tab ------------------------------------
+# Each change is saved through the product, so its NAV rules run every time.
+
+
+@frappe.whitelist()
+def get_nav_history(product: str) -> list[dict]:
+	"""The product's NAVs, newest first, each with its change from the month before."""
+	doc = frappe.get_doc("Investment Product", product)
+	doc.check_permission("read")
+	rows = sorted(doc.get("nav_history") or [], key=lambda r: r.nav_date)
+	result, previous = [], None
+	for row in rows:
+		change = (flt(row.nav) - previous) / previous * 100 if previous else None
+		result.append({"name": row.name, "nav_date": row.nav_date, "nav": flt(row.nav), "change_percent": change})
+		previous = flt(row.nav)
+	return list(reversed(result))
+
+
+@frappe.whitelist()
+def add_nav(product: str, nav_date: str, nav: float):
+	doc = frappe.get_doc("Investment Product", product)
+	doc.check_permission("write")
+	doc.append("nav_history", {"nav_date": nav_date, "nav": nav})
+	doc.save()
+
+
+@frappe.whitelist()
+def remove_nav(product: str, row: str):
+	doc = frappe.get_doc("Investment Product", product)
+	doc.check_permission("write")
+	match = [r for r in doc.get("nav_history") or [] if r.name == row]
+	if not match:
+		frappe.throw(frappe._("This NAV is not on this product."))
+	doc.remove(match[0])
+	doc.save()
