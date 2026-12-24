@@ -18,6 +18,12 @@
       <RelatedPartiesList :deal="docname" />
     </div>
     <div
+      v-else-if="title == 'Subscriptions'"
+      class="flex h-full min-h-0 flex-col overflow-hidden px-3 sm:px-10"
+    >
+      <ClientSubscriptionsList :deal="docname" />
+    </div>
+    <div
       v-else-if="all_activities?.loading"
       class="flex flex-1 flex-col items-center justify-center gap-3 text-2xl-medium text-ink-gray-4"
     >
@@ -530,6 +536,7 @@ import TaskArea from '@/components/Activities/TaskArea.vue'
 import AttachmentArea from '@/components/Activities/AttachmentArea.vue'
 import QuotationsList from '@/components/Activities/QuotationsList.vue'
 import RelatedPartiesList from '@/components/Activities/RelatedPartiesList.vue'
+import ClientSubscriptionsList from '@/components/Activities/ClientSubscriptionsList.vue'
 import DataFields from '@/components/Activities/DataFields.vue'
 import UserAvatar from '@/components/UserAvatar.vue'
 import ActivityIcon from '@/components/Icons/ActivityIcon.vue'

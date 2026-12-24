@@ -1,6 +1,10 @@
 <template>
   <div
-    v-if="title !== 'Data' && title !== 'Related Parties'"
+    v-if="
+      title !== 'Data' &&
+      title !== 'Related Parties' &&
+      title !== 'Subscriptions'
+    "
     class="mx-3 my-3 flex items-center justify-between text-lg-medium sm:mx-10 sm:mb-4 sm:mt-8"
   >
     <div class="flex h-8 items-center text-2xl-semibold text-ink-gray-8">
