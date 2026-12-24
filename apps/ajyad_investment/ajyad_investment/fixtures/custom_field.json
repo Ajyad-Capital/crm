@@ -951,7 +951,6 @@
   "name": "CRM Deal-ajyad_bank_verification_column"
  },
  {
-  "depends_on": "eval:doc.bank_verified == 'Yes'",
   "doctype": "Custom Field",
   "dt": "CRM Deal",
   "fieldname": "verification_method",
@@ -964,7 +963,6 @@
   "name": "CRM Deal-verification_method"
  },
  {
-  "depends_on": "eval:doc.bank_verified == 'Yes'",
   "doctype": "Custom Field",
   "dt": "CRM Deal",
   "fieldname": "verification_date",
@@ -977,7 +975,6 @@
   "name": "CRM Deal-verification_date"
  },
  {
-  "depends_on": "eval:doc.bank_verified == 'Yes'",
   "doctype": "Custom Field",
   "dt": "CRM Deal",
   "fieldname": "verified_by",

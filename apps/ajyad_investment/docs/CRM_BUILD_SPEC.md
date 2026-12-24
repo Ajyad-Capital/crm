@@ -124,7 +124,7 @@ Principles:
 | document_folder | Data | Location of scanned files |
 | client_remarks | Small Text | |
 
-**Bank account (fields on the Client, section "Bank Account"):** **[DECIDED, owner, after phase 6 review]** One account per client, entered as a form like the Client section. bank_name, bank_country (Link Country), account_holder_name, iban, swift_code ("SWIFT / BIC Code"), account_currency (Link Currency), primary_account (Yes/No), bank_verified ("Is Verified", Yes/No). Optional: verification_method (text), verification_date (Date), verified_by (Link User). The account is optional; once any detail is entered, bank name, country, holder name, IBAN, SWIFT / BIC and currency are required. The Client Bank Account and Client Bank DocTypes were removed.
+**Bank account (fields on the Client, section "Bank Account"):** **[DECIDED, owner, after phase 6 review]** One account per client, entered as a form like the Client section. bank_name, bank_country (Link Country), account_holder_name, iban, swift_code ("SWIFT / BIC Code"), account_currency (Link Currency), primary_account (Yes/No), bank_verified ("Is Verified", Yes/No). Optional, always shown in the third column: verification_method (text), verification_date (Date), verified_by (Link User). The account is optional; once any detail is entered, bank name, country, holder name, IBAN, SWIFT / BIC and currency are required. The Client Bank Account and Client Bank DocTypes were removed.
 
 ### 3.2 Prospect (CRM Lead)
 
