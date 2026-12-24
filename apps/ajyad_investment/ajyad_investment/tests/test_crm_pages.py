@@ -153,3 +153,19 @@ class TestContactClients(IntegrationTestCase):
 			frappe.get_hooks("override_whitelisted_methods")["crm.api.contact.get_linked_deals"][-1],
 			"ajyad_investment.overrides.contact.get_linked_deals",
 		)
+
+
+class TestProductsList(IntegrationTestCase):
+	"""The /crm Products page lists investment products through CRM's list API."""
+
+	def test_lists_products_with_their_default_columns(self):
+		from crm.api.doc import get_data
+
+		from ajyad_investment.tests.utils import make_product
+
+		name = make_product("Dummy Listed Fund")
+		data = get_data(doctype="Investment Product", view={"view_type": "list"}, filters={}, default_filters={},
+			order_by="modified desc", page_length=500, page_length_count=500)
+		keys = [c["key"] for c in data["columns"]]
+		self.assertEqual(keys[:3], ["product_name", "asset_class", "status"])
+		self.assertIn(name, [row["name"] for row in data["data"]])

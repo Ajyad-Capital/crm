@@ -115,4 +115,7 @@ permissions with masking. The owner chose these four options at the start of the
   side panel section that holds the organization field, and the header no longer offers to set one.
 - **CRM's Details section hidden on the Data tab** (owner's request), in `crm_layouts.HIDDEN_SECTIONS`;
   applied on every migrate.
+- **Products page in /crm** (owner's request). Sidebar item **Products** (`utils/navigation.js`), route
+  `/crm/products` (`router.js`), `pages/Products.vue` and `components/ListViews/ProductsListView.vue`,
+  using CRM's list API with `InvestmentProduct.default_list_data()`. A product opens in Desk.
 - The Related Records panel inside Data now lists documents and subscriptions only.

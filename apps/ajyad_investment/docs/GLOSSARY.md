@@ -12,6 +12,7 @@ for a change ("on the **Client page**, in the **Related Parties tab**, add a col
 | **Desk** (or **/app**) | Frappe's admin screens: http://ajyad-test.localhost:8000/app. Products, distributions, reports, settings |
 | **Sidebar** | The menu on the left of the CRM: Prospects, Clients, Contacts, Organizations, Notes, Tasks… |
 | **Prospects list** / **Clients list** | The lists opened from the sidebar |
+| **Products list** | Sidebar → **Products**: every investment product, with filters, sorting and columns like the Clients list. Clicking a product opens its **Product page** in Desk; **Create** opens a new product in Desk |
 | **Test site** | `ajyad-test.localhost`, holding dummy data only |
 | **Demo data** | The dummy records loaded for you to look at: clients 70001–70004, Dummy Import Fund, two dummy prospects |
 
