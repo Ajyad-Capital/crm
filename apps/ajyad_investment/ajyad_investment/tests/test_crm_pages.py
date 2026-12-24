@@ -169,3 +169,33 @@ class TestProductsList(IntegrationTestCase):
 		keys = [c["key"] for c in data["columns"]]
 		self.assertEqual(keys[:3], ["product_name", "asset_class", "status"])
 		self.assertIn(name, [row["name"] for row in data["data"]])
+
+
+class TestProductPage(IntegrationTestCase):
+	def test_side_panel_shows_product_details(self):
+		fields = layout_fields("Investment Product", "Side Panel")
+		for field in ("asset_class", "status", "currency", "annual_return_percent", "maturity_date"):
+			self.assertIn(field, fields)
+
+	def test_lists_subscribed_clients_with_their_cif(self):
+		from ajyad_investment.products import get_subscribed_clients
+		from ajyad_investment.tests.utils import client, make_person, make_product
+
+		product = make_product("Dummy Page Fund")
+		deal = client("Individual", [make_person("Dummy Page Investor")]).insert()
+		frappe.get_doc({"doctype": "Client Subscription", "client": deal.name, "product": product,
+			"commitment_amount": 50000, "subscription_date": "2026-01-15", "status": "Active"}).insert()
+		[row] = get_subscribed_clients(product)
+		self.assertEqual((row.client, row.cif, row.commitment_amount), (deal.name, deal.cif, 50000))
+
+	def test_needs_read_permission_on_the_product(self):
+		from ajyad_investment.products import get_subscribed_clients
+		from ajyad_investment.tests.utils import make_product
+
+		product = make_product("Dummy Page Fund 2")
+		frappe.set_user("Guest")
+		try:
+			with self.assertRaises(frappe.PermissionError):
+				get_subscribed_clients(product)
+		finally:
+			frappe.set_user("Administrator")

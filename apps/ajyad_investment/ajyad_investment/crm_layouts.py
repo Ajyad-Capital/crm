@@ -79,6 +79,27 @@ CONTACT_SECTIONS = [
 	)
 ]
 
+# The side panel of the /crm Product page. The product name is its record name, shown in the
+# panel's header, so it is not edited here.
+PRODUCT_SECTIONS = [
+	section(
+		"product_details",
+		"Product Details",
+		(
+			"asset_class",
+			"status",
+			"currency",
+			"annual_return_percent",
+			"day_count_basis",
+			"distribution_frequency",
+			"issuer",
+			"underlying_asset",
+			"closing_date",
+			"maturity_date",
+		),
+	)
+]
+
 ORGANIZATION_SECTIONS = [
 	section(
 		"company",
@@ -114,6 +135,7 @@ def setup_crm_layouts():
 	_tabs_layout("CRM Lead", PROSPECT_SECTIONS)
 	_side_panel("Contact", CONTACT_SECTIONS)
 	_side_panel("CRM Organization", ORGANIZATION_SECTIONS)
+	_side_panel("Investment Product", PRODUCT_SECTIONS)
 
 
 def _swap_sections(doctype, old_sections, current):

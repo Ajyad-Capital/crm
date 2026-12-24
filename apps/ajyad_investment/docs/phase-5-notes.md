@@ -118,4 +118,8 @@ permissions with masking. The owner chose these four options at the start of the
 - **Products page in /crm** (owner's request). Sidebar item **Products** (`utils/navigation.js`), route
   `/crm/products` (`router.js`), `pages/Products.vue` and `components/ListViews/ProductsListView.vue`,
   using CRM's list API with `InvestmentProduct.default_list_data()`. A product opens in Desk.
+- **Product page in /crm** (owner's request): `pages/Product.vue` (route `/crm/products/:productId`),
+  side panel from `crm_layouts.PRODUCT_SECTIONS`, and a **Clients Subscribed** tab
+  (`components/Products/SubscribedClientsList.vue`, data from `products.get_subscribed_clients`).
+  The Products list now opens it; distributions stay in Desk.
 - The Related Records panel inside Data now lists documents and subscriptions only.

@@ -12,7 +12,18 @@ for a change ("on the **Client page**, in the **Related Parties tab**, add a col
 | **Desk** (or **/app**) | Frappe's admin screens: http://ajyad-test.localhost:8000/app. Products, distributions, reports, settings |
 | **Sidebar** | The menu on the left of the CRM: Prospects, Clients, Contacts, Organizations, Notes, Tasks… |
 | **Prospects list** / **Clients list** | The lists opened from the sidebar |
-| **Products list** | Sidebar → **Products**: every investment product, with filters, sorting and columns like the Clients list. Clicking a product opens its **Product page** in Desk; **Create** opens a new product in Desk |
+| **Products list** | Sidebar → **Products**: every investment product, with filters, sorting and columns like the Clients list. Clicking a product opens its **Product page**; **Create** opens a new product in Desk |
+
+## The Product page
+
+What opens when you click a product in the Products list (`/crm/products/<product>`).
+
+| Name | What it is |
+| --- | --- |
+| **Side panel** | The product's name, status badge and asset class, then the **Product Details** section (asset class, status, currency, annual return, day count basis, distribution frequency, issuer, underlying asset, closing and maturity dates), editable in place |
+| **Page tabs** | **Clients Subscribed** (more tabs to come) |
+| **Clients Subscribed tab** | The **subscribed clients list**: client, CIF, commitment, subscribed on, status, funds received, balance to pay, distributions. A search box and a status filter above it. Click a row to open the client |
+| **Distributions button** | Top right; opens the product in Desk to generate and review distributions |
 | **Test site** | `ajyad-test.localhost`, holding dummy data only |
 | **Demo data** | The dummy records loaded for you to look at: clients 70001–70004, Dummy Import Fund, two dummy prospects |
 
@@ -54,7 +65,7 @@ What opens when you click a client in the Clients list.
 | **Convert to Client button** / **Convert to Client form** | On the Prospect page; turns the prospect into a client and asks who signs for a company |
 | **Contact page** | A person's page. The **Investor Details section**, and the **Clients tab** listing every client the person belongs to or signs for |
 | **Organization page** | A company's page, with the **Company Details section** and its contacts |
-| **Product page** (Desk) | An Investment Product. Its **Distributions** menu has **Generate** and **Review** |
+| **Product form** (Desk) | An Investment Product in Desk. Its **Distributions** menu has **Generate** and **Review** |
 | **Distribution review** | The table that lists a quarter's draft distributions with totals and a button to submit them all |
 | **Client Portfolio report** / **Distribution Statement report** | The two reports in Desk |
 
