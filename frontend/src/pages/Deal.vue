@@ -79,7 +79,13 @@
           </div>
         </Tooltip>
         <div class="flex flex-col gap-2.5 truncate text-ink-gray-9">
-          <Tooltip :text="organization?.name || __('Set an Organization')">
+          <Tooltip
+            :text="
+              doc.client_type === 'Individual'
+                ? title
+                : organization?.name || __('Set an Organization')
+            "
+          >
             <div class="truncate text-3xl-medium">
               {{ title }}
             </div>
@@ -153,7 +159,7 @@
         class="flex flex-1 flex-col justify-between overflow-hidden"
       >
         <SidePanelLayout
-          :sections="sections.data"
+          :sections="panelSections"
           :addContact="addContact"
           doctype="CRM Deal"
           :docname="dealId"
@@ -853,6 +859,18 @@ const sections = createResource({
   url: 'crm.fcrm.doctype.crm_fields_layout.crm_fields_layout.get_sidepanel_sections',
   params: { doctype: 'CRM Deal' },
   transform: (data) => getParsedSections(data),
+})
+
+// Ajyad Capital: Individual clients (ajyad_investment app) have no organization, so the side
+// panel leaves out the section that holds the organization field.
+const panelSections = computed(() => {
+  if (doc.value.client_type !== 'Individual') return sections.data
+  return sections.data.filter(
+    (section) =>
+      !section.columns?.some((column) =>
+        column.fields?.some((field) => field.fieldname === 'organization'),
+      ),
+  )
 })
 
 on('reload-deal-sections', () => sections.reload())

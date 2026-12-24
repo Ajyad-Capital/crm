@@ -111,4 +111,6 @@ permissions with masking. The owner chose these four options at the start of the
   front when the client has a client type.
 - **CIF in the side panel header** (owner's request). `Deal.vue` shows "CIF 70003" instead of the
   record ID at the top of the side panel when the client has a CIF; clicking copies the CIF.
+- **No organization details on Individual clients** (owner's request). `Deal.vue` leaves out the
+  side panel section that holds the organization field, and the header no longer offers to set one.
 - The Related Records panel inside Data now lists documents and subscriptions only.
