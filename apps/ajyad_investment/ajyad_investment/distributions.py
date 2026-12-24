@@ -187,3 +187,40 @@ def submit_distributions(product: str, period_label: str) -> int:
 	finally:
 		frappe.flags.ajyad_submitting_distributions = False
 	return len(drafts)
+
+
+@frappe.whitelist()
+def product_overview(product: str) -> dict:
+	"""For the Product page: subscribers, amounts raised, and distributions by period."""
+	frappe.get_doc("Investment Product", product).check_permission("read")
+	subscriptions = frappe.get_list(
+		"Client Subscription",
+		filters={"product": product},
+		fields=["client", "commitment_amount", "status"],
+	)
+	active = [s for s in subscriptions if s.status == "Active"]
+	funds = frappe.get_list(
+		TRANSACTION,
+		filters={"product": product, "transaction_type": "Funds Added", "docstatus": 1},
+		fields=[{"SUM": "amount", "as": "total"}],
+	)
+	periods = frappe.get_list(
+		TRANSACTION,
+		filters={"product": product, "transaction_type": "Distribution", "docstatus": ["<", 2]},
+		fields=[
+			"period_label",
+			"period_start",
+			"period_end",
+			"docstatus",
+			{"COUNT": "name", "as": "count"},
+			{"SUM": "amount", "as": "amount"},
+		],
+		group_by="period_label, period_start, period_end, docstatus",
+		order_by="period_start desc",
+	)
+	return {
+		"subscribers": len({s.client for s in active}),
+		"total_commitment": sum(flt(s.commitment_amount) for s in active),
+		"funds_received": flt(funds[0].total) if funds else 0,
+		"periods": periods,
+	}
