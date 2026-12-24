@@ -59,11 +59,12 @@ The report never prints a cell value, except the text of a header row, which hol
 - **Individual Details:** a blank client reference is matched to the client name by full legal
   name, exactly; no match or several is an error. First name is the legal name when first and last
   are blank. The country code is not added twice. National ID and passport become documents.
-  Column AQ becomes a UBO related party.
+  Column AQ (UBO names) is not imported; the rows are counted in a warning.
 - **Corporate Details:** the CR number becomes a CR Certificate document. The primary contact is
   linked to the organization.
-- **Related Parties:** "Director & UBO" becomes two roles. Rows with no name are skipped with a
-  warning. A percent cell of 0.25 means 25%. The ID number becomes a National ID if it is 9 digits,
+- **Related Parties:** only people with signing authority (column J, Sole or Joint) are imported;
+  other rows are skipped with a warning. Role text (B) and ownership (H) are not kept. Rows with no
+  name are skipped with a warning. The ID number becomes a National ID if it is 9 digits,
   otherwise a Passport.
 - **Bank Details:** banks are matched by SWIFT. Account holder name different from the client
   name, IBAN country differences and verified accounts without method or date are warnings.

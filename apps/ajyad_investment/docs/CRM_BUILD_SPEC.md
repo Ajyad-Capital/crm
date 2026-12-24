@@ -49,7 +49,7 @@ Names in Frappe stay the same underneath; only labels change.
 | Client | CRM Deal | Existing, relabelled **[DECIDED]** | CIF, client type, contacts or organization, bank details, status, manager, risk |
 | Contact | Contact | Existing + custom fields **[DECIDED]** | One per person: personal details, KYC documents |
 | Organization | CRM Organization | Existing + custom fields **[DECIDED]** | One per company: company details, linked contacts, KYB documents |
-| Related Party | Related Party | New **[DECIDED]** | Client × contact: role, ownership %, signing authority |
+| Related Party | Related Party (child of Client) | New **[DECIDED]** | A contact who signs on behalf of the client, with Sole or Joint authority |
 | Product | Investment Product | New **[DECIDED]** | Product terms, e.g. SOWA |
 | Client Subscription | Client Subscription | New **[DECIDED]** | Client × product: commitment, units, dates, status |
 | Transactions | Investment Transaction | New, submittable **[DECIDED]** | Funds added and distributions |
@@ -66,7 +66,6 @@ These store lines that the diagram shows inside a box. They are not separate mod
 | Bank details | Client Bank Account (child of Client) + Client Bank (master) |
 | Linked contacts, on Client and Prospect | CRM Contacts (existing child table) |
 | Linked contacts, on Organization | Organization Contact (child) |
-| Role | Related Party Role (child) |
 | Tax residency | Tax Residency (child of Contact and Organization) |
 | Next CIF | Ajyad CRM Settings (Single) |
 
@@ -90,7 +89,7 @@ flowchart TD
 Principles:
 
 - One Contact per person and one Organization per company, however many CIFs they are linked to.
-- Roles (signatory, director, shareholder, UBO) are stored only in Related Party, never on Organization.
+- Signing authority is stored only on the Client's Related Parties table, never on Organization. **[DECIDED, owner]** Director, shareholder and UBO roles are not recorded.
 - Store each fact once. Calculate totals, latest values and completeness.
 
 ---
@@ -120,7 +119,7 @@ Principles:
 | communication_preference | Select: Email, Post, Portal | |
 | statement_frequency | Select: Monthly, Quarterly, Semi-annual, Annual | |
 | source_of_funds | Small Text | |
-| investing_on_own_behalf | Select: Yes, No | Individual and Joint only. If No, a Related Party with role UBO is needed |
+| investing_on_own_behalf | Select: Yes, No | Individual and Joint only. Recorded only; no UBO rule **[DECIDED, owner]** |
 | bank_accounts | Table: Client Bank Account | |
 | document_folder | Data | Location of scanned files |
 | client_remarks | Small Text | |
@@ -186,18 +185,13 @@ The CR number is not a field here; it is the number on the CR Certificate docume
 
 ### 3.5 Related Party
 
-One record per person per Client. A client can have one or more. **[DECIDED]**
+**[DECIDED, owner, after phase 6 review]** A related party is a contact who has signing authority on behalf of the client. They are kept as rows of a table on the Client (field `related_parties`), edited on the Client page's Related Parties tab. Roles, ownership % and the UBO and shareholding rules from the first version of this spec were removed.
 
 | Field | Type | Notes |
 | --- | --- | --- |
-| client* | Link CRM Deal | |
 | contact* | Link Contact | |
 | contact_name | Data, fetched, read only | |
-| roles* | Table: Related Party Role | |
-| ownership_percent | Percent | Shareholder or UBO |
-| signing_authority | Select: Sole, Joint, N/A | Signatory |
-
-**Related Party Role (child):** role* (Select: Authorised Signatory, Director, Shareholder, UBO, Authorised to Receive Information).
+| signing_authority* | Select: Sole, Joint | |
 
 ### 3.6 Client Document and Client Document Type
 
@@ -300,7 +294,7 @@ A "Convert to Client" action, available when the Prospect is complete. In one da
 3. Create the Client through the standard conversion function, so emails, calls and notes carry over. Always pass the chosen contact and organization, so it creates no duplicate Contacts or Organizations, and pass `if_converted="Fail"`. **[VERIFIED]**
 4. Link the **same** Contact or Organization records.
 5. Issue the CIF (4.4).
-6. Create the Related Party records. For Corporate, Trust and Endowment, the conversion form lists the organization's linked contacts and asks for each one's role, ownership % and signing authority. At least one is needed. For Individual and Joint this step is optional.
+6. Create the Related Party records. For Corporate, Trust and Endowment, the conversion form lists the organization's linked contacts and asks which of them sign on behalf of the client, and whether Sole or Joint. At least one is needed. For Individual and Joint this step is optional.
 7. Set `converted_client` on the Prospect and make the Prospect read only.
 
 If any step fails, nothing is saved.
@@ -322,9 +316,9 @@ The standard "Convert to Deal" dialog and bulk action call the same function. Re
 
 ### 4.5 Related Party
 
-- The same contact appears once per client. A person with several roles has one record with several role rows.
-- ownership_percent must be from 0 to 100. Shareholder ownership per client cannot total more than 100.
-- signing_authority is needed when the role is Authorised Signatory.
+- Each row needs a contact and a signing authority (Sole or Joint).
+- The same contact appears once per client.
+- Corporate, Trust and Endowment clients need at least one related party (section 12, Q2). A saved client that has none only gets a warning, but removing the last one is refused.
 
 ### 4.6 Bank accounts
 
@@ -472,7 +466,7 @@ In every data tab, row 4 holds the headers, row 5 the hints, row 6 an example ro
 | AJ, AK | Tax Residency: country, tax_id |
 | AL, AM, AN, AO | us_person, is_pep, pep_details, investor_classification |
 | AP | Client.investing_on_own_behalf |
-| AQ | Related Party with role UBO |
+| AQ | Not imported; counted in a warning **[DECIDED, owner]** |
 | AR | Skip (calculated) |
 
 **Corporate Details → Organization**
@@ -493,10 +487,11 @@ In every data tab, row 4 holds the headers, row 5 the hints, row 6 an example ro
 
 | Columns | Target |
 | --- | --- |
-| A, B | client, roles. "Director & UBO" and "Signatory & UBO" become two role rows |
+| A, B | client. B (role text) is not kept **[DECIDED, owner]** |
 | C, D, E, I | Contact: full_legal_name, nationality, date_of_birth, is_pep |
 | F, G | ID document: number, expiry |
-| H, J | ownership_percent, signing_authority |
+| H | Not kept |
+| J | signing_authority. A row without Sole or Joint is skipped with a warning |
 | K, L | Contact: mobile, email |
 | M | Skip (calculated) |
 

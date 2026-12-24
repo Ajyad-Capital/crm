@@ -95,8 +95,13 @@ permissions with masking. The owner chose these four options at the start of the
   **Related Parties** tab after **Data**, shown only on clients with a client type. The page's tabs
   are hard-coded in the CRM frontend, so this is the one place the CRM app itself was changed:
   `frontend/src/pages/Deal.vue` (the tab), `components/Activities/Activities.vue` and
-  `ActivityHeader.vue` (its panel and **Add Related Party** button), and the new
-  `components/Activities/RelatedPartiesList.vue`, which reads
-  `ajyad_investment.client_summary.client_summary`, and `addRelatedParty.js`, the add form
-  (person, roles, ownership %, signing authority), which saves through the server's rules. Re-check these files when upgrading CRM.
+  `ActivityHeader.vue` (header hidden on this tab), and the new
+  `components/Activities/RelatedPartiesList.vue`. Re-check these files when upgrading CRM.
+- **Related parties are signatories (owner's definition, after phase 6).** A related party is a
+  contact who signs on behalf of the client, Sole or Joint. They are rows of a table on the Client
+  (`related_parties`), edited directly in the Related Parties tab with a Save button. Roles,
+  ownership %, the UBO rule and the shareholding total were removed; the patch
+  `related_parties_become_signatories` rebuilds the table and deletes Related Party Role. Convert to
+  Client asks which linked people sign and whether Sole or Joint. The earlier add form
+  (`addRelatedParty.js`) was removed.
 - The Related Records panel inside Data now lists documents and subscriptions only.

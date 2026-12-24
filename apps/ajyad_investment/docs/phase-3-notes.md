@@ -1,6 +1,6 @@
 # Phase 3 notes
 
-Built: Related Party with roles, client bank accounts, the CIF, and Convert to Client.
+Built: Related Party (since redefined as signatories only, see phase-5-notes "Changes after review"), client bank accounts, the CIF, and Convert to Client.
 
 ## Done-when checks
 
