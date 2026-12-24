@@ -13,6 +13,8 @@ fixtures = [
 	{"dt": "Property Setter", "filters": [["module", "=", "Ajyad Investment"]]},
 	"Client Document Type",
 	{"dt": "Role", "filters": [["role_name", "in", ["Compliance"]]]},
+	# Prospects and Clients everywhere a user looks (spec 7); see scripts/generate_translations.py
+	{"dt": "Translation", "filters": [["name", "like", "ajyad-en-%"]]},
 ]
 
 before_install = "ajyad_investment.install.before_install"
@@ -26,6 +28,9 @@ _OC = "ajyad_investment.organization_contacts"
 _RULES = "ajyad_investment.client_rules"
 
 doc_events = {
+	"File": {
+		"after_insert": "ajyad_investment.files.make_private",
+	},
 	"CRM Organization": {
 		"validate": [
 			f"{_OC}.validate_organization",
