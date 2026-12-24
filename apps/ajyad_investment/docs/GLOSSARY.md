@@ -68,7 +68,7 @@ What opens when you click a client in the Clients list.
 | **Organization** | CRM Organization | A company, trust or endowment |
 | **Related party** | Related Party (rows on the Client) | A contact who signs on behalf of the client |
 | **Signing authority** | `signing_authority` | **Sole** (signs alone) or **Joint** (signs together with another) |
-| **Bank account** | Client Bank Account (rows on the Client) | Where distributions are paid |
+| **Bank account** | Client Bank Account (rows on the Client) | Where distributions are paid: bank name, country, holder name, IBAN, SWIFT / BIC, currency, primary (Yes/No), verified (Yes/No) |
 | **Document** | Client Document | A KYC document (passport, CR certificate…) with its status and expiry |
 | **Investment product** | Investment Product | A fund or deal clients subscribe to |
 | **Subscription** | Client Subscription | A client's commitment to a product |

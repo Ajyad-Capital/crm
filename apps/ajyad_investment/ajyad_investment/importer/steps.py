@@ -1,4 +1,4 @@
-"""The import steps (spec 9), in order: banks, products, contacts, organizations, clients, bank
+"""The import steps (spec 9), in order: products, contacts, organizations, clients, bank
 accounts, related parties, documents, subscriptions, transactions.
 
 Each record is saved inside its own savepoint, so one bad record is reported and the import goes
@@ -261,25 +261,6 @@ class Importer:
 			self.clients[cif] = client
 			if client.client_name:
 				self.by_name.setdefault(norm(client.client_name), []).append(client)
-
-	# ---- 2. Banks ---------------------------------------------------------------------
-
-	def banks(self):
-		for row in self.sheets[config.BANKS].rows():
-			swift = (row.get("F") or "").replace(" ", "").upper()
-			if not swift:
-				row.error("F", "SWIFT code is blank")
-				continue
-			name, country = row.get("B"), self.country(row, "C")
-			existing = frappe.db.get_value("Client Bank", swift, ["bank_name", "country"], as_dict=True)
-			if existing:
-				if norm(existing.bank_name) != norm(name) or (country and existing.country != country):
-					row.warn("B", "bank name or country differs from the bank already saved with this SWIFT code; kept the saved one")
-				self.report.count("Client Bank", "matched")
-				continue
-			with self.guard(row, "F"):
-				frappe.get_doc({"doctype": "Client Bank", "swift_code": swift, "bank_name": name, "country": country}).insert()
-				self.report.count("Client Bank", "created")
 
 	# ---- 3. Products: they must exist already (owner's answer); check they agree --------
 
@@ -642,19 +623,26 @@ class Importer:
 			deal = frappe.get_doc(DEAL, client.deal)
 			for row in rows:
 				holder = row.get("D")
-				if holder and norm(holder) != norm(deal.client_name):
+				if not holder:
+					holder = deal.client_name
+					row.warn("D", "account holder name is blank; used the client name")
+				elif norm(holder) != norm(deal.client_name):
 					row.warn("D", "account holder name differs from the client name")
+				yes_no = lambda column: "Yes" if row.get(column, as_check) else "No"  # noqa: E731
 				iban = normalize_iban(row.get("E"))
 				if not iban:
 					row.error("E", "IBAN is blank")
 					continue
 				values = {
-					"bank": (row.get("F") or "").replace(" ", "").upper(),
+					"bank_name": row.get("B"),
+					"country": self.country(row, "C"),
+					"account_holder_name": holder,
 					"iban": iban,
+					"swift_code": row.get("F"),
 					"currency": self.currency(row, "G"),
-					"is_primary": row.get("H", as_check),
-					"is_verified": row.get("I", as_check),
-					"verification_method": self.choice(row, "J", "Client Bank Account", "verification_method"),
+					"is_primary": yes_no("H"),
+					"is_verified": yes_no("I"),
+					"verification_method": row.get("J"),
 					"verification_date": row.get("K", as_date),
 					"verified_by": self.user(row, "L"),
 				}
@@ -940,7 +928,6 @@ class Importer:
 		self.kyc_phase_2 = 0
 		self.untyped_checklist = 0
 		self.read_client_master()
-		self.banks()
 		self.products()
 		self.contacts()
 		self.organizations()

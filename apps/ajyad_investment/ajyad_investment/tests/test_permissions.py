@@ -4,7 +4,7 @@ import frappe
 from frappe.tests import IntegrationTestCase
 
 from ajyad_investment.permissions import exempt_compliance_from_crm_visibility
-from ajyad_investment.tests.utils import client, dummy_iban, make_bank, make_person, make_user
+from ajyad_investment.tests.utils import bank_account, client, dummy_iban, make_person, make_user
 
 SM = "dummy.system.manager@example.com"
 MGR = "dummy.sales.manager@example.com"
@@ -34,7 +34,6 @@ EXPECTED = {
 	("Client Document", "write"): {SM, MGR, CO},
 	("Client Document", "read"): {SM, MGR, SU, CO},
 	("Client Document Type", "write"): {SM},
-	("Client Bank", "create"): {SM, MGR, SU},
 	("Ajyad CRM Settings", "read"): {SM},
 }
 
@@ -85,7 +84,7 @@ class TestRolePermissions(IntegrationTestCase):
 	def test_iban_is_masked_for_sales_user(self):
 		iban = dummy_iban("00000000000901")
 		deal = client("Individual", [make_person("Dummy Perm C3")], deal_owner=SU)
-		deal.append("bank_accounts", {"bank": make_bank(), "iban": iban, "currency": "USD"})
+		deal.append("bank_accounts", bank_account(iban))
 		deal.insert()
 		for user, visible in ((MGR, True), (CO, True), (SU, False)):
 			with self.subTest(user=user):

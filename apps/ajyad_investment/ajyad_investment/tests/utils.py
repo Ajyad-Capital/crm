@@ -44,12 +44,17 @@ def dummy_iban(account="00000000000001", bank="DUMY", country="BH"):
 	return f"{country}{iban_check_digits(country, bban)}{bban}"
 
 
-def make_bank(swift="DUMYBHBM", country="Bahrain"):
-	if not frappe.db.exists("Client Bank", swift):
-		frappe.get_doc(
-			{"doctype": "Client Bank", "swift_code": swift, "bank_name": "Dummy Bank", "country": country}
-		).insert()
-	return swift
+def bank_account(iban, **kw):
+	"""A dummy bank account row for a client's Bank Accounts table."""
+	return {
+		"bank_name": "Dummy Bank",
+		"country": "Bahrain",
+		"account_holder_name": "Dummy Holder",
+		"iban": iban,
+		"swift_code": "DUMYBHBM",
+		"currency": "USD",
+		**kw,
+	}
 
 
 def make_user(email, roles):

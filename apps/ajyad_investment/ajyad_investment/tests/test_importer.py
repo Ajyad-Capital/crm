@@ -11,7 +11,7 @@ from ajyad_investment.importer import ImportFailed, run
 from ajyad_investment.tests import dummy_workbook
 from ajyad_investment.tests.dummy_workbook import CIFS, PRODUCT
 
-COUNTED = ["CRM Deal", "Contact", "CRM Organization", "Related Party", "Client Document", "Client Subscription", "Investment Transaction", "Address", "Client Bank"]
+COUNTED = ["CRM Deal", "Contact", "CRM Organization", "Related Party", "Client Document", "Client Subscription", "Investment Transaction", "Address"]
 
 
 def counts():
@@ -71,7 +71,11 @@ class TestImporter(IntegrationTestCase):
 		self.assertEqual(person.client_country, "Bahrain")
 		self.assertEqual(person.total_commitment, "USD 100,000.00")
 		[account] = person.bank_accounts
-		self.assertEqual((account.bank, account.currency, account.is_primary), ("DUMYBHBM", "USD", 1))
+		self.assertEqual(
+			(account.bank_name, account.country, account.account_holder_name, account.swift_code),
+			("Dummy Bank", "Bahrain", "Dummy Import Person A", "DUMYBHBM"),
+		)
+		self.assertEqual((account.currency, account.is_primary, account.is_verified), ("USD", "Yes", "No"))
 		contact = frappe.get_doc("Contact", person.contacts[0].contact)
 		self.assertEqual(contact.first_name, "Dummy Import Person A")  # no guessed split
 		self.assertEqual([p.phone for p in contact.phone_nos], ["+97330000001", "+97330000002"])  # code not doubled

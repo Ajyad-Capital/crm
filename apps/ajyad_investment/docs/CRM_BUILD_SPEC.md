@@ -63,7 +63,7 @@ These store lines that the diagram shows inside a box. They are not separate mod
 | Diagram line | Stored in |
 | --- | --- |
 | KYC documents, KYB documents, CR number | Client Document + Client Document Type |
-| Bank details | Client Bank Account (child of Client) + Client Bank (master) |
+| Bank details | Client Bank Account (child of Client) |
 | Linked contacts, on Client and Prospect | CRM Contacts (existing child table) |
 | Linked contacts, on Organization | Organization Contact (child) |
 | Tax residency | Tax Residency (child of Contact and Organization) |
@@ -124,9 +124,7 @@ Principles:
 | document_folder | Data | Location of scanned files |
 | client_remarks | Small Text | |
 
-**Client Bank Account (child):** bank* (Link Client Bank), iban*, currency* (Link Currency), is_primary (Check), is_verified (Check), verification_method (Select: Call-back, Bank confirmation letter, Bank statement, Other), verification_date (Date), verified_by (Link User).
-
-**Client Bank (master, named by SWIFT):** swift_code* (unique), bank_name*, country* (Link Country).
+**Client Bank Account (child):** **[DECIDED, owner, after phase 6 review]** bank_name*, country* (Link Country), account_holder_name*, iban*, swift_code* ("SWIFT / BIC Code"), currency* ("Account Currency", Link Currency), is_primary* ("Primary Account": Yes/No), is_verified* (Yes/No). Optional: verification_method (text), verification_date (Date), verified_by (Link User). Also kept from 4.6: allow_shared_iban and shared_iban_allowed_by (Compliance only). The separate Client Bank list was removed; each account holds its own bank details.
 
 ### 3.2 Prospect (CRM Lead)
 
@@ -325,7 +323,9 @@ The standard "Convert to Deal" dialog and bulk action call the same function. Re
 - Remove spaces from the IBAN, convert to upper case and validate the check digits.
 - The same IBAN cannot be on two clients, except where a user with the Compliance role allows it.
 - At most one primary account per client.
-- verification_method and verification_date are needed when is_verified is ticked. Exception: warn only, during import.
+- The SWIFT / BIC code is cleaned (spaces removed, upper case) and must be 8 or 11 characters.
+- The verification details are optional **[DECIDED, owner]**.
+- A warning, not an error, when the IBAN's country differs from the account's country.
 
 ### 4.7 Documents
 
@@ -430,7 +430,7 @@ One script loads all tabs: `bench --site <site> execute ajyad_investment.importe
 - `dry_run=True` by default: full validation, nothing saved.
 - Collect all errors and print tab, row and field. Never print the value.
 - Safe to run again: match existing records by CIF, IBAN or document number and do not create duplicates.
-- Order: banks, products, contacts, organizations, clients, related parties, documents, subscriptions, transactions.
+- Order: products, contacts, organizations, clients, related parties, documents, subscriptions, transactions.
 
 ### Workbook layout
 
@@ -500,9 +500,9 @@ In every data tab, row 4 holds the headers, row 5 the hints, row 6 an example ro
 | Columns | Target |
 | --- | --- |
 | A | client |
-| B, C, F | Client Bank: bank_name, country, swift_code |
-| D | Not stored. Must equal the client name; report if it does not |
-| E, G, H, I | iban, currency, is_primary, is_verified |
+| B, C, F | bank_name, country, swift_code |
+| D | account_holder_name. Warn if it differs from the client name; if blank, use the client name and warn |
+| E, G, H, I | iban, currency, is_primary (Yes/No), is_verified (Yes/No) |
 | J, K, L | verification_method, verification_date, verified_by |
 | M | Skip (calculated) |
 

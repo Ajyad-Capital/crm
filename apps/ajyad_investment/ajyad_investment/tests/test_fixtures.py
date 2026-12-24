@@ -57,7 +57,7 @@ class TestFixtures(IntegrationTestCase):
 		self.assertEqual(meta.get_field("linked_contacts").options, "Organization Contact")
 
 	def test_change_tracking_is_on(self):
-		for doctype in ("Contact", "CRM Organization", "Address", "Client Document", "Client Bank"):
+		for doctype in ("Contact", "CRM Organization", "Address", "Client Document"):
 			self.assertTrue(frappe.get_meta(doctype).track_changes, doctype)
 
 	def test_compliance_role_is_shipped(self):
