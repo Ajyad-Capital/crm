@@ -88,3 +88,14 @@ permissions with masking. The owner chose these four options at the start of the
    row.
 5. **Earlier open items, still waiting:** whether the server should refuse a typed Client created
    without conversion (phase 3, item 4), and whether `crm.localhost` holds dummy data only.
+
+## Changes after review
+
+- **Related Parties page tab (owner's decision to edit CRM code).** The Client page has a
+  **Related Parties** tab after **Data**, shown only on clients with a client type. The page's tabs
+  are hard-coded in the CRM frontend, so this is the one place the CRM app itself was changed:
+  `frontend/src/pages/Deal.vue` (the tab), `components/Activities/Activities.vue` and
+  `ActivityHeader.vue` (its panel and **Add Related Party** button), and the new
+  `components/Activities/RelatedPartiesList.vue`, which reads
+  `ajyad_investment.client_summary.client_summary`. Re-check these files when upgrading CRM.
+- The Related Records panel inside Data now lists documents and subscriptions only.
