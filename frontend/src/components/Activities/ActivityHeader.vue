@@ -1,6 +1,6 @@
 <template>
   <div
-    v-if="title !== 'Data'"
+    v-if="title !== 'Data' && title !== 'Related Parties'"
     class="mx-3 my-3 flex items-center justify-between text-lg-medium sm:mx-10 sm:mb-4 sm:mt-8"
   >
     <div class="flex h-8 items-center text-2xl-semibold text-ink-gray-8">
@@ -58,13 +58,6 @@
         @click="whatsappBox.show()"
       />
     </div>
-    <Button
-      v-else-if="title == 'Related Parties'"
-      variant="solid"
-      :label="__('Add Related Party')"
-      iconLeft="lucide-plus"
-      @click="addRelatedParty(doc.name)"
-    />
     <Dropdown
       v-else-if="title != 'Quotations'"
       :options="defaultActions"
@@ -92,7 +85,6 @@ import TaskIcon from '@/components/Icons/TaskIcon.vue'
 import AttachmentIcon from '@/components/Icons/AttachmentIcon.vue'
 import WhatsAppIcon from '@/components/Icons/WhatsAppIcon.vue'
 import { globalStore } from '@/stores/global'
-import { addRelatedParty } from '@/components/Activities/addRelatedParty'
 import { whatsappEnabled } from '@/composables/whatsapp'
 import { callEnabled } from '@/composables/telephony'
 import { Dropdown } from 'frappe-ui'

@@ -11,10 +11,12 @@
   />
   <FadedScrollableDiv class="flex flex-col h-full overflow-y-auto">
     <QuotationsList v-if="title == 'Quotations'" :deal="docname" />
-    <RelatedPartiesList
+    <div
       v-else-if="title == 'Related Parties'"
-      :deal="docname"
-    />
+      class="flex h-full min-h-0 flex-col overflow-hidden px-3 sm:px-10"
+    >
+      <RelatedPartiesList :deal="docname" />
+    </div>
     <div
       v-else-if="all_activities?.loading"
       class="flex flex-1 flex-col items-center justify-center gap-3 text-2xl-medium text-ink-gray-4"
