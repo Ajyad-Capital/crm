@@ -104,4 +104,7 @@ permissions with masking. The owner chose these four options at the start of the
   `related_parties_become_signatories` rebuilds the table and deletes Related Party Role. Convert to
   Client asks which linked people sign and whether Sole or Joint. The earlier add form
   (`addRelatedParty.js`) was removed.
+- **Emails tab hidden on investment clients** (owner's request). `Deal.vue` hides the Emails page tab
+  when the client has a client type; the header's email button opens the email box in the Activity
+  tab instead. Ordinary CRM deals keep the tab.
 - The Related Records panel inside Data now lists documents and subscriptions only.

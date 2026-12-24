@@ -763,6 +763,8 @@ const tabs = computed(() => {
       value: 'emails',
       label: __('Emails'),
       iconLeft: EmailIcon,
+      // Ajyad Capital: hidden on investment clients (ajyad_investment app).
+      condition: () => !doc.value.client_type,
     },
     {
       name: 'Comments',
@@ -1007,7 +1009,9 @@ const activities = ref(null)
 async function openEmailBox() {
   const tab = ['emails', 'comments', 'activities'].includes(activeTab.value)
     ? activeTab.value
-    : 'emails'
+    : doc.value.client_type // Ajyad: investment clients have no Emails tab
+      ? 'activity'
+      : 'emails'
   const shown = await showActivitiesTab(() => activities.value, activeTab, tab)
   shown?.emailBox?.openEmailBox()
 }
