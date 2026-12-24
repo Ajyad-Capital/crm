@@ -19,6 +19,12 @@ fixtures = [
 
 before_install = "ajyad_investment.install.before_install"
 after_install = "ajyad_investment.install.after_install"
+after_migrate = "ajyad_investment.install.after_migrate"
+
+# The Contact page's Clients tab also lists clients the person is a related party of.
+override_whitelisted_methods = {
+	"crm.api.contact.get_linked_deals": "ajyad_investment.overrides.contact.get_linked_deals",
+}
 
 # CRM limits non-managers to their own prospects and clients; Compliance must read all (section 8).
 before_request = ["ajyad_investment.permissions.exempt_compliance_from_crm_visibility"]

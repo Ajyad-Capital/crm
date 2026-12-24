@@ -807,6 +807,30 @@
  },
  {
   "doctype": "Custom Field",
+  "dt": "CRM Deal",
+  "fieldname": "ajyad_related_records_section",
+  "fieldtype": "Section Break",
+  "insert_after": "bank_accounts",
+  "is_system_generated": 0,
+  "label": "Related Records",
+  "modified": "2026-12-23 10:00:00.000000",
+  "module": "Ajyad Investment",
+  "name": "CRM Deal-ajyad_related_records_section"
+ },
+ {
+  "doctype": "Custom Field",
+  "dt": "CRM Deal",
+  "fieldname": "related_records",
+  "fieldtype": "HTML",
+  "insert_after": "ajyad_related_records_section",
+  "is_system_generated": 0,
+  "label": "Related Records",
+  "modified": "2026-12-23 10:00:00.000000",
+  "module": "Ajyad Investment",
+  "name": "CRM Deal-related_records"
+ },
+ {
+  "doctype": "Custom Field",
   "dt": "CRM Lead",
   "fieldname": "ajyad_prospect_tab",
   "fieldtype": "Tab Break",
