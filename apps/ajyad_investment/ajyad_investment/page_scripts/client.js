@@ -1,6 +1,6 @@
 // Ajyad: Client page (CRM Deal). Synced into a CRM Form Script record on migrate.
-// Fills the Related Records panel (documents and subscriptions; related parties have their own page tab), with
-// links to the Desk forms where they are added and edited.
+// Fills the Related Records panel with the client's documents (related parties and subscriptions have
+// their own page tabs), with links to the Desk forms where they are added and edited.
 
 const escapeHtml = (value) =>
 	String(value ?? "").replace(
@@ -39,9 +39,6 @@ class CRMDeal {
 					.map((h) => `<th class="py-1 pr-4 font-medium text-ink-gray-5">${escapeHtml(h)}</th>`)
 					.join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
 		};
-		const money = (currency, amount) =>
-			`${escapeHtml(currency || "")} ${Number(amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-
 		const html = [
 			table(
 				__("Documents"),
@@ -54,18 +51,6 @@ class CRMDeal {
 					escapeHtml(d.client ? __("Client") : d.contact || d.organization || "")
 				],
 				addLink("Client Document", __("Add"))
-			),
-			table(
-				__("Subscriptions"),
-				data.subscriptions,
-				[__("Subscription"), __("Product"), __("Commitment"), __("Status")],
-				(s) => [
-					link("Client Subscription", s.name, s.name),
-					escapeHtml(s.product),
-					money(s.currency, s.commitment_amount),
-					escapeHtml(s.status || "")
-				],
-				addLink("Client Subscription", __("Add"))
 			)
 		].join("");
 		this.setFieldHtml("related_records", `<div class="py-2">${html}</div>`);

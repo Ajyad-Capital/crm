@@ -35,18 +35,19 @@ What opens when you click a client in the Clients list.
 | Name | What it is |
 | --- | --- |
 | **Header** | The top bar: the breadcrumb (Clients / client name) and the **status button** (Active, Dormant, Suspended, Closed) |
-| **Page tabs** | The row of tabs: **Data**, Activity, Comments, **Related Parties**, Calls, Tasks, Notes, Attachments |
+| **Page tabs** | The row of tabs: **Data**, Activity, Comments, **Related Parties**, **Subscriptions**, Calls, Tasks, Notes, Attachments |
 | **Data tab** | The client's details, in sections: |
 | — **Client section** | CIF, client type, client name, client since, owner, officer, account number, risk rating, country, total commitment, own-behalf, source of funds |
 | — **Preferences and records section** | Contact method, communication preference, statement frequency, document folder, remarks |
 | — **Bank Account section** | The client's one bank account, as a form in three columns: bank name, country, holder name, IBAN · SWIFT / BIC, currency, primary, verified · verification method, date, verified by |
 | — (CRM's **Details** section) | Hidden on the Data tab: organization, industry, website, territory, probability… The organization is still in the side panel |
-| — **Related Records panel** | The list of the client's documents and subscriptions, with links into Desk |
+| — **Related Records panel** | The list of the client's documents, with links into Desk |
 | **Related Parties tab** | The people who sign on behalf of the client |
 | — **Related parties list** | A list like the Clients list. Columns: Name, Signing Authority, Mobile, Email; click a row to open the Contact page |
 | — **Filters** | Above the list: a **search box** (name, mobile or email) and a **signing authority filter** (All, Sole, Joint), with **Clear** |
 | — **Add Related Party button** | Top right of the tab; opens the **Add Related Party form** |
 | — **Row menu** (⋯) | At the end of each row: **Make Sole / Make Joint**, **Remove** |
+| **Subscriptions tab** | The client's **subscriptions list**: product, commitment, subscribed on, status, funds received, balance to pay, distributions. Click a row to open the product; **Add Subscription** opens a new one in Desk with the client filled in |
 | **Side panel** | The narrow column beside the page tabs. Its top line shows the client's **CIF** (click to copy); below are the client's contacts or organization and other details |
 
 ### Add Related Party form

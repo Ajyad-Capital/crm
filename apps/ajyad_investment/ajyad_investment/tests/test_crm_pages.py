@@ -102,7 +102,7 @@ class TestPageScripts(IntegrationTestCase):
 
 
 class TestRelatedRecords(IntegrationTestCase):
-	def test_lists_parties_documents_and_subscriptions(self):
+	def test_lists_documents_only(self):
 		from ajyad_investment.client_summary import client_summary
 
 		deal, person = company_client("Records A")
@@ -118,9 +118,7 @@ class TestRelatedRecords(IntegrationTestCase):
 			}
 		).insert()
 		data = client_summary(deal.name)
-		self.assertEqual([p["contact"] for p in data["related_parties"]], [person])
-		self.assertEqual(data["related_parties"][0]["signing_authority"], "Sole")
-		self.assertEqual(len(data["subscriptions"]), 1)
+		self.assertEqual(list(data), ["documents"])  # related parties and subscriptions have page tabs
 		self.assertIsInstance(data["documents"], list)
 		self.assertNotIn("document_number", json.dumps(data, default=str))
 
@@ -214,5 +212,29 @@ class TestProductPage(IntegrationTestCase):
 		try:
 			with self.assertRaises(frappe.PermissionError):
 				get_subscribed_clients(product)
+		finally:
+			frappe.set_user("Administrator")
+
+
+class TestClientSubscriptionsTab(IntegrationTestCase):
+	def test_lists_the_clients_subscriptions_with_amounts(self):
+		from ajyad_investment.products import get_client_subscriptions
+		from ajyad_investment.tests.utils import deposit, make_product, make_subscription
+
+		product = make_product("Dummy Tab Fund")
+		sub = make_subscription("Tab 1", product, commitment=80000)
+		deposit(sub.name, 30000, "2026-03-01")
+		[row] = get_client_subscriptions(sub.client)
+		self.assertEqual((row.product, row.commitment_amount, row.funds_received, row.balance_to_pay), (product, 80000, 30000, 50000))
+
+	def test_needs_read_permission_on_the_client(self):
+		from ajyad_investment.products import get_client_subscriptions
+		from ajyad_investment.tests.utils import make_product, make_subscription
+
+		sub = make_subscription("Tab 2", make_product("Dummy Tab Fund 2"))
+		frappe.set_user("Guest")
+		try:
+			with self.assertRaises(frappe.PermissionError):
+				get_client_subscriptions(sub.client)
 		finally:
 			frappe.set_user("Administrator")

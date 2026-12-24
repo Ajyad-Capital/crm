@@ -1,4 +1,5 @@
-"""The /crm Product page: the clients subscribed to a product."""
+"""Subscriptions with their calculated amounts, for the /crm Product page (Clients Subscribed tab)
+and the /crm Client page (Subscriptions tab)."""
 
 import frappe
 from frappe.utils import flt
@@ -39,6 +40,27 @@ def get_subscribed_clients(product: str) -> list[dict]:
 			limit_page_length=0,
 		)
 	}
+	for row in rows:
+		row["cif"] = cifs.get(row.client)
+	return with_amounts(rows)
+
+
+@frappe.whitelist()
+def get_client_subscriptions(client: str) -> list[dict]:
+	"""The client's subscriptions with their calculated amounts, newest first."""
+	frappe.get_doc("CRM Deal", client).check_permission("read")
+	rows = frappe.get_list(
+		"Client Subscription",
+		filters={"client": client},
+		fields=[*SUBSCRIPTION_FIELDS, "product"],
+		order_by="subscription_date desc, creation desc",
+		limit_page_length=0,
+	)
+	return with_amounts(rows)
+
+
+def with_amounts(rows):
+	"""Add funds received, distributions to date and balance to pay, from submitted transactions."""
 	totals = {}
 	for t in frappe.get_all(
 		TRANSACTION,
@@ -52,7 +74,6 @@ def get_subscribed_clients(product: str) -> list[dict]:
 	):
 		totals[(t.subscription, t.transaction_type)] = flt(t.total)
 	for row in rows:
-		row["cif"] = cifs.get(row.client)
 		row["funds_received"] = totals.get((row.name, "Funds Added"), 0)
 		row["distributions_to_date"] = totals.get((row.name, "Distribution"), 0)
 		row["balance_to_pay"] = flt(row.commitment_amount) - row["funds_received"]
