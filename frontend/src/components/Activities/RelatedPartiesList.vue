@@ -9,7 +9,7 @@
       <Button
         :label="__('Add Related Party')"
         variant="solid"
-        iconLeft="plus"
+        iconLeft="lucide-plus"
         @click="add"
       />
     </div>
@@ -39,7 +39,10 @@
           :placeholder="__('Search name, mobile or email')"
         >
           <template #prefix>
-            <FeatherIcon name="search" class="h-4 w-4 text-ink-gray-5" />
+            <span
+              class="lucide-search size-4 text-ink-gray-5"
+              aria-hidden="true"
+            />
           </template>
         </TextInput>
         <Select v-model="signing" class="w-44" :options="signingOptions" />
@@ -116,7 +119,7 @@
                 @click.stop.prevent
               >
                 <Dropdown :options="rowOptions(row)" placement="right">
-                  <Button variant="ghost" icon="more-horizontal" />
+                  <Button variant="ghost" icon="lucide-more-horizontal" />
                 </Dropdown>
               </div>
               <div v-else class="truncate text-base">{{ label }}</div>
@@ -141,7 +144,6 @@ import {
   Avatar,
   Badge,
   Dropdown,
-  FeatherIcon,
   Select,
   TextInput,
   call,
@@ -235,7 +237,7 @@ function rowOptions(row) {
   return [
     {
       label: __('Make {0}', [__(other)]),
-      icon: 'edit-2',
+      icon: 'lucide-edit-2',
       onClick: () =>
         run(
           'set_signing_authority',
@@ -245,7 +247,7 @@ function rowOptions(row) {
     },
     {
       label: __('Remove'),
-      icon: 'trash-2',
+      icon: 'lucide-trash-2',
       onClick: () =>
         run(
           'remove_related_party',
