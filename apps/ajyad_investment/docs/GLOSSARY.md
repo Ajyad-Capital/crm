@@ -2,7 +2,7 @@
 
 Shared names for the screens, parts and records of the Ajyad investment CRM. Use them when asking
 for a change ("on the **Client page**, in the **Related Parties tab**, add a column to the
-**related parties table**"). Names in **bold** are the ones to use.
+**related parties list**"). Names in **bold** are the ones to use.
 
 ## Places
 
@@ -29,7 +29,7 @@ What opens when you click a client in the Clients list.
 | — **Bank Accounts section** | The client's bank accounts table |
 | — **Related Records panel** | The list of the client's documents and subscriptions, with links into Desk |
 | **Related Parties tab** | The people who sign on behalf of the client |
-| — **Related parties table** | Columns: Name, Signing Authority, Mobile, Email |
+| — **Related parties list** | A list like the Clients list. Columns: Name, Signing Authority, Mobile, Email; click a row to open the Contact page |
 | — **Add Related Party button** | Top right of the tab; opens the **Add Related Party form** |
 | — **Row menu** (⋯) | At the end of each row: **Make Sole / Make Joint**, **Remove** |
 | **Side panel** | The column on the right of the page, with the client's contacts or organization and other details |
