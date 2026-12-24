@@ -61,3 +61,77 @@ class TestRelatedParty(IntegrationTestCase):
 		doc.investing_on_own_behalf = "No"
 		doc.save()  # no UBO rule any more
 		add_related_party(doc.name, make_person("Dummy R8 Signatory"))
+
+
+class TestRelatedPartiesTab(IntegrationTestCase):
+	"""The Related Parties tab's add, change and remove calls."""
+
+	def test_add_creates_a_new_contact_and_lists_it(self):
+		from ajyad_investment.related_parties import add_related_party as add, get_related_parties
+
+		doc, _person = company_client("T1")
+		contact = add(doc.name, "Joint", first_name="Dummy", last_name="Tab Signatory T1",
+			email="dummy.t1@example.com", mobile="+97300000001")
+		rows = {r["contact"]: r for r in get_related_parties(doc.name)}
+		self.assertEqual(rows[contact]["signing_authority"], "Joint")
+		self.assertEqual(rows[contact]["email_id"], "dummy.t1@example.com")
+		self.assertEqual(rows[contact]["mobile_no"], "+97300000001")
+
+	def test_add_an_existing_contact(self):
+		from ajyad_investment.related_parties import add_related_party as add
+
+		doc, _person = company_client("T2")
+		other = make_person("Dummy Existing T2")
+		add(doc.name, "Sole", contact=other)
+		self.assertIn(other, [r.contact for r in frappe.get_doc("CRM Deal", doc.name).related_parties])
+
+	def test_a_refused_add_leaves_no_new_contact(self):
+		from ajyad_investment.related_parties import add_related_party as add
+
+		doc, person = company_client("T3")
+		before = frappe.db.count("Contact")
+		for kwargs in ({"signing_authority": "N/A", "first_name": "Dummy T3"},
+			{"signing_authority": "Sole"},  # no name, no contact
+			{"signing_authority": "Sole", "contact": person}):  # already listed
+			with self.subTest(kwargs), self.assertRaises(frappe.ValidationError):
+				add(doc.name, **kwargs)
+		self.assertEqual(frappe.db.count("Contact"), before)
+
+	def test_a_client_that_fails_to_save_rolls_back_the_new_contact(self):
+		from unittest.mock import patch
+
+		from ajyad_investment.related_parties import add_related_party as add
+
+		doc, _person = company_client("T3b")
+		before = frappe.db.count("Contact")
+		with patch("frappe.model.document.Document.save", side_effect=frappe.ValidationError("Dummy")):
+			with self.assertRaises(frappe.ValidationError):
+				add(doc.name, "Sole", first_name="Dummy T3b")
+		self.assertEqual(frappe.db.count("Contact"), before)
+
+	def test_change_and_remove_go_through_the_rules(self):
+		from ajyad_investment.related_parties import (
+			add_related_party as add, remove_related_party, set_signing_authority,
+		)
+
+		doc, person = company_client("T4")
+		set_signing_authority(doc.name, person, "Joint")
+		self.assertEqual(frappe.get_doc("CRM Deal", doc.name).related_parties[0].signing_authority, "Joint")
+		with self.assertRaises(frappe.ValidationError):
+			set_signing_authority(doc.name, person, "N/A")
+		with self.assertRaises(frappe.ValidationError):
+			remove_related_party(doc.name, person)  # the last one of a company client
+		other = add(doc.name, "Sole", first_name="Dummy", last_name="T4 Second")
+		remove_related_party(doc.name, person)
+		self.assertEqual([r.contact for r in frappe.get_doc("CRM Deal", doc.name).related_parties], [other])
+
+	def test_needs_write_access_to_the_client(self):
+		from ajyad_investment.related_parties import add_related_party as add
+
+		doc, _person = company_client("T5")
+		frappe.set_user("Guest")
+		try:
+			with self.assertRaises(frappe.PermissionError):
+				add(doc.name, "Sole", first_name="Dummy T5")
+		finally:
+			frappe.set_user("Administrator")
