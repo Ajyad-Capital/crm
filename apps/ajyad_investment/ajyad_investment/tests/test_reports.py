@@ -74,6 +74,11 @@ class TestProductReports(IntegrationTestCase):
 
 	def test_a_user_without_crm_roles_is_refused(self):
 		frappe.set_user(make_user("dummy.report.nobody@example.com", []))
+		# Refused at the first read, not by a later lookup.
+		frappe.clear_messages()
+		with self.assertRaises(frappe.PermissionError):
+			client_portfolio.execute({})
+		self.assertIn("Client Subscription", str(frappe.message_log))
 		for run in (
 			lambda: client_portfolio.execute({}),
 			lambda: distribution_statement.execute({"product": self.product}),
