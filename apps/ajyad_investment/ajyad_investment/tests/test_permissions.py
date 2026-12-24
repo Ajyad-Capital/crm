@@ -23,8 +23,6 @@ EXPECTED = {
 	("Contact", "delete"): {SM, MGR},
 	("CRM Organization", "create"): {SM, MGR, SU},
 	("CRM Organization", "delete"): {SM, MGR},
-	("Related Party", "create"): {SM, MGR, SU},
-	("Related Party", "delete"): {SM, MGR},
 	("Client Subscription", "create"): {SM, MGR, SU},
 	("Client Subscription", "read"): {SM, MGR, SU, CO},
 	("Investment Product", "create"): {SM, MGR},

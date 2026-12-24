@@ -62,24 +62,21 @@ def make_user(email, roles):
 	return email
 
 
-def related_party(client_name, contact, roles, **kw):
-	return frappe.get_doc(
-		{
-			"doctype": "Related Party",
-			"client": client_name,
-			"contact": contact,
-			"roles": [{"role": r} for r in roles],
-			**kw,
-		}
-	)
+def add_related_party(client_name, contact, signing_authority="Sole"):
+	"""Add a signatory row to a saved client and save it."""
+	doc = frappe.get_doc("CRM Deal", client_name)
+	doc.append("related_parties", {"contact": contact, "signing_authority": signing_authority})
+	doc.save()
+	return doc
 
 
 def company_client(suffix, client_type="Corporate"):
-	"""A saved company client with one linked contact and one related party."""
+	"""A saved company client with one linked contact, who is its related party (Sole)."""
 	person = make_person(f"Dummy Director {suffix}")
 	org = make_organization(f"Dummy Company {suffix}", contacts=[person]).name
-	doc = client(client_type, organization=org).insert()
-	related_party(doc.name, person, ["Director"]).insert()
+	doc = client(client_type, organization=org)
+	doc.append("related_parties", {"contact": person, "signing_authority": "Sole"})
+	doc.insert()
 	return doc, person
 
 

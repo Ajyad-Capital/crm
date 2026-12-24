@@ -6,7 +6,7 @@ PRIVATE_DOCTYPES = {
 	"Contact",
 	"CRM Organization",
 	"Client Document",
-	"Related Party",
+	
 	"Investment Product",
 	"Client Subscription",
 	"Investment Transaction",

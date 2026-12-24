@@ -235,17 +235,6 @@ CLIENT_TYPE = {
 
 CLIENT_STATUS = {"active": "Active", "dormant": "Dormant", "suspended": "Suspended", "closed": "Closed"}
 
-# Related Parties column B: combined roles become several role rows.
-ROLE_WORDS = {
-	"director": "Director",
-	"ubo": "UBO",
-	"shareholder": "Shareholder",
-	"signatory": "Authorised Signatory",
-	"authorised signatory": "Authorised Signatory",
-	"authorized signatory": "Authorised Signatory",
-	"authorised to receive information": "Authorised to Receive Information",
-}
-
 # Words used for countries that are not Frappe's country names. Extend as needed.
 COUNTRY_ALIASES = {
 	"bahraini": "Bahrain",

@@ -78,8 +78,7 @@ class TestImporter(IntegrationTestCase):
 		self.assertEqual(sorted(frappe.db.get_value("Address", a, "address_type") for a in addresses), ["Personal", "Postal"])
 		passport = frappe.get_doc("Client Document", {"document_number": "DP0000001"})
 		self.assertEqual((passport.contact, passport.status), (contact.name, "Expired"))
-		ubo = frappe.get_all("Related Party", filters={"client": person.name}, pluck="name")
-		self.assertEqual(len(ubo), 1)  # column AQ
+		self.assertEqual(person.related_parties, [])  # column AQ (UBO) is not a related party
 
 		joint = self.deal("80002")
 		self.assertEqual((joint.client_type, len(joint.contacts), joint.status), ("Joint", 2, "Dormant"))
@@ -87,13 +86,9 @@ class TestImporter(IntegrationTestCase):
 
 		company = self.deal("80003")
 		self.assertEqual(company.organization, "Dummy Import Company D")
-		parties = {
-			frappe.db.get_value("Contact", p.contact, "full_legal_name"): sorted(r.role for r in p.roles)
-			for p in frappe.get_all("Related Party", filters={"client": company.name}, fields=["name", "contact"])
-			for p in [frappe.get_doc("Related Party", p.name)]
-		}
-		self.assertEqual(parties, {"Dummy Import Director E": ["Director", "UBO"], "Dummy Import Signatory F": ["Authorised Signatory"]})
-		self.assertEqual(frappe.db.get_value("Related Party", {"client": company.name, "signing_authority": "Sole"}, "signing_authority"), "Sole")
+		# Only rows with Sole or Joint signing authority are related parties.
+		parties = {frappe.db.get_value("Contact", r.contact, "full_legal_name"): r.signing_authority for r in company.related_parties}
+		self.assertEqual(parties, {"Dummy Import Signatory F": "Sole"})
 		org = frappe.get_doc("CRM Organization", company.organization)
 		self.assertEqual(len(org.linked_contacts), 2)
 		self.assertEqual(frappe.db.get_value("Client Document", {"document_number": "DCR-0001"}, "organization"), org.name)
@@ -110,6 +105,9 @@ class TestImporter(IntegrationTestCase):
 		self.assertIn("phase 2 cells", warnings)
 		self.assertIn("maturity date", warnings)
 		self.assertIn("mailing address", warnings)
+		self.assertIn("no Sole or Joint signing authority", warnings)
+		self.assertIn("UBO names not imported", warnings)
+		self.assertIn("needs at least one related party", warnings)  # the Endowment's only row has none
 
 	def test_running_twice_creates_no_duplicates(self):
 		files = self.files()

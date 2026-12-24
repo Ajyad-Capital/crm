@@ -1,15 +1,9 @@
 // Ajyad: Prospect page (CRM Lead). Synced into a CRM Form Script record on migrate.
-// Convert to Client (spec 4.2): asks for each company contact's related-party roles,
-// then calls the server conversion, which runs every rule again.
+// Convert to Client (spec 4.2): for a company, asks which of its people sign on its behalf
+// (the related parties) and with what authority, then calls the server conversion, which
+// runs every rule again.
 
 const COMPANY_TYPES = ["Corporate", "Trust", "Endowment"];
-const ROLES = [
-	"Authorised Signatory",
-	"Director",
-	"Shareholder",
-	"UBO",
-	"Authorised to Receive Information"
-];
 
 class CRMLead {
 	onLoad() {
@@ -61,7 +55,7 @@ class CRMLead {
 				prospect: this.doc.name
 			});
 			if (!people?.length) {
-				throwError(__("Link the organization's people before converting: a company client needs a related party."));
+				throwError(__("Link the organization's people before converting: a company client needs a related party who signs for it."));
 			}
 			const result = await formDialog({
 				title: __("Convert to Client"),
@@ -74,28 +68,24 @@ class CRMLead {
 							label: person.contact_name || person.contact,
 							columns: [
 								{
-									name: `roles_${i}`,
-									fields: ROLES.map((role, r) => ({
-										fieldname: `p${i}_role${r}`,
-										fieldtype: "Check",
-										label: __(role)
-									}))
-								},
-								{
-									name: `terms_${i}`,
+									name: `signs_${i}`,
 									fields: [
 										{
-											fieldname: `p${i}_ownership`,
-											fieldtype: "Percent",
-											label: __("Ownership %"),
-											depends_on: `eval:doc.p${i}_role2 || doc.p${i}_role3`
-										},
+											fieldname: `p${i}_signs`,
+											fieldtype: "Check",
+											label: __("Signs on behalf of the client")
+										}
+									]
+								},
+								{
+									name: `authority_${i}`,
+									fields: [
 										{
 											fieldname: `p${i}_signing`,
 											fieldtype: "Select",
 											label: __("Signing Authority"),
-											options: "\nSole\nJoint\nN/A",
-											depends_on: `eval:doc.p${i}_role0`
+											options: "\nSole\nJoint",
+											depends_on: `eval:doc.p${i}_signs`
 										}
 									]
 								}
@@ -109,12 +99,12 @@ class CRMLead {
 			if (!result) return;
 			relatedParties = people
 				.map((person, i) => ({
+					signs: result[`p${i}_signs`],
 					contact: person.contact,
-					roles: ROLES.filter((_, r) => result[`p${i}_role${r}`]),
-					ownership_percent: result[`p${i}_ownership`] || null,
 					signing_authority: result[`p${i}_signing`] || null
 				}))
-				.filter((row) => row.roles.length);
+				.filter((row) => row.signs)
+				.map(({ contact, signing_authority }) => ({ contact, signing_authority }));
 		} else {
 			const ok = await formDialog({
 				title: __("Convert to Client"),

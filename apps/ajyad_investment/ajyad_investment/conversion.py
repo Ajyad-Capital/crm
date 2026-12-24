@@ -17,7 +17,7 @@ from ajyad_investment.client_rules import (
 	first_linked_contact,
 	throw_problems,
 )
-from ajyad_investment.related_parties import client_minimum_problems, form_rows_problems, role_names
+from ajyad_investment.related_parties import client_minimum_problems, form_rows_problems
 
 SAVEPOINT = "ajyad_convert_to_client"
 LEAD = "CRM Lead"
@@ -26,7 +26,7 @@ DEAL = "CRM Deal"
 
 @frappe.whitelist()
 def convert_to_client(prospect: str, related_parties: list | str | None = None) -> str:
-	"""Convert a Prospect to a Client. `related_parties`: [{contact, roles, ownership_percent, signing_authority}]."""
+	"""Convert a Prospect to a Client. `related_parties`: [{contact, signing_authority}], the signatories."""
 	related_parties = frappe.parse_json(related_parties) if related_parties else []
 	if not frappe.has_permission(LEAD, "write", prospect) or not frappe.has_permission(DEAL, "create"):
 		frappe.throw(_("Not allowed to convert this prospect."), frappe.PermissionError)
@@ -66,7 +66,14 @@ def _convert(prospect: str, related_parties: list[dict]) -> str:
 	problems += form_rows_problems(related_parties, lead.client_type)
 	throw_problems(problems)
 
-	deal_values = {"client_type": lead.client_type, "cif": issue_cif()}
+	deal_values = {
+		"client_type": lead.client_type,
+		"cif": issue_cif(),
+		"related_parties": [
+			{"contact": row.get("contact"), "signing_authority": row.get("signing_authority")}
+			for row in related_parties
+		],
+	}
 	if lead.client_type in PERSON_TYPES:
 		rows = [row for row in lead.contacts if row.contact]
 		primary = next((row.contact for row in rows if row.is_primary), rows[0].contact)
@@ -92,18 +99,7 @@ def _convert(prospect: str, related_parties: list[dict]) -> str:
 	)
 	frappe.flags.ajyad_issuing_cif = False
 
-	for row in related_parties:
-		frappe.get_doc(
-			{
-				"doctype": "Related Party",
-				"client": client,
-				"contact": row.get("contact"),
-				"roles": [{"role": role} for role in role_names(row.get("roles"))],
-				"ownership_percent": row.get("ownership_percent"),
-				"signing_authority": row.get("signing_authority"),
-			}
-		).insert()
-
+	# The client and its related parties now exist; check the result once more before finishing.
 	throw_problems(client_minimum_problems(frappe.get_doc(DEAL, client)))
 	frappe.db.set_value(LEAD, lead.name, "converted_client", client)
 	return client

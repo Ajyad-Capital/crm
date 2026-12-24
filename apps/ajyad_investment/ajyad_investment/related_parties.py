@@ -1,86 +1,74 @@
-"""Related party rules (spec 4.5) and the client minimums that depend on them (4.1, 3.1)."""
+"""Related parties (owner's definition): the contacts who sign on behalf of a client, each with
+Sole or Joint signing authority. They are rows of the client's Related Parties table.
+
+Rules: every row names a contact and a signing authority; a contact appears once per client;
+a Corporate, Trust or Endowment client needs at least one related party.
+"""
 
 import frappe
 from frappe import _
-from frappe.utils import flt
 
-SIGNATORY = "Authorised Signatory"
-SHAREHOLDER = "Shareholder"
-UBO = "UBO"
-ROLES = (SIGNATORY, "Director", SHAREHOLDER, UBO, "Authorised to Receive Information")
 COMPANY_TYPES = ("Corporate", "Trust", "Endowment")
 PERSON_TYPES = ("Individual", "Joint")
+SIGNING_AUTHORITIES = ("Sole", "Joint")
 
 
-def row_problems(contact, roles, ownership_percent, signing_authority, label) -> list[str]:
-	"""Problems with one related party, whether a saved record or a row on the conversion form."""
+def _get(row, key):
+	return row.get(key) if isinstance(row, dict) else getattr(row, key, None)
+
+
+def rows_problems(rows) -> list[str]:
+	"""Problems with a list of related parties, whether table rows or rows from the conversion form."""
 	problems = []
-	if not contact:
-		problems.append(_("{0}: choose a contact.").format(label))
-	if not roles:
-		problems.append(_("{0}: add at least one role.").format(label))
-	if len(roles) != len(set(roles)):
-		problems.append(_("{0}: a role is listed more than once.").format(label))
-	if any(role not in ROLES for role in roles):
-		problems.append(_("{0}: unknown role.").format(label))
-	if ownership_percent is not None and not 0 <= flt(ownership_percent) <= 100:
-		problems.append(_("{0}: ownership must be from 0 to 100%.").format(label))
-	if SIGNATORY in roles and signing_authority not in ("Sole", "Joint"):
-		problems.append(_("{0}: an Authorised Signatory needs Sole or Joint signing authority.").format(label))
+	seen = set()
+	for i, row in enumerate(rows or [], start=1):
+		label = _("Related party {0}").format(i)
+		contact = _get(row, "contact")
+		if not contact:
+			problems.append(_("{0}: choose a contact.").format(label))
+		elif contact in seen:
+			problems.append(_("{0}: this contact is already a related party of this client.").format(label))
+		seen.add(contact)
+		if _get(row, "signing_authority") not in SIGNING_AUTHORITIES:
+			problems.append(_("{0}: choose Sole or Joint signing authority.").format(label))
 	return problems
+
+
+def minimum_problem(client_type, rows):
+	if client_type in COMPANY_TYPES and not rows:
+		return _("A {0} client needs at least one related party who signs on its behalf.").format(_(client_type))
+	return None
 
 
 def form_rows_problems(rows: list[dict], client_type: str) -> list[str]:
-	"""Problems with the related parties entered on the conversion form, listed together."""
-	problems = []
-	contacts = []
-	shareholding = 0.0
-	for i, row in enumerate(rows, start=1):
-		roles = role_names(row.get("roles"))
-		problems += row_problems(
-			row.get("contact"),
-			roles,
-			row.get("ownership_percent"),
-			row.get("signing_authority"),
-			_("Related party {0}").format(i),
-		)
-		contacts.append(row.get("contact"))
-		if SHAREHOLDER in roles:
-			shareholding += flt(row.get("ownership_percent"))
-	if len([c for c in contacts if c]) != len({c for c in contacts if c}):
-		problems.append(_("A contact appears more than once among the related parties."))
-	if shareholding > 100:
-		problems.append(_("Shareholder ownership totals more than 100%."))
-	if client_type in COMPANY_TYPES and not rows:
-		problems.append(_("A {0} client needs at least one related party.").format(_(client_type)))
-	return problems
-
-
-def role_names(roles) -> list[str]:
-	return [r if isinstance(r, str) else r.get("role") for r in roles or []]
+	"""For the conversion form: the rows' problems and the company minimum, listed together."""
+	problems = rows_problems(rows)
+	missing = minimum_problem(client_type, rows)
+	return problems + ([missing] if missing else [])
 
 
 def client_minimum_problems(client) -> list[str]:
-	"""A company client needs a related party; a person client not investing on its own behalf needs a UBO."""
-	problems = []
-	parties = frappe.get_all("Related Party", filters={"client": client.name}, pluck="name")
-	if client.client_type in COMPANY_TYPES and not parties:
-		problems.append(_("A {0} client needs at least one related party.").format(_(client.client_type)))
-	if (
-		client.client_type in PERSON_TYPES
-		and client.get("investing_on_own_behalf") == "No"
-		and not parties_with_role(parties, UBO)
-	):
-		problems.append(_("A client not investing on its own behalf needs a related party with the UBO role."))
-	return problems
+	missing = minimum_problem(client.client_type, client.get("related_parties"))
+	return [missing] if missing else []
 
 
-def parties_with_role(parties: list[str], role: str) -> list[str]:
-	if not parties:
-		return []
-	return frappe.get_all(
-		"Related Party Role",
-		filters={"parenttype": "Related Party", "parent": ["in", parties], "role": role},
-		pluck="parent",
-		distinct=True,
+def validate_related_parties(doc, method=None):
+	"""CRM Deal validate. Conversion makes sure a new company client has a related party. On a saved
+	client, removing the last one, or changing its type or organization while it has none, is
+	refused; a client that never had one (an import) only warns."""
+	from ajyad_investment.client_rules import throw_problems
+
+	if not doc.get("client_type"):
+		return
+	throw_problems(rows_problems(doc.get("related_parties")))
+	missing = minimum_problem(doc.client_type, doc.get("related_parties"))
+	if not missing or doc.is_new():
+		return
+	before = doc.get_doc_before_save()
+	lost = before is not None and bool(before.get("related_parties"))
+	changed = before is not None and (
+		before.client_type != doc.client_type or before.organization != doc.organization
 	)
+	if (lost or changed) and not frappe.flags.in_ajyad_import:
+		throw_problems([missing])
+	frappe.msgprint(missing, indicator="orange", alert=True)

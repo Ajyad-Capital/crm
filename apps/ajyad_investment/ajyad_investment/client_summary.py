@@ -5,7 +5,6 @@ numbers (document number, IBAN, tax ID) are not returned at all.
 """
 
 import frappe
-from frappe import _
 
 
 @frappe.whitelist()
@@ -21,13 +20,10 @@ def client_summary(client: str) -> dict:
 		document_filters.append(["organization", "=", deal.organization])
 
 	return {
-		"related_parties": _list(
-			"Related Party",
-			filters={"client": client},
-			fields=["name", "contact", "contact_name", "ownership_percent", "signing_authority"],
-			order_by="idx asc, creation asc",
-			with_roles=True,
-		),
+		"related_parties": [
+			{"contact": r.contact, "contact_name": r.contact_name, "signing_authority": r.signing_authority}
+			for r in deal.get("related_parties") or []
+		],
 		"documents": _list(
 			"Client Document",
 			or_filters=document_filters,
@@ -43,17 +39,7 @@ def client_summary(client: str) -> dict:
 	}
 
 
-def _list(doctype, with_roles=False, **kw):
+def _list(doctype, **kw):
 	if not frappe.has_permission(doctype, "read"):
 		return None
-	rows = frappe.get_list(doctype, **kw)
-	if with_roles and rows:
-		roles = frappe.get_all(
-			"Related Party Role",
-			filters={"parenttype": doctype, "parent": ["in", [r.name for r in rows]]},
-			fields=["parent", "role"],
-			order_by="idx asc",
-		)
-		for row in rows:
-			row.roles = [_(r.role) for r in roles if r.parent == row.name]
-	return rows
+	return frappe.get_list(doctype, **kw)

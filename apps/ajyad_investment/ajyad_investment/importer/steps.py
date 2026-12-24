@@ -337,7 +337,6 @@ class Importer:
 					"source_of_funds": first.get("AI"),
 					"investing_on_own_behalf": self.choice(first, "AP", DEAL, "investing_on_own_behalf"),
 					"ubo_name": first.get("AQ"),
-					"ubo_row": first,
 				}
 			)
 		for client in self.clients.values():
@@ -403,7 +402,9 @@ class Importer:
 		deal = frappe.db.get_value(DEAL, {"cif": client.cif}) if client else None
 		if deal:
 			candidates += frappe.get_all("CRM Contacts", filters={"parenttype": DEAL, "parent": deal}, pluck="contact")
-			candidates += frappe.get_all("Related Party", filters={"client": deal}, pluck="contact")
+			candidates += frappe.get_all(
+				"Related Party", filters={"parenttype": DEAL, "parent": deal}, pluck="contact"
+			)
 		if organization:
 			candidates += frappe.get_all(
 				"Organization Contact", filters={"parenttype": ORG, "parent": organization}, pluck="contact"
@@ -673,7 +674,7 @@ class Importer:
 						if "related party" not in text.lower():
 							row.warn("E", redact(text, [*row.values(), *self.sensitive]))
 
-	# ---- 8. Related parties -----------------------------------------------------------
+	# ---- 8. Related parties: the people who sign for the client (Sole or Joint) -------
 
 	def related_parties(self):
 		for row in self.sheets[config.RELATED_PARTIES].rows():
@@ -684,8 +685,10 @@ class Importer:
 			if not name:
 				row.warn("C", "no person named; row skipped")
 				continue
-			roles = self.roles(row)
-			if roles is None:
+			signing = row.get("J", as_choice, ["Sole", "Joint", "N/A"])
+			if signing not in ("Sole", "Joint"):
+				# A related party is someone who signs for the client; roles alone are not kept.
+				row.warn("J", "no Sole or Joint signing authority, so not a related party; row skipped")
 				continue
 			number = row.get("F")
 			contact = self.match_person(client, name, [number] if number else [], client.organization)
@@ -706,29 +709,14 @@ class Importer:
 				continue
 			if client.organization:
 				self.link_to_organization(row, client.organization, contact)
-			ownership = row.get("H", as_number)
-			if ownership is not None and 0 < ownership <= 1 and isinstance(row.raw("H"), float):
-				ownership *= 100  # a percent-formatted cell holds 0.25 for 25%
-			self.save_related_party(
-				row,
-				client,
-				contact,
-				roles,
-				{"ownership_percent": ownership, "signing_authority": row.get("J", as_choice, ["Sole", "Joint", "N/A"])},
-			)
+			self.save_related_party(row, client, contact, signing)
 			if number:
 				doc_type = "National ID (CPR)" if re.fullmatch(r"\d{9}", number) else "Passport"
 				self.pending_documents.append((row, "F", doc_type, number, None, row.get("G", as_date), {"contact": contact}))
 
-		# Individual Details column AQ: the UBO of a person client.
-		for client in self.clients.values():
-			name, row = client.details.get("ubo_name"), client.details.get("ubo_row")
-			if not name or not self.ready(client):
-				continue
-			contact = self.match_person(client, name, [])
-			contact = self.save_contact(row, contact, {"first_name": name, "full_legal_name": name})
-			if contact:
-				self.save_related_party(row, client, contact, ["UBO"], {}, column="AQ")
+		ubo_names = sum(1 for c in self.clients.values() if c.details.get("ubo_name"))
+		if ubo_names:
+			self.report.warn(config.INDIVIDUALS, None, "AQ", f"{ubo_names} UBO names not imported: related parties are signatories only")
 
 		for client in self.clients.values():
 			if self.ready(client):
@@ -736,33 +724,16 @@ class Importer:
 				for problem in client_minimum_problems(deal):
 					client.row.warn("A", problem)
 
-	def roles(self, row):
-		text = row.get("B")
-		if not text:
-			row.error("B", "role is blank")
-			return None
-		roles = []
-		for part in re.split(r"\s*(?:&|/|,|\band\b|\+)\s*", text, flags=re.IGNORECASE):
-			role = config.ROLE_WORDS.get(norm(part))
-			if not role:
-				row.error("B", "has a role that is not known (Director, UBO, Shareholder, Signatory, ...)")
-				return None
-			if role not in roles:
-				roles.append(role)
-		return roles
-
-	def save_related_party(self, row, client, contact, roles, values, column=None):
-		with self.guard(row, column) as g:
-			name = frappe.db.get_value("Related Party", {"client": client.deal, "contact": contact})
-			doc = frappe.get_doc("Related Party", name) if name else frappe.new_doc("Related Party")
-			doc.update({"client": client.deal, "contact": contact})
-			doc.update({k: v for k, v in values.items() if v not in (None, "")})
-			have = [r.role for r in doc.roles]
-			for role in roles:
-				if role not in have:
-					doc.append("roles", {"role": role})
-			doc.save()
-			self.report.count("Related Party", "updated" if name else "created")
+	def save_related_party(self, row, client, contact, signing):
+		with self.guard(row, "J") as g:
+			deal = frappe.get_doc(DEAL, client.deal)
+			existing = next((r for r in deal.related_parties if r.contact == contact), None)
+			if existing:
+				existing.signing_authority = signing
+			else:
+				deal.append("related_parties", {"contact": contact, "signing_authority": signing})
+			deal.save()
+			self.report.count("Related Party", "updated" if existing else "created")
 		return g.ok
 
 	# ---- 9. Documents -----------------------------------------------------------------

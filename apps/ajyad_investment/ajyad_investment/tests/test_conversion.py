@@ -57,8 +57,8 @@ class TestConversion(IntegrationTestCase):
 				name = convert_to_client(
 					lead.name,
 					[
-						{"contact": director, "roles": ["Director", "Authorised Signatory"], "signing_authority": "Sole"},
-						{"contact": owner, "roles": ["Shareholder", "UBO"], "ownership_percent": 100},
+						{"contact": director, "signing_authority": "Sole"},
+						{"contact": owner, "signing_authority": "Joint"},
 					],
 				)
 
@@ -67,8 +67,10 @@ class TestConversion(IntegrationTestCase):
 				self.assertEqual(deal.contacts, [])
 				self.assertEqual(deal.client_name, org)
 				self.assertEqual(counts(), before)
-				parties = frappe.get_all("Related Party", {"client": name}, pluck="contact")
-				self.assertEqual(set(parties), {director, owner})
+				self.assertEqual(
+					{(r.contact, r.signing_authority) for r in deal.related_parties},
+					{(director, "Sole"), (owner, "Joint")},
+				)
 
 	def test_company_without_related_party_cannot_convert(self):
 		for i, client_type in enumerate(COMPANY_TYPES):
@@ -85,11 +87,11 @@ class TestConversion(IntegrationTestCase):
 		lead = prospect("Joint", [a]).insert()
 		frappe.db.set_value("CRM Lead", lead.name, "organization", "Dummy Employer Text")
 		with self.assertRaises(frappe.ValidationError) as ctx:
-			convert_to_client(lead.name, [{"contact": a, "roles": []}])
+			convert_to_client(lead.name, [{"contact": a}])
 		message = str(ctx.exception)
 		self.assertIn("at least two contacts", message)
 		self.assertIn("Organization text", message)
-		self.assertIn("at least one role", message)
+		self.assertIn("Sole or Joint", message)
 
 	def test_already_converted_is_refused(self):
 		lead = prospect("Individual", [make_person("Dummy V8")]).insert()
@@ -109,10 +111,10 @@ class TestConversion(IntegrationTestCase):
 			patch("ajyad_investment.conversion.client_minimum_problems", return_value=["Dummy failure"]),
 			self.assertRaises(frappe.ValidationError),
 		):
-			convert_to_client(lead.name, [{"contact": director, "roles": ["Director"]}])
+			convert_to_client(lead.name, [{"contact": director, "signing_authority": "Sole"}])
 
 		self.assertFalse(frappe.db.exists("CRM Deal", {"lead": lead.name}))
-		self.assertFalse(frappe.db.exists("Related Party", {"contact": director}))
+		self.assertFalse(frappe.db.exists("Related Party", {"parenttype": "CRM Deal", "contact": director}))
 		self.assertEqual(frappe.db.get_single_value(SETTINGS, "next_cif"), next_cif)
 		self.assertEqual(
 			frappe.db.get_value("CRM Lead", lead.name, ["converted", "converted_client", "status"]),

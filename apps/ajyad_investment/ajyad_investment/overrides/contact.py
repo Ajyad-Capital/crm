@@ -11,7 +11,9 @@ def get_linked_deals(contact: str):
 	seen = {d.name for d in deals}
 	party_clients = [
 		c
-		for c in frappe.get_all("Related Party", filters={"contact": contact}, pluck="client", distinct=True)
+		for c in frappe.get_all(
+			"Related Party", filters={"parenttype": "CRM Deal", "contact": contact}, pluck="parent", distinct=True
+		)
 		if c not in seen
 	]
 	if party_clients:

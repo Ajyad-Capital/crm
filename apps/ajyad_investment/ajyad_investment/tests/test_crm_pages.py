@@ -116,8 +116,8 @@ class TestRelatedRecords(IntegrationTestCase):
 			}
 		).insert()
 		data = client_summary(deal.name)
-		self.assertEqual([p.contact for p in data["related_parties"]], [person])
-		self.assertEqual(data["related_parties"][0].roles, ["Director"])
+		self.assertEqual([p["contact"] for p in data["related_parties"]], [person])
+		self.assertEqual(data["related_parties"][0]["signing_authority"], "Sole")
 		self.assertEqual(len(data["subscriptions"]), 1)
 		self.assertIsInstance(data["documents"], list)
 		self.assertNotIn("document_number", json.dumps(data, default=str))
