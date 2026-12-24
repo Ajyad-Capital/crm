@@ -97,5 +97,6 @@ permissions with masking. The owner chose these four options at the start of the
   `frontend/src/pages/Deal.vue` (the tab), `components/Activities/Activities.vue` and
   `ActivityHeader.vue` (its panel and **Add Related Party** button), and the new
   `components/Activities/RelatedPartiesList.vue`, which reads
-  `ajyad_investment.client_summary.client_summary`. Re-check these files when upgrading CRM.
+  `ajyad_investment.client_summary.client_summary`, and `addRelatedParty.js`, the add form
+  (person, roles, ownership %, signing authority), which saves through the server's rules. Re-check these files when upgrading CRM.
 - The Related Records panel inside Data now lists documents and subscriptions only.
