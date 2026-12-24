@@ -40,15 +40,8 @@ CLIENT_SECTIONS = [
 	section("related_records", "Related Records", ("related_records",), hideLabel=True),
 ]
 
-# Extra tabs on the Client page, next to the client details tab.
-CLIENT_TABS = [
-	{
-		"name": MARK + "related_parties_tab",
-		"label": "Related Parties",
-		"sections": [section("related_parties", "Related Parties", ("related_parties_html",), hideLabel=True)],
-	}
-]
-FIRST_TAB_LABEL = {"CRM Deal": "Client Details"}
+# The Related Parties tab once added inside the Client details; it is now a page tab in /crm.
+OLD_TABS = {MARK + "related_parties_tab": "Client Details"}
 
 PROSPECT_SECTIONS = [
 	section(
@@ -101,7 +94,7 @@ PRODUCT_FIELDS = {"products", "total", "net_total"}
 
 def setup_crm_layouts():
 	_tabs_layout("CRM Deal", CLIENT_SECTIONS)
-	_extra_tabs("CRM Deal", CLIENT_TABS)
+	_remove_old_tabs("CRM Deal")
 	_tabs_layout("CRM Lead", PROSPECT_SECTIONS)
 	_side_panel("Contact", CONTACT_SECTIONS)
 	_side_panel("CRM Organization", ORGANIZATION_SECTIONS)
@@ -140,17 +133,16 @@ def _tabs_layout(doctype, ours):
 	doc.save(ignore_permissions=True)
 
 
-def _extra_tabs(doctype, extra):
-	"""Add each of our tabs that the layout lacks. With a second tab, the first needs a label."""
+def _remove_old_tabs(doctype):
+	"""Take out tabs this app added earlier, and the first-tab label that came with them."""
 	doc, tabs = _load(doctype, "Data Fields")
-	tabs = tabs or []
-	names = {t.get("name") for t in tabs}
-	missing = [dict(t) for t in extra if t["name"] not in names]
-	if not missing or not tabs or "sections" not in tabs[0]:
+	if not tabs or not any(t.get("name") in OLD_TABS for t in tabs):
 		return
-	if not tabs[0].get("label"):
-		tabs[0]["label"] = FIRST_TAB_LABEL.get(doctype, "Details")
-	doc.layout = json.dumps(tabs + missing)
+	labels = {OLD_TABS[t["name"]] for t in tabs if t.get("name") in OLD_TABS}
+	tabs = [t for t in tabs if t.get("name") not in OLD_TABS]
+	if len(tabs) == 1 and tabs[0].get("label") in labels:
+		tabs[0].pop("label")
+	doc.layout = json.dumps(tabs)
 	doc.save(ignore_permissions=True)
 
 

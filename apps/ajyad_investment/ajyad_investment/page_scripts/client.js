@@ -1,5 +1,5 @@
 // Ajyad: Client page (CRM Deal). Synced into a CRM Form Script record on migrate.
-// Fills the Related Parties tab, and the Related Records panel (documents and subscriptions), with
+// Fills the Related Records panel (documents and subscriptions; related parties have their own page tab), with
 // links to the Desk forms where they are added and edited.
 
 const escapeHtml = (value) =>
@@ -69,18 +69,5 @@ class CRMDeal {
 			)
 		].join("");
 		this.setFieldHtml("related_records", `<div class="py-2">${html}</div>`);
-		const parties = table(
-			__("Related Parties"),
-			data.related_parties,
-			[__("Person"), __("Roles"), __("Ownership %"), __("Signing Authority")],
-			(r) => [
-				link("Related Party", r.name, r.contact_name || r.contact),
-				escapeHtml((r.roles || []).join(", ")),
-				r.ownership_percent ? escapeHtml(r.ownership_percent) : "",
-				escapeHtml(r.signing_authority || "")
-			],
-			addLink("Related Party", __("Add"))
-		);
-		this.setFieldHtml("related_parties_html", `<div class="py-2">${parties}</div>`);
 	}
 }

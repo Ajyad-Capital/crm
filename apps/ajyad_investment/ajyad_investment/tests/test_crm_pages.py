@@ -39,20 +39,21 @@ class TestLayouts(IntegrationTestCase):
 			self.assertIn(field, fields)
 		self.assertNotIn("products", fields)
 
-	def test_client_page_has_a_related_parties_tab(self):
-		from crm.fcrm.doctype.crm_fields_layout.crm_fields_layout import get_fields_layout
+	def test_the_old_inner_related_parties_tab_is_removed(self):
+		from ajyad_investment.crm_layouts import _remove_old_tabs
 
-		tabs = get_fields_layout("CRM Deal", "Data Fields")
-		self.assertEqual([t.get("label") for t in tabs[:2]], ["Client Details", "Related Parties"])
-		second = [
-			f["fieldname"] if isinstance(f, dict) else f
-			for s in tabs[1]["sections"]
-			for c in s["columns"]
-			for f in c["fields"]
-		]
-		self.assertEqual(second, ["related_parties_html"])
-		setup_crm_layouts()  # running again adds no second copy
-		self.assertEqual(len(get_fields_layout("CRM Deal", "Data Fields")), len(tabs))
+		name = frappe.db.get_value("CRM Fields Layout", {"dt": "CRM Deal", "type": "Data Fields"})
+		doc = frappe.get_doc("CRM Fields Layout", name)
+		original = doc.layout
+		self.addCleanup(frappe.db.set_value, "CRM Fields Layout", name, "layout", original)
+		tabs = json.loads(original)
+		tabs[0]["label"] = "Client Details"
+		doc.layout = json.dumps([*tabs, {"name": MARK + "related_parties_tab", "label": "Related Parties", "sections": []}])
+		doc.save()
+		_remove_old_tabs("CRM Deal")
+		after = json.loads(frappe.db.get_value("CRM Fields Layout", name, "layout"))
+		self.assertEqual(len(after), len(tabs))
+		self.assertNotIn("label", after[0])
 
 	def test_prospect_page_shows_prospect_fields(self):
 		fields = layout_fields("CRM Lead", "Data Fields")
