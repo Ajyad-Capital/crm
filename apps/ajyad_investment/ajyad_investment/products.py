@@ -1,7 +1,12 @@
 """The /crm Product page: the clients subscribed to a product."""
 
 import frappe
+from frappe.utils import flt
 
+from ajyad_investment.distributions import TRANSACTION
+
+# Funds received, balance to pay and distributions to date are calculated, not stored (spec 3.8),
+# so the list query cannot read them; they are added below from submitted transactions.
 SUBSCRIPTION_FIELDS = [
 	"name",
 	"client",
@@ -10,9 +15,6 @@ SUBSCRIPTION_FIELDS = [
 	"commitment_amount",
 	"subscription_date",
 	"status",
-	"funds_received",
-	"balance_to_pay",
-	"distributions_to_date",
 ]
 
 
@@ -37,6 +39,21 @@ def get_subscribed_clients(product: str) -> list[dict]:
 			limit_page_length=0,
 		)
 	}
+	totals = {}
+	for t in frappe.get_all(
+		TRANSACTION,
+		filters={
+			"subscription": ["in", [r.name for r in rows] or [""]],
+			"transaction_type": ["in", ["Funds Added", "Distribution"]],
+			"docstatus": 1,
+		},
+		fields=["subscription", "transaction_type", {"SUM": "amount", "as": "total"}],
+		group_by="subscription, transaction_type",
+	):
+		totals[(t.subscription, t.transaction_type)] = flt(t.total)
 	for row in rows:
 		row["cif"] = cifs.get(row.client)
+		row["funds_received"] = totals.get((row.name, "Funds Added"), 0)
+		row["distributions_to_date"] = totals.get((row.name, "Distribution"), 0)
+		row["balance_to_pay"] = flt(row.commitment_amount) - row["funds_received"]
 	return rows

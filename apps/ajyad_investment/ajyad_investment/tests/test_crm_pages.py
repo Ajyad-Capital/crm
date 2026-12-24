@@ -187,6 +187,23 @@ class TestProductPage(IntegrationTestCase):
 			"commitment_amount": 50000, "subscription_date": "2026-01-15", "status": "Active"}).insert()
 		[row] = get_subscribed_clients(product)
 		self.assertEqual((row.client, row.cif, row.commitment_amount), (deal.name, deal.cif, 50000))
+		self.assertEqual((row.funds_received, row.balance_to_pay, row.distributions_to_date), (0, 50000, 0))
+
+	def test_amounts_match_the_subscription_record(self):
+		from ajyad_investment.products import get_subscribed_clients
+		from ajyad_investment.tests.utils import deposit, make_product, make_subscription
+
+		product = make_product("Dummy Page Fund 3")
+		sub = make_subscription("Page 3", product, commitment=100000)
+		deposit(sub.name, 60000, "2026-02-01")
+		deposit(sub.name, 5000, "2026-02-02", submit=False)  # a draft does not count
+		[row] = get_subscribed_clients(product)
+		doc = frappe.get_doc("Client Subscription", sub.name)
+		self.assertEqual((row.funds_received, row.balance_to_pay), (60000, 40000))
+		self.assertEqual(
+			(row.funds_received, row.balance_to_pay, row.distributions_to_date),
+			(doc.funds_received, doc.balance_to_pay, doc.distributions_to_date),
+		)
 
 	def test_needs_read_permission_on_the_product(self):
 		from ajyad_investment.products import get_subscribed_clients
