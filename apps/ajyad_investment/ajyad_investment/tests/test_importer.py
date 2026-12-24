@@ -101,7 +101,8 @@ class TestImporter(IntegrationTestCase):
 		self.assertEqual(self.deal("80004").client_type, "Endowment")  # "Endownment " cleaned
 
 		self.assertEqual(frappe.db.count("Investment Transaction", {"client": ["in", [person.name, company.name]], "docstatus": 1}), 2)
-		self.assertEqual(frappe.db.count("Client Document", {"document_type": "Subscription Agreement"}), 1)
+		subscriptions = frappe.get_all("Client Subscription", filters={"client": ["in", [person.name, company.name]]}, pluck="name")
+		self.assertEqual(frappe.db.count("Client Document", {"document_type": "Subscription Agreement", "subscription": ["in", subscriptions]}), 1)
 		self.assertGreater(frappe.db.get_single_value("Ajyad CRM Settings", "next_cif"), 80004)
 
 		warnings = "\n".join(result["warnings"])

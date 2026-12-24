@@ -10,9 +10,10 @@ def make_bank(swift, name="Dummy Bank", country="Bahrain"):
 
 class TestClientBank(IntegrationTestCase):
 	def test_swift_is_cleaned_and_names_the_bank(self):
-		bank = make_bank(" dumy bh bm ")
-		self.assertEqual(bank.swift_code, "DUMYBHBM")
-		self.assertEqual(bank.name, "DUMYBHBM")
+		# A code no other test or dummy record uses.
+		bank = make_bank(" dmcl bh bm ")
+		self.assertEqual(bank.swift_code, "DMCLBHBM")
+		self.assertEqual(bank.name, "DMCLBHBM")
 
 	def test_eight_and_eleven_characters_are_accepted(self):
 		make_bank("DUMMBHB1")
