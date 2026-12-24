@@ -92,3 +92,18 @@ The report never prints a cell value, except the text of a header row, which hol
 4. **Salutation and gender** values that do not exist are left blank with a warning.
 5. **Clients created by the import** keep the CIF from the workbook; Next CIF moves past the
    highest one.
+
+
+## Made-up demo data
+
+`ajyad_investment.demo` builds a made-up workbook in the real layout and loads it through the
+importer, for development sites only (the site needs `allow_tests`). No value comes from the
+real workbook: names carry "Dummy", emails use example.com, IBANs use the made-up bank code DUMY,
+CIFs are 71001–71028.
+
+    bench --site ajyad-test.localhost execute ajyad_investment.demo.load
+
+It creates four demo products, 28 clients (12 Individual, 4 Joint, 7 Corporate, 3 Trust,
+2 Endowment) with contacts, organizations, signatories, documents, bank accounts, subscriptions
+and deposits, then quarterly distributions: Q1–Q4 2025 submitted, Q1 2026 left as drafts for the
+Review screen. `test_demo` checks the workbook still imports with no errors or warnings.
