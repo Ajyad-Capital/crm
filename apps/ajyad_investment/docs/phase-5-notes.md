@@ -109,4 +109,6 @@ permissions with masking. The owner chose these four options at the start of the
   tab instead. Ordinary CRM deals keep the tab.
 - **Data tab first on investment clients** (owner's request). `Deal.vue` moves the Data tab to the
   front when the client has a client type.
+- **CIF in the side panel header** (owner's request). `Deal.vue` shows "CIF 70003" instead of the
+  record ID at the top of the side panel when the client has a CIF; clicking copies the CIF.
 - The Related Records panel inside Data now lists documents and subscriptions only.

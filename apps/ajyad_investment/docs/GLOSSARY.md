@@ -33,7 +33,7 @@ What opens when you click a client in the Clients list.
 | — **Filters** | Above the list: a **search box** (name, mobile or email) and a **signing authority filter** (All, Sole, Joint), with **Clear** |
 | — **Add Related Party button** | Top right of the tab; opens the **Add Related Party form** |
 | — **Row menu** (⋯) | At the end of each row: **Make Sole / Make Joint**, **Remove** |
-| **Side panel** | The column on the right of the page, with the client's contacts or organization and other details |
+| **Side panel** | The narrow column beside the page tabs. Its top line shows the client's **CIF** (click to copy); below are the client's contacts or organization and other details |
 
 ### Add Related Party form
 
