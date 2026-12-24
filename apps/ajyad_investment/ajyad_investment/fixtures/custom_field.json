@@ -876,20 +876,9 @@
  {
   "doctype": "Custom Field",
   "dt": "CRM Deal",
-  "fieldname": "ajyad_bank_column",
-  "fieldtype": "Column Break",
-  "insert_after": "iban",
-  "is_system_generated": 0,
-  "modified": "2026-12-23 10:00:00.000000",
-  "module": "Ajyad Investment",
-  "name": "CRM Deal-ajyad_bank_column"
- },
- {
-  "doctype": "Custom Field",
-  "dt": "CRM Deal",
   "fieldname": "swift_code",
   "fieldtype": "Data",
-  "insert_after": "ajyad_bank_column",
+  "insert_after": "iban",
   "is_system_generated": 0,
   "label": "SWIFT / BIC Code",
   "mandatory_depends_on": "eval:doc.client_type && (doc.bank_name || doc.iban || doc.swift_code || doc.account_holder_name)",
@@ -912,12 +901,23 @@
   "options": "Currency"
  },
  {
+  "doctype": "Custom Field",
+  "dt": "CRM Deal",
+  "fieldname": "ajyad_bank_column",
+  "fieldtype": "Column Break",
+  "insert_after": "account_currency",
+  "is_system_generated": 0,
+  "modified": "2026-12-23 10:00:00.000000",
+  "module": "Ajyad Investment",
+  "name": "CRM Deal-ajyad_bank_column"
+ },
+ {
   "default": "No",
   "doctype": "Custom Field",
   "dt": "CRM Deal",
   "fieldname": "primary_account",
   "fieldtype": "Select",
-  "insert_after": "account_currency",
+  "insert_after": "ajyad_bank_column",
   "is_system_generated": 0,
   "label": "Primary Account",
   "modified": "2026-12-23 10:00:00.000000",
@@ -940,23 +940,12 @@
   "options": "No\nYes"
  },
  {
-  "doctype": "Custom Field",
-  "dt": "CRM Deal",
-  "fieldname": "ajyad_bank_verification_column",
-  "fieldtype": "Column Break",
-  "insert_after": "bank_verified",
-  "is_system_generated": 0,
-  "modified": "2026-12-23 10:00:00.000000",
-  "module": "Ajyad Investment",
-  "name": "CRM Deal-ajyad_bank_verification_column"
- },
- {
   "depends_on": "eval:doc.bank_verified == 'Yes'",
   "doctype": "Custom Field",
   "dt": "CRM Deal",
   "fieldname": "verification_method",
   "fieldtype": "Data",
-  "insert_after": "ajyad_bank_verification_column",
+  "insert_after": "bank_verified",
   "is_system_generated": 0,
   "label": "Verification Method",
   "modified": "2026-12-23 10:00:00.000000",

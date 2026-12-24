@@ -39,9 +39,8 @@ CLIENT_SECTIONS = [
 	section(
 		"bank_account",
 		"Bank Account",
-		("bank_name", "bank_country", "account_holder_name", "iban"),
-		("swift_code", "account_currency", "primary_account", "bank_verified"),
-		("verification_method", "verification_date", "verified_by"),
+		("bank_name", "bank_country", "account_holder_name", "iban", "swift_code", "account_currency"),
+		("primary_account", "bank_verified", "verification_method", "verification_date", "verified_by"),
 	),
 	section("related_records", "Related Records", ("related_records",), hideLabel=True),
 ]
