@@ -55,9 +55,6 @@ bench --site $SITE set-config server_script_enabled 1
 # Vite boots with a POST that carries no CSRF token, so full reloads on :8080 fail without this
 bench --site $SITE set-config allowed_referrers '["http://crm.localhost:8080"]' --parse
 bench --site $SITE clear-cache
-# No default site: `bench serve` would then answer every address with $SITE. Without one, the site
-# comes from the address (crm.localhost or ajyad-test.localhost); bench commands take --site.
-bench config remove-common-config default_site 2>/dev/null || true
 
 # ajyad_investment is installed only on a separate site that holds dummy data, never on $SITE
 TEST_SITE=ajyad-test.localhost
@@ -72,7 +69,10 @@ bench --site $TEST_SITE list-apps | grep -qx ajyad_investment || bench --site $T
 bench --site $TEST_SITE set-config developer_mode 1
 bench --site $TEST_SITE set-config mute_emails 1
 bench --site $TEST_SITE set-config allow_tests true
-bench --site $TEST_SITE set-config allowed_referrers '["http://ajyad-test.localhost:8080"]' --parse
+bench --site $TEST_SITE set-config allowed_referrers '["http://ajyad-test.localhost:8080", "http://localhost:8080"]' --parse
 bench --site $TEST_SITE migrate
+# Default site: plain localhost (:8000 Desk, :8080 /crm) opens $TEST_SITE. `bench serve` then answers
+# every address with it, so $SITE is reached only through bench commands with --site.
+bench use $TEST_SITE
 
 bench start
