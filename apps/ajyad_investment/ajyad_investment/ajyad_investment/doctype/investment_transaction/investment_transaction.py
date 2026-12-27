@@ -5,6 +5,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import cint, flt, getdate
 
+from ajyad_investment.currency import ensure_system_currency
 from ajyad_investment.distributions import accrual, gross_distribution, overlapping_distributions
 
 FUNDS_ADDED = "Funds Added"
@@ -29,6 +30,7 @@ FROZEN_FIELDS = ("funding_transaction", "period_start", "period_end", "annual_re
 
 class InvestmentTransaction(Document):
 	def validate(self):
+		ensure_system_currency(self)
 		before = self.get_doc_before_save()
 		if before and before.transaction_type != self.transaction_type:
 			frappe.throw(_("The transaction type cannot change."))

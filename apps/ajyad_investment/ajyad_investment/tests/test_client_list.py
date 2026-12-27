@@ -3,6 +3,7 @@
 import frappe
 from frappe.tests import IntegrationTestCase
 
+from ajyad_investment.currency import get_system_currency
 from ajyad_investment.tests.utils import client, company_client, make_person, make_product
 
 
@@ -59,35 +60,35 @@ class TestClientCountry(IntegrationTestCase):
 
 
 class TestTotalCommitment(IntegrationTestCase):
-	def test_totals_active_subscriptions_per_currency(self):
-		product = make_product("Dummy List Fund A", currency="USD")
-		bhd = make_product("Dummy List Fund BHD", currency="BHD")
+	def test_totals_active_subscriptions(self):
+		product = make_product("Dummy List Fund A")
+		other = make_product("Dummy List Fund A2")
 		deal = client("Individual", [make_person("Dummy List Investor A")]).insert()
 		self.assertFalse(columns(deal.name)[1])
 		subscribe(deal.name, product, 1_000_000)
 		subscribe(deal.name, product, 250_000)
-		subscribe(deal.name, bhd, 50_000)
+		subscribe(deal.name, other, 50_000)
 		subscribe(deal.name, product, 999, status="Fully Exited")
-		self.assertEqual(columns(deal.name)[1], "BHD 50,000.00; USD 1,250,000.00")
+		self.assertEqual(columns(deal.name)[1], f"{get_system_currency()} 1,300,000.00")
 
 	def test_status_change_and_delete_update_the_total(self):
-		product = make_product("Dummy List Fund B", currency="USD")
+		product = make_product("Dummy List Fund B")
 		deal = client("Individual", [make_person("Dummy List Investor B")]).insert()
 		first = subscribe(deal.name, product, 100_000)
 		second = subscribe(deal.name, product, 200_000)
 		first.status = "Matured"
 		first.save()
-		self.assertEqual(columns(deal.name)[1], "USD 200,000.00")
+		self.assertEqual(columns(deal.name)[1], f"{get_system_currency()} 200,000.00")
 		second.delete()
 		self.assertFalse(columns(deal.name)[1])
 
 	def test_saving_the_client_keeps_the_total(self):
-		product = make_product("Dummy List Fund C", currency="USD")
+		product = make_product("Dummy List Fund C")
 		deal = client("Individual", [make_person("Dummy List Investor C")]).insert()
 		subscribe(deal.name, product, 75_000)
 		deal.reload()
 		deal.save()
-		self.assertEqual(columns(deal.name)[1], "USD 75,000.00")
+		self.assertEqual(columns(deal.name)[1], f"{get_system_currency()} 75,000.00")
 
 
 class TestDefaultListColumns(IntegrationTestCase):

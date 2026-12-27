@@ -106,7 +106,7 @@ class TestRelatedRecords(IntegrationTestCase):
 		from ajyad_investment.client_summary import client_summary
 
 		deal, person = company_client("Records A")
-		product = make_product("Dummy Records Fund", currency="USD")
+		product = make_product("Dummy Records Fund")
 		frappe.get_doc(
 			{
 				"doctype": "Client Subscription",

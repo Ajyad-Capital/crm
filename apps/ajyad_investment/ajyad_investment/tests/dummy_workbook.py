@@ -10,6 +10,7 @@ import os
 from openpyxl import Workbook
 from openpyxl.utils import column_index_from_string
 
+from ajyad_investment.currency import get_system_currency
 from ajyad_investment.importer import config
 from ajyad_investment.tests.utils import dummy_iban
 
@@ -20,6 +21,7 @@ CIFS = ("80001", "80002", "80003", "80004")
 
 def rows():
 	d = datetime.date
+	currency = get_system_currency()
 	return {
 		config.CLIENT_MASTER: [
 			{"A": 80001, "B": "Individual", "C": "Dummy Import Person A", "D": MANAGER, "F": "Active", "G": d(2024, 1, 15), "I": "Email", "K": "Quarterly", "L": "Referral"},
@@ -56,16 +58,16 @@ def rows():
 			{"A": "80004", "B": "Director", "C": "Dummy Import Trustee I"},
 		],
 		config.BANKS: [
-			{"A": "80001", "B": "Dummy Bank", "C": "Bahrain", "D": "Dummy Import Person A", "E": " " + dummy_iban("00000000080001"), "F": " DUMYBHBM ", "G": "USD", "H": "Yes", "I": "No"},
-			{"A": "80003", "B": "Dummy Bank", "C": "Bahrain", "D": "Dummy Import Company D", "E": dummy_iban("00000000080003"), "F": "DUMYBHBM", "G": "BHD", "H": "Yes", "I": "Yes", "J": "Call-back", "K": d(2025, 3, 1), "L": MANAGER},
+			{"A": "80001", "B": "Dummy Bank", "C": "Bahrain", "D": "Dummy Import Person A", "E": " " + dummy_iban("00000000080001"), "F": " DUMYBHBM ", "G": currency, "H": "Yes", "I": "No"},
+			{"A": "80003", "B": "Dummy Bank", "C": "Bahrain", "D": "Dummy Import Company D", "E": dummy_iban("00000000080003"), "F": "DUMYBHBM", "G": f" {currency.lower()} ", "H": "Yes", "I": "Yes", "J": "Call-back", "K": d(2025, 3, 1), "L": MANAGER},
 		],
 		config.KYC: [
 			{"A": "80001", "B": "Low", "C": "Dummy phase 2 note", "K": "Completed", "L": "Completed", "M": "Pending"},
 			{"A": "80003", "B": "Medium", "L": "Completed"},
 		],
 		config.INVESTMENTS: [
-			{"A": "80001", "B": PRODUCT, "C": "Real Estate", "D": 100000, "F": "USD", "G": d(2026, 4, 1), "H": "Yes", "N": "Active"},
-			{"A": "80003", "B": PRODUCT, "D": "250,000", "F": "USD", "G": d(2026, 4, 15), "N": "Active", "O": d(2029, 12, 31)},
+			{"A": "80001", "B": PRODUCT, "C": "Real Estate", "D": 100000, "F": currency, "G": d(2026, 4, 1), "H": "Yes", "N": "Active"},
+			{"A": "80003", "B": PRODUCT, "D": "250,000", "F": currency, "G": d(2026, 4, 15), "N": "Active", "O": d(2029, 12, 31)},
 		],
 		config.CHECKLIST: [
 			{"A": "80001", "B": "Completed", "C": "Completed", "D": "Pending", "I": "Completed", "K": "Completed", "G": d(2020, 1, 1), "T": "Dummy/Folder/A"},

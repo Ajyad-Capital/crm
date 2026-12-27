@@ -5,6 +5,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt
 
+from ajyad_investment.currency import ensure_system_currency
 from ajyad_investment.distributions import transaction_total
 
 
@@ -23,6 +24,7 @@ class ClientSubscription(Document):
 		return transaction_total(self.name, "Distribution") if not self.is_new() else 0
 
 	def validate(self):
+		ensure_system_currency(self)
 		if not frappe.db.get_value("CRM Deal", self.client, "client_type"):
 			frappe.throw(_("Subscriptions belong to clients; this deal has no client type."))
 		if flt(self.commitment_amount) <= 0:

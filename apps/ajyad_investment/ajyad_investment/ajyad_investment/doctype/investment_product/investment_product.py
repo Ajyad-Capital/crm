@@ -5,9 +5,12 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import cint, flt, getdate, today
 
+from ajyad_investment.currency import ensure_system_currency
+
 
 class InvestmentProduct(Document):
 	def validate(self):
+		ensure_system_currency(self)
 		if cint(self.day_count_basis) <= 0:
 			frappe.throw(_("Day count basis must be a positive number of days."))
 		if flt(self.annual_return_percent) < 0:

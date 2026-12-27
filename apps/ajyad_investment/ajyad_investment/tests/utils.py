@@ -2,6 +2,13 @@
 
 import frappe
 
+from ajyad_investment.currency import get_system_currency
+
+
+def other_currency():
+	"""A currency that is not the system currency, for tests that expect a refusal."""
+	return "EUR" if get_system_currency() != "EUR" else "GBP"
+
 
 def make_contact(name="Dummy Person A", **kw):
 	return frappe.get_doc({"doctype": "Contact", "first_name": name, **kw}).insert()
@@ -52,7 +59,6 @@ def bank_account(iban, **kw):
 		"account_holder_name": "Dummy Holder",
 		"iban": iban,
 		"swift_code": "DUMYBHBM",
-		"account_currency": "USD",
 		**kw,
 	}
 
@@ -92,7 +98,6 @@ def make_product(name="Dummy Fund", rate=10, basis=360, **kw):
 				"doctype": "Investment Product",
 				"product_name": name,
 				"asset_class": "Real Estate",
-				"currency": "USD",
 				"annual_return_percent": rate,
 				"day_count_basis": basis,
 				**kw,

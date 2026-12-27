@@ -898,6 +898,7 @@
   "name": "CRM Deal-swift_code"
  },
  {
+  "description": "The system currency, set in System Settings.",
   "doctype": "Custom Field",
   "dt": "CRM Deal",
   "fieldname": "account_currency",
@@ -905,11 +906,11 @@
   "insert_after": "swift_code",
   "is_system_generated": 0,
   "label": "Account Currency",
-  "mandatory_depends_on": "eval:doc.client_type && (doc.bank_name || doc.iban || doc.swift_code || doc.account_holder_name)",
-  "modified": "2026-12-23 10:00:00.000000",
+  "modified": "2026-12-27 10:00:00.000000",
   "module": "Ajyad Investment",
   "name": "CRM Deal-account_currency",
-  "options": "Currency"
+  "options": "Currency",
+  "read_only": 1
  },
  {
   "default": "No",

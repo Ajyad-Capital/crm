@@ -66,11 +66,12 @@
    "fieldtype": "Column Break"
   },
   {
+   "description": "The system currency, set in System Settings.",
    "fieldname": "currency",
    "fieldtype": "Link",
    "label": "Currency",
    "options": "Currency",
-   "reqd": 1
+   "read_only": 1
   },
   {
    "fieldname": "annual_return_percent",
@@ -142,7 +143,7 @@
  "index_web_pages_for_search": 0,
  "links": [],
  "make_attachments_public": 0,
- "modified": "2026-12-23 10:00:00.000000",
+ "modified": "2026-12-27 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Ajyad Investment",
  "name": "Investment Product",

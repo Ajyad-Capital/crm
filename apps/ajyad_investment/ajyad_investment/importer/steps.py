@@ -16,6 +16,7 @@ import frappe
 from frappe.utils import cint, getdate, today, validate_email_address
 
 from ajyad_investment.client_rules import COMPANY_TYPES, PERSON_TYPES
+from ajyad_investment.currency import get_system_currency
 from ajyad_investment.iban import normalize_iban
 from ajyad_investment.importer import config
 from ajyad_investment.importer.workbook import (
@@ -111,7 +112,7 @@ class Importer:
 		self.clients: dict[str, Client] = {}
 		self.by_name: dict[str, list[Client]] = {}
 		self.countries = {norm(c): c for c in frappe.get_all("Country", pluck="name")}
-		self.currencies = {norm(c): c for c in frappe.get_all("Currency", pluck="name")}
+		self.system_currency = get_system_currency()
 		self.sensitive = self._sensitive_values()
 
 	# ---- helpers -------------------------------------------------------------------------
@@ -140,11 +141,12 @@ class Importer:
 		return name
 
 	def currency(self, row, column):
+		"""Only the system currency is accepted (spec 5); a blank cell means the system currency."""
 		text = row.get(column)
-		if text and norm(text) not in self.currencies:
-			row.error(column, "is not a known currency code")
+		if text and norm(text) != norm(self.system_currency):
+			row.error(column, f"is not {self.system_currency}, the system currency")
 			return None
-		return self.currencies.get(norm(text)) if text else None
+		return self.system_currency if text else None
 
 	def user(self, row, column):
 		text = row.get(column)
@@ -279,9 +281,9 @@ class Importer:
 			asset_class = row.get("C")
 			if asset_class and norm(asset_class) != norm(saved.asset_class):
 				row.error("C", "asset class differs from the product's")
-			currency = self.currency(row, "F")
-			if currency and currency != saved.currency:
-				row.error("F", "currency differs from the product's")
+			self.currency(row, "F")
+			if saved.currency != self.system_currency:
+				row.error("B", f"the product is not in {self.system_currency}, the system currency")
 
 	# ---- 4. Contacts (Individual Details) ---------------------------------------------
 

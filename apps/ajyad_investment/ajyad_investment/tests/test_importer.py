@@ -7,10 +7,11 @@ import tempfile
 import frappe
 from frappe.tests import IntegrationTestCase
 
+from ajyad_investment.currency import get_system_currency
 from ajyad_investment.importer import ImportFailed, run
 from ajyad_investment.tests import dummy_workbook
 from ajyad_investment.tests.dummy_workbook import CIFS, PRODUCT
-from ajyad_investment.tests.utils import dummy_iban
+from ajyad_investment.tests.utils import dummy_iban, other_currency
 
 COUNTED = ["CRM Deal", "Contact", "CRM Organization", "Related Party", "Client Document", "Client Subscription", "Investment Transaction", "Address"]
 
@@ -27,8 +28,12 @@ class TestImporter(IntegrationTestCase):
 		cls.created_product = not frappe.db.exists("Investment Product", PRODUCT)
 		if cls.created_product:
 			frappe.get_doc(
-				{"doctype": "Investment Product", "product_name": PRODUCT, "asset_class": "Real Estate", "currency": "USD", "annual_return_percent": 10, "day_count_basis": 360}
+				{"doctype": "Investment Product", "product_name": PRODUCT, "asset_class": "Real Estate", "annual_return_percent": 10, "day_count_basis": 360}
 			).insert()
+			frappe.db.commit()
+		elif frappe.db.get_value("Investment Product", PRODUCT, "currency") != get_system_currency():
+			# Left by an earlier run, before the site's currency changed.
+			frappe.db.set_value("Investment Product", PRODUCT, "currency", get_system_currency())
 			frappe.db.commit()
 
 	@classmethod
@@ -70,12 +75,12 @@ class TestImporter(IntegrationTestCase):
 		self.assertEqual((person.client_type, person.client_name, person.deal_owner, person.status), ("Individual", "Dummy Import Person A", "Administrator", "Active"))
 		self.assertEqual((person.risk_rating, person.document_folder, person.investing_on_own_behalf), ("Low", "Dummy/Folder/A", "No"))
 		self.assertEqual(person.client_country, "Bahrain")
-		self.assertEqual(person.total_commitment, "USD 100,000.00")
+		self.assertEqual(person.total_commitment, f"{get_system_currency()} 100,000.00")
 		self.assertEqual(
 			(person.bank_name, person.bank_country, person.account_holder_name, person.swift_code),
 			("Dummy Bank", "Bahrain", "Dummy Import Person A", "DUMYBHBM"),
 		)
-		self.assertEqual((person.account_currency, person.primary_account, person.bank_verified), ("USD", "Yes", "No"))
+		self.assertEqual((person.account_currency, person.primary_account, person.bank_verified), (get_system_currency(), "Yes", "No"))
 		contact = frappe.get_doc("Contact", person.contacts[0].contact)
 		self.assertEqual(contact.first_name, "Dummy Import Person A")  # no guessed split
 		self.assertEqual([p.phone for p in contact.phone_nos], ["+97330000001", "+97330000002"])  # code not doubled
@@ -150,6 +155,25 @@ class TestImporter(IntegrationTestCase):
 		self.assertIn("column V (Email)", errors)
 		for value in ("Dummy Unknown Manager", "BAD", "not-an-email", "Dummy Import", "DUMYBHBM", "Dummy Road"):
 			self.assertNotIn(value, errors)
+
+	def test_only_the_system_currency_is_accepted(self):
+		def wrong_currency(rows):
+			rows["Bank Details"][0]["G"] = other_currency()
+			rows["Investments"][1]["F"] = other_currency()
+
+		result = run(**self.files(wrong_currency))
+		errors = "\n".join(result["errors"])
+		message = f"is not {get_system_currency()}, the system currency"
+		self.assertIn(f"tab 'Bank Details', row 7, column G (Currency): {message}", errors)
+		self.assertIn(f"tab 'Investments', row 8, column F (Currency): {message}", errors)
+
+	def test_a_product_in_another_currency_is_an_error(self):
+		frappe.db.set_value("Investment Product", PRODUCT, "currency", other_currency())
+		try:
+			errors = "\n".join(run(**self.files())["errors"])
+		finally:
+			frappe.db.set_value("Investment Product", PRODUCT, "currency", get_system_currency())
+		self.assertIn(f"column B (Product): the product is not in {get_system_currency()}, the system currency", errors)
 
 	def test_a_second_bank_account_for_a_client_is_an_error(self):
 		def two_accounts(rows):
