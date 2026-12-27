@@ -124,7 +124,7 @@ Principles:
 | document_folder | Data | Location of scanned files |
 | client_remarks | Small Text | |
 
-**Bank account (fields on the Client, section "Bank Account"):** **[DECIDED, owner, after phase 6 review]** One account per client, entered as a form like the Client section. bank_name, bank_country (Link Country), account_holder_name, iban, swift_code ("SWIFT / BIC Code"), account_currency (Link Currency), primary_account (Yes/No), bank_verified ("Is Verified", Yes/No). Optional, always shown in the third column: verification_method (text), verification_date (Date), verified_by (Link User). The account is optional; once any detail is entered, bank name, country, holder name, IBAN, SWIFT / BIC and currency are required. The Client Bank Account and Client Bank DocTypes were removed.
+**Bank account (fields on the Client, section "Bank Account"):** **[DECIDED, owner, after phase 6 review]** One account per client, entered as a form like the Client section. bank_name, bank_country (Link Country), account_holder_name, iban, swift_code ("SWIFT / BIC Code"), account_currency (Link Currency), primary_account (Yes/No), bank_verified ("Is Verified", Yes/No). Optional, always shown in the third column: verification_method (text), verification_date (Date), verified_by (Link User). The account is optional; once any detail is entered, bank name, country, holder name, IBAN and SWIFT / BIC are required. account_currency is read-only and always the system currency (section 5). The Client Bank Account and Client Bank DocTypes were removed.
 
 ### 3.2 Prospect (CRM Lead)
 
@@ -232,7 +232,7 @@ Ship these as fixtures:
 
 ### 3.7 Investment Product
 
-product_name* (unique), issuer, underlying_asset, asset_class* (Select: Private Equity, Real Estate, Private Debt), currency* (Link Currency), annual_return_percent* (Percent), day_count_basis* (Int, default 360 **[ASSUMED]**), distribution_frequency (Select: Monthly, Quarterly, Semi-annual, Annual; default Quarterly), closing_date (Date), maturity_date (Date), status (Select: Open, Closed, Matured).
+product_name* (unique), issuer, underlying_asset, asset_class* (Select: Private Equity, Real Estate, Private Debt), currency (Link Currency, read-only: always the system currency, section 5), annual_return_percent* (Percent), day_count_basis* (Int, default 360 **[ASSUMED]**), distribution_frequency (Select: Monthly, Quarterly, Semi-annual, Annual; default Quarterly), closing_date (Date), maturity_date (Date), status (Select: Open, Closed, Matured).
 
 Example: SOWA, Real Estate, USD, 10% a year, distributed quarterly.
 
@@ -240,7 +240,7 @@ NAV history (owner's request): child table nav_history (Product NAV: nav_date* D
 
 ### 3.8 Client Subscription
 
-client*, product*, commitment_amount* (Currency), currency (fetched from product), units (Float), subscription_date*, agreement_signed (Check), status* (Select: Active, Partially Exited, Fully Exited, Matured), exit_date, remarks.
+client*, product*, commitment_amount* (Currency), currency (fetched from product, so the system currency), units (Float), subscription_date*, agreement_signed (Check), status* (Select: Active, Partially Exited, Fully Exited, Matured), exit_date, remarks.
 
 Show as calculated values, not stored fields: funds received, balance still to be paid, distributions to date.
 
@@ -328,6 +328,7 @@ The standard "Convert to Deal" dialog and bulk action call the same function. Re
 - The SWIFT / BIC code is cleaned (spaces removed, upper case) and must be 8 or 11 characters.
 - The verification details are optional **[DECIDED, owner]**.
 - A warning, not an error, when the IBAN's country differs from the account's country.
+- The account currency is the system currency, filled in on save; any other is refused (section 5).
 
 ### 4.7 Documents
 
@@ -345,6 +346,7 @@ The standard "Convert to Deal" dialog and bulk action call the same function. Re
 - Submitted Funds Added transactions cannot total more than the commitment.
 - A submitted transaction cannot be edited. Correct it by cancelling and amending.
 - Users cannot type in Distribution transactions by hand. They are generated as described in section 6.
+- **One currency for the whole system.** **[DECIDED, owner]** Every amount is stored in the currency picked in Frappe's setup wizard (System Settings → Currency; USD for Ajyad). Products, subscriptions, transactions and the client's bank account all use it: the server fills a blank currency with it and refuses any other. Amounts are never converted. Change System Settings → Currency only before any investment record exists; records in the old currency can no longer be saved. **[ASSUMED]** USD when System Settings → Currency is blank. The code is in `ajyad_investment/currency.py`.
 
 ---
 
@@ -395,7 +397,7 @@ Date tests:
 - **Labels:** show Leads as Prospects and Deals as Clients everywhere a user looks. **[DECIDED]** Use translations or property setters, not DocType renames.
 - **One client list for all client types.** **[DECIDED]** Columns: CIF, client name, client type, status, country, relationship manager, client since, total commitment. Filters: type, status, manager.
   - Country is the primary contact's nationality, or the organization's country of incorporation.
-  - Total commitment counts Active subscriptions. Show one total per currency.
+  - Total commitment counts Active subscriptions, in the system currency (section 5).
   - Respect user permissions. If the query uses SQL, check access explicitly.
 - **Client page:** details, contacts or organization, related parties, bank accounts, documents, subscriptions, transactions. Each opens the linked record.
 - **Prospect page:** same layout without CIF, bank accounts, risk, related parties, subscriptions and transactions, plus "Convert to Client".
@@ -505,7 +507,7 @@ In every data tab, row 4 holds the headers, row 5 the hints, row 6 an example ro
 | B, C, F | bank_name, country, swift_code |
 | D | account_holder_name. Warn if it differs from the client name; if blank, use the client name and warn |
 | (rows) | One row per client. A second row for the same client stops the import |
-| E, G, H, I | iban, currency, is_primary (Yes/No), is_verified (Yes/No) |
+| E, G, H, I | iban, currency (must be the system currency; blank means the system currency), is_primary (Yes/No), is_verified (Yes/No) |
 | J, K, L | verification_method, verification_date, verified_by |
 | M | Skip (calculated) |
 
@@ -523,7 +525,7 @@ In every data tab, row 4 holds the headers, row 5 the hints, row 6 an example ro
 | Columns | Target |
 | --- | --- |
 | A, B, C | client, product, asset_class |
-| D, E, F, G, H | commitment_amount, units, currency, subscription_date, agreement_signed |
+| D, E, F, G, H | commitment_amount, units, currency (must be the system currency, and so must the product), subscription_date, agreement_signed |
 | I, J | Skip. Distributions come from the transactions file |
 | K, L, M | Skip. Empty in the source |
 | N, O, P | status, maturity or exit date, remarks |
@@ -625,3 +627,4 @@ Build the default, and make each one easy to change.
 | 10 | Which documents are required for signatories, directors and UBOs? | Show as a warning until Compliance confirms |
 | 11 | Who may see restricted fields, ID numbers and IBANs? | System Manager and Compliance |
 | 12 | Can a company be a shareholder of a corporate client? | Not supported; people only |
+| 13 | Must the client's bank account be in the system currency too, even when the real account is in another currency? | Yes, as the owner asked that every record use the one currency. If a client's real account is in BHD, the CRM cannot record that |

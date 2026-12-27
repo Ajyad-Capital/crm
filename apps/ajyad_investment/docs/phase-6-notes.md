@@ -107,3 +107,20 @@ It creates four demo products, 28 clients (12 Individual, 4 Joint, 7 Corporate, 
 2 Endowment) with contacts, organizations, signatories, documents, bank accounts, subscriptions
 and deposits, then quarterly distributions: Q1–Q4 2025 submitted, Q1 2026 left as drafts for the
 Review screen. `test_demo` checks the workbook still imports with no errors or warnings.
+
+## System currency (after phase 6)
+
+The owner asked that every amount use one currency: the one picked in Frappe's setup wizard
+(System Settings → Currency), USD for Ajyad. See spec section 5.
+
+- `ajyad_investment/currency.py` reads it (USD when blank, **[ASSUMED]**). Investment Product,
+  Client Subscription, Investment Transaction and the client's bank account fill a blank currency
+  with it and refuse any other. The product and bank account currency fields are read-only.
+- The import refuses a currency cell (Bank Details G, Investments F) that is not the system
+  currency, and a product saved in another currency. A blank bank currency means the system
+  currency.
+- The demo data uses the system currency for everything; the Bahrain Income Fund is no longer BHD.
+- Records saved in another currency before the change can no longer be saved; there is no
+  conversion. Set System Settings → Currency before creating products.
+- Tests use `get_system_currency()`, never a fixed code, so they pass whatever the site's currency.
+  `test_currency` covers each rule; with each rule removed in turn, a test fails.

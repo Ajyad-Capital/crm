@@ -20,11 +20,11 @@ What opens when you click a product in the Products list (`/crm/products/<produc
 
 | Name | What it is |
 | --- | --- |
-| **Side panel** | The product's name, status badge and asset class, then the **Product Details** section (asset class, status, currency, annual return, day count basis, distribution frequency, issuer, underlying asset, closing and maturity dates, **Latest NAV** and its date), editable in place except the NAV |
-| **Headline figures** | Three tiles above the tabs: **Subscribers** (clients with a subscription), **Total commitment** and **Funds received** (sums over every subscription, in the product's currency; hover for the exact amount) |
+| **Side panel** | The product's name, status badge and asset class, then the **Product Details** section (asset class, status, currency, annual return, day count basis, distribution frequency, issuer, underlying asset, closing and maturity dates, **Latest NAV** and its date), editable in place except the currency (always the **system currency**) and the NAV |
+| **Headline figures** | Three tiles above the tabs: **Subscribers** (clients with a subscription), **Total commitment** and **Funds received** (sums over every subscription, in the system currency; hover for the exact amount) |
 | **Page tabs** | **Clients Subscribed**, **NAV History** |
 | **Clients Subscribed tab** | The **subscribed clients list**: client, CIF, commitment, subscribed on, status, funds received, balance to pay, distributions. A search box and a status filter above it. Click a row to open the client |
-| **NAV** | Net asset value, one figure per product per month (month-end). Up to 4 decimals, in the product's currency. The newest one is the product's **Latest NAV**, also a column in the Products list |
+| **NAV** | Net asset value, one figure per product per month (month-end). Up to 4 decimals, in the system currency. The newest one is the product's **Latest NAV**, also a column in the Products list |
 | **NAV History tab** | Every monthly NAV, newest first: month, NAV date, NAV, and **Change** from the month before (green up, red down). Row menu → **Remove** |
 | **Add NAV** | Button on the NAV History tab; a popup with NAV Date (starts at last month's end) and NAV. Refused if that month already has a NAV, the date is in the future, or the NAV is not above zero |
 | **Distributions button** | Top right; opens the product in Desk to generate and review distributions |
@@ -42,7 +42,7 @@ What opens when you click a client in the Clients list.
 | **Data tab** | The client's details, in sections: |
 | — **Client section** | CIF, client type, client name, client since, owner, officer, account number, risk rating, country, total commitment, own-behalf, source of funds |
 | — **Preferences and records section** | Contact method, communication preference, statement frequency, document folder, remarks |
-| — **Bank Account section** | The client's one bank account, as a form in three columns: bank name, country, holder name, IBAN · SWIFT / BIC, currency, primary, verified · verification method, date, verified by |
+| — **Bank Account section** | The client's one bank account, as a form in three columns: bank name, country, holder name, IBAN · SWIFT / BIC, currency (the **system currency**, filled in on save), primary, verified · verification method, date, verified by |
 | — (CRM's **Details** section) | Hidden on the Data tab: organization, industry, website, territory, probability… The organization is still in the side panel |
 | — **Related Records panel** | The list of the client's documents, with links into Desk |
 | **Related Parties tab** | The people who sign on behalf of the client |
@@ -51,7 +51,7 @@ What opens when you click a client in the Clients list.
 | — **Add Related Party button** | Top right of the tab; opens the **Add Related Party form** |
 | — **Row menu** (⋯) | At the end of each row: **Make Sole / Make Joint**, **Remove** |
 | **Subscriptions tab** | The client's **subscriptions list**: product, commitment, subscribed on, status, funds received, balance to pay, distributions. Click a row to open the product; **Add Subscription** opens the **Add Subscription form** |
-| — **Add Subscription form** | A popup: Product, Commitment Amount, Units, Subscription Date, Status, Agreement Signed, Remarks. The client is filled in and the currency comes from the product |
+| — **Add Subscription form** | A popup: Product, Commitment Amount, Units, Subscription Date, Status, Agreement Signed, Remarks. The client is filled in and the currency is the system currency |
 | **Side panel** | The narrow column beside the page tabs. Its top line shows the client's **CIF** (click to copy); below are the client's contacts or organization and other details |
 
 ### Add Related Party form
@@ -102,4 +102,5 @@ What opens when you click a client in the Clients list.
 | **Phase** | One step of the spec's build order (0–6); each has notes in `docs/phase-N-notes.md` |
 | **Import** | Loading the client workbook (phase 6). You run it on the company server; I only use a dummy workbook |
 | **Dry run** | An import that checks everything and saves nothing |
+| **System currency** | The one currency every amount is stored in: System Settings → Currency in Desk, picked in Frappe's setup wizard (USD). Products, subscriptions, transactions, the bank account and the import all use it; any other is refused, and nothing is converted |
 | **Migrate** | Applying code changes to a site's database (`bench migrate`) |
