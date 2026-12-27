@@ -19,18 +19,19 @@ import frappe
 from openpyxl import Workbook
 from openpyxl.utils import column_index_from_string
 
+from ajyad_investment.currency import get_system_currency
 from ajyad_investment.importer import config
 
 MANAGER = "Dummy Relationship Manager"
 FIRST_CIF = 71001
 
-# name, asset class, currency, annual return %, day count basis, distribution frequency, status,
-# closing date, maturity date
+# name, asset class, annual return %, day count basis, distribution frequency, status, closing date,
+# maturity date. Every amount is in the system currency (spec 5).
 PRODUCTS = [
-	("Dummy Gulf Real Estate Fund I", "Real Estate", "USD", 8, 360, "Quarterly", "Open", "2024-06-30", "2029-06-30"),
-	("Dummy Private Credit Note II", "Private Debt", "USD", 9.5, 360, "Quarterly", "Open", "2025-03-31", "2028-03-31"),
-	("Dummy GCC Growth Equity III", "Private Equity", "USD", 12, 365, "Annual", "Closed", "2023-12-31", "2030-12-31"),
-	("Dummy Bahrain Income Fund", "Real Estate", "BHD", 7, 360, "Quarterly", "Open", "2024-12-31", "2031-12-31"),
+	("Dummy Gulf Real Estate Fund I", "Real Estate", 8, 360, "Quarterly", "Open", "2024-06-30", "2029-06-30"),
+	("Dummy Private Credit Note II", "Private Debt", 9.5, 360, "Quarterly", "Open", "2025-03-31", "2028-03-31"),
+	("Dummy GCC Growth Equity III", "Private Equity", 12, 365, "Annual", "Closed", "2023-12-31", "2030-12-31"),
+	("Dummy Bahrain Income Fund", "Real Estate", 7, 360, "Quarterly", "Open", "2024-12-31", "2031-12-31"),
 ]
 
 FIRST_NAMES = [
@@ -81,6 +82,7 @@ def rows(seed: int = 2026) -> tuple[dict, list]:
 	"""The workbook's rows by tab, and the deposits (transactions.csv lines)."""
 	rnd = random.Random(seed)
 	d = datetime.date
+	currency = get_system_currency()
 	tabs = {tab: [] for tab in config.HEADERS}
 	deposits = [["cif", "product", "credit_date", "amount", "bank_reference"]]
 	names = iter(rnd.sample([(f, l) for f in FIRST_NAMES for l in LAST_NAMES], 120))
@@ -209,7 +211,7 @@ def rows(seed: int = 2026) -> tuple[dict, list]:
 		verified = rnd.random() < 0.7
 		bank_row = {
 			"A": cif, "B": bank, "C": "Bahrain", "D": holder, "E": dummy_iban(int(cif)), "F": swift,
-			"G": rnd.choice(["USD", "USD", "BHD"]), "H": "Yes", "I": "Yes" if verified else "No",
+			"G": currency, "H": "Yes", "I": "Yes" if verified else "No",
 		}
 		if verified:
 			bank_row.update({"J": rnd.choice(["Call-back", "Bank confirmation letter"]),
@@ -224,7 +226,7 @@ def rows(seed: int = 2026) -> tuple[dict, list]:
 		if status == "Closed":
 			continue
 		for product in rnd.sample(PRODUCTS, rnd.choice([1, 1, 2])):
-			name, asset_class, currency = product[0], product[1], product[2]
+			name, asset_class = product[0], product[1]
 			commitment = rnd.choice([50, 75, 100, 150, 200, 250, 300, 500, 750, 1000, 1500]) * 1000
 			start = d(rnd.randint(2023, 2025), rnd.choice([1, 4, 7, 10]), rnd.randint(1, 20))
 			sub_status = rnd.choices(["Active", "Partially Exited", "Matured"], [88, 7, 5])[0]
@@ -274,7 +276,8 @@ def build(folder: str, seed: int = 2026) -> dict:
 
 
 def make_products():
-	for name, asset_class, currency, rate, basis, frequency, status, closing, maturity in PRODUCTS:
+	currency = get_system_currency()
+	for name, asset_class, rate, basis, frequency, status, closing, maturity in PRODUCTS:
 		if frappe.db.exists("Investment Product", name):
 			continue
 		frappe.get_doc({
