@@ -211,7 +211,7 @@ def rows(seed: int = 2026) -> tuple[dict, list]:
 		verified = rnd.random() < 0.7
 		bank_row = {
 			"A": cif, "B": bank, "C": "Bahrain", "D": holder, "E": dummy_iban(int(cif)), "F": swift,
-			"G": currency, "H": "Yes", "I": "Yes" if verified else "No",
+			"G": "BHD" if int(cif) % 3 == 0 else "USD", "H": "Yes", "I": "Yes" if verified else "No",
 		}
 		if verified:
 			bank_row.update({"J": rnd.choice(["Call-back", "Bank confirmation letter"]),
