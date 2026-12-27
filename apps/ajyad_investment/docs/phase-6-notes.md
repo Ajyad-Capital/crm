@@ -114,11 +114,13 @@ The owner asked that every amount use one currency: the one picked in Frappe's s
 (System Settings → Currency), USD for Ajyad. See spec section 5.
 
 - `ajyad_investment/currency.py` reads it (USD when blank, **[ASSUMED]**). Investment Product,
-  Client Subscription, Investment Transaction and the client's bank account fill a blank currency
-  with it and refuse any other. The product and bank account currency fields are read-only.
-- The import refuses a currency cell (Bank Details G, Investments F) that is not the system
-  currency, and a product saved in another currency. A blank bank currency means the system
-  currency.
+  Client Subscription and Investment Transaction fill a blank currency with it and refuse any
+  other. The product currency field is read-only.
+- The import refuses an Investments currency (column F) that is not the system currency, and a
+  product saved in another currency.
+- The client's bank account currency is not covered (owner's answer): it records which currency
+  the client's own account is in, any currency, and plays no part in a calculation. The import
+  accepts any known currency code for it (Bank Details G).
 - The demo data uses the system currency for everything; the Bahrain Income Fund is no longer BHD.
 - Records saved in another currency before the change can no longer be saved; there is no
   conversion. Set System Settings → Currency before creating products.

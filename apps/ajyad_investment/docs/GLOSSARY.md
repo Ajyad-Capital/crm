@@ -42,7 +42,7 @@ What opens when you click a client in the Clients list.
 | **Data tab** | The client's details, in sections: |
 | — **Client section** | CIF, client type, client name, client since, owner, officer, account number, risk rating, country, total commitment, own-behalf, source of funds |
 | — **Preferences and records section** | Contact method, communication preference, statement frequency, document folder, remarks |
-| — **Bank Account section** | The client's one bank account, as a form in three columns: bank name, country, holder name, IBAN · SWIFT / BIC, currency (the **system currency**, filled in on save), primary, verified · verification method, date, verified by |
+| — **Bank Account section** | The client's one bank account, as a form in three columns: bank name, country, holder name, IBAN · SWIFT / BIC, currency (the client's own account currency, any currency, information only), primary, verified · verification method, date, verified by |
 | — (CRM's **Details** section) | Hidden on the Data tab: organization, industry, website, territory, probability… The organization is still in the side panel |
 | — **Related Records panel** | The list of the client's documents, with links into Desk |
 | **Related Parties tab** | The people who sign on behalf of the client |
@@ -102,5 +102,5 @@ What opens when you click a client in the Clients list.
 | **Phase** | One step of the spec's build order (0–6); each has notes in `docs/phase-N-notes.md` |
 | **Import** | Loading the client workbook (phase 6). You run it on the company server; I only use a dummy workbook |
 | **Dry run** | An import that checks everything and saves nothing |
-| **System currency** | The one currency every amount is stored in: System Settings → Currency in Desk, picked in Frappe's setup wizard (USD). Products, subscriptions, transactions, the bank account and the import all use it; any other is refused, and nothing is converted |
+| **System currency** | The one currency every amount is stored in: System Settings → Currency in Desk, picked in Frappe's setup wizard (USD). Products, subscriptions, transactions, NAVs and imported investments use it; any other is refused, and nothing is converted. The bank account currency is separate: information only, any currency |
 | **Migrate** | Applying code changes to a site's database (`bench migrate`) |

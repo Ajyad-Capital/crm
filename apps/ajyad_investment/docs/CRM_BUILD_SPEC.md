@@ -124,7 +124,7 @@ Principles:
 | document_folder | Data | Location of scanned files |
 | client_remarks | Small Text | |
 
-**Bank account (fields on the Client, section "Bank Account"):** **[DECIDED, owner, after phase 6 review]** One account per client, entered as a form like the Client section. bank_name, bank_country (Link Country), account_holder_name, iban, swift_code ("SWIFT / BIC Code"), account_currency (Link Currency), primary_account (Yes/No), bank_verified ("Is Verified", Yes/No). Optional, always shown in the third column: verification_method (text), verification_date (Date), verified_by (Link User). The account is optional; once any detail is entered, bank name, country, holder name, IBAN and SWIFT / BIC are required. account_currency is read-only and always the system currency (section 5). The Client Bank Account and Client Bank DocTypes were removed.
+**Bank account (fields on the Client, section "Bank Account"):** **[DECIDED, owner, after phase 6 review]** One account per client, entered as a form like the Client section. bank_name, bank_country (Link Country), account_holder_name, iban, swift_code ("SWIFT / BIC Code"), account_currency (Link Currency), primary_account (Yes/No), bank_verified ("Is Verified", Yes/No). Optional, always shown in the third column: verification_method (text), verification_date (Date), verified_by (Link User). The account is optional; once any detail is entered, bank name, country, holder name, IBAN, SWIFT / BIC and currency are required. The account currency is information about the client's own account (any currency); amounts paid to and from the client are always in the system currency (section 5). The Client Bank Account and Client Bank DocTypes were removed.
 
 ### 3.2 Prospect (CRM Lead)
 
@@ -328,7 +328,7 @@ The standard "Convert to Deal" dialog and bulk action call the same function. Re
 - The SWIFT / BIC code is cleaned (spaces removed, upper case) and must be 8 or 11 characters.
 - The verification details are optional **[DECIDED, owner]**.
 - A warning, not an error, when the IBAN's country differs from the account's country.
-- The account currency is the system currency, filled in on save; any other is refused (section 5).
+- The account currency is information only and may be any currency **[DECIDED, owner]**. It plays no part in any calculation; money paid to or from the client is always in the system currency (section 5).
 
 ### 4.7 Documents
 
@@ -346,7 +346,7 @@ The standard "Convert to Deal" dialog and bulk action call the same function. Re
 - Submitted Funds Added transactions cannot total more than the commitment.
 - A submitted transaction cannot be edited. Correct it by cancelling and amending.
 - Users cannot type in Distribution transactions by hand. They are generated as described in section 6.
-- **One currency for the whole system.** **[DECIDED, owner]** Every amount is stored in the currency picked in Frappe's setup wizard (System Settings → Currency; USD for Ajyad). Products, subscriptions, transactions and the client's bank account all use it: the server fills a blank currency with it and refuses any other. Amounts are never converted. Change System Settings → Currency only before any investment record exists; records in the old currency can no longer be saved. **[ASSUMED]** USD when System Settings → Currency is blank. The code is in `ajyad_investment/currency.py`.
+- **One currency for the whole system.** **[DECIDED, owner]** Every amount is stored in the currency picked in Frappe's setup wizard (System Settings → Currency; USD for Ajyad). Products, subscriptions, transactions and NAVs use it: the server fills a blank currency with it and refuses any other. Amounts are never converted. Change System Settings → Currency only before any investment record exists; records in the old currency can no longer be saved. **[ASSUMED]** USD when System Settings → Currency is blank. The code is in `ajyad_investment/currency.py`.
 
 ---
 
@@ -507,7 +507,7 @@ In every data tab, row 4 holds the headers, row 5 the hints, row 6 an example ro
 | B, C, F | bank_name, country, swift_code |
 | D | account_holder_name. Warn if it differs from the client name; if blank, use the client name and warn |
 | (rows) | One row per client. A second row for the same client stops the import |
-| E, G, H, I | iban, currency (must be the system currency; blank means the system currency), is_primary (Yes/No), is_verified (Yes/No) |
+| E, G, H, I | iban, currency (any known currency code), is_primary (Yes/No), is_verified (Yes/No) |
 | J, K, L | verification_method, verification_date, verified_by |
 | M | Skip (calculated) |
 
@@ -627,4 +627,3 @@ Build the default, and make each one easy to change.
 | 10 | Which documents are required for signatories, directors and UBOs? | Show as a warning until Compliance confirms |
 | 11 | Who may see restricted fields, ID numbers and IBANs? | System Manager and Compliance |
 | 12 | Can a company be a shareholder of a corporate client? | Not supported; people only |
-| 13 | Must the client's bank account be in the system currency too, even when the real account is in another currency? | Yes, as the owner asked that every record use the one currency. If a client's real account is in BHD, the CRM cannot record that |
