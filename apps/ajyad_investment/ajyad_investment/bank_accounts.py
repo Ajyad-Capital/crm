@@ -2,8 +2,7 @@
 never show the IBAN.
 
 The account is optional, but once any of its details is entered, all the required ones are
-needed: bank name, country, account holder name, IBAN and SWIFT / BIC code. The account currency
-is always the system currency (spec 5), filled in here.
+needed: bank name, country, account holder name, IBAN, SWIFT / BIC code and account currency.
 """
 
 import re
@@ -12,7 +11,6 @@ import frappe
 from frappe import _
 
 from ajyad_investment.client_rules import throw_problems
-from ajyad_investment.currency import get_system_currency, wrong_currency_message
 from ajyad_investment.iban import is_valid_iban, normalize_iban
 
 # What marks an account as entered (country and currency may arrive filled from site defaults).
@@ -23,6 +21,7 @@ REQUIRED = {
 	"account_holder_name": "Account Holder Name",
 	"iban": "IBAN",
 	"swift_code": "SWIFT / BIC Code",
+	"account_currency": "Account Currency",
 }
 
 # 4-letter bank code, 2-letter country code, 2-character location, optional 3-character branch
@@ -50,10 +49,6 @@ def validate_bank_account(doc, method=None):
 		return
 
 	problems, label = [], _("Bank account")
-	if not doc.get("account_currency"):
-		doc.account_currency = get_system_currency()
-	elif doc.account_currency != get_system_currency():
-		problems.append(_("{0}: {1}").format(label, wrong_currency_message(doc.account_currency)))
 	missing = [_(name) for field, name in REQUIRED.items() if not doc.get(field)]
 	if missing:
 		problems.append(_("{0}: enter {1}.").format(label, ", ".join(missing)))

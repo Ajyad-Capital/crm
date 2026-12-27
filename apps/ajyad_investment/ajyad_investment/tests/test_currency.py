@@ -60,13 +60,8 @@ class TestSystemCurrency(IntegrationTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			deposit(subscription.name, 10_000, "2026-05-01")
 
-	def test_the_bank_account_currency_is_filled_with_the_system_currency(self):
-		doc = client("Individual", [make_person("Dummy Currency Person A")], **bank_account(dummy_iban("00000000000301")))
-		doc.account_currency = None
-		doc.insert()
-		self.assertEqual(doc.account_currency, get_system_currency())
-
-	def test_a_bank_account_in_another_currency_is_refused(self):
+	def test_the_bank_account_may_be_in_any_currency(self):
+		# Information about the client's own account, not an amount (spec 4.6).
 		fields = bank_account(dummy_iban("00000000000302"), account_currency=other_currency())
-		with self.assertRaises(frappe.ValidationError):
-			client("Individual", [make_person("Dummy Currency Person B")], **fields).insert()
+		doc = client("Individual", [make_person("Dummy Currency Person B")], **fields).insert()
+		self.assertEqual(doc.account_currency, other_currency())

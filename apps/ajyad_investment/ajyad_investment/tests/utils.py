@@ -59,6 +59,7 @@ def bank_account(iban, **kw):
 		"account_holder_name": "Dummy Holder",
 		"iban": iban,
 		"swift_code": "DUMYBHBM",
+		"account_currency": "USD",
 		**kw,
 	}
 

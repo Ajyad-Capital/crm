@@ -58,8 +58,8 @@ def rows():
 			{"A": "80004", "B": "Director", "C": "Dummy Import Trustee I"},
 		],
 		config.BANKS: [
-			{"A": "80001", "B": "Dummy Bank", "C": "Bahrain", "D": "Dummy Import Person A", "E": " " + dummy_iban("00000000080001"), "F": " DUMYBHBM ", "G": currency, "H": "Yes", "I": "No"},
-			{"A": "80003", "B": "Dummy Bank", "C": "Bahrain", "D": "Dummy Import Company D", "E": dummy_iban("00000000080003"), "F": "DUMYBHBM", "G": f" {currency.lower()} ", "H": "Yes", "I": "Yes", "J": "Call-back", "K": d(2025, 3, 1), "L": MANAGER},
+			{"A": "80001", "B": "Dummy Bank", "C": "Bahrain", "D": "Dummy Import Person A", "E": " " + dummy_iban("00000000080001"), "F": " DUMYBHBM ", "G": "USD", "H": "Yes", "I": "No"},
+			{"A": "80003", "B": "Dummy Bank", "C": "Bahrain", "D": "Dummy Import Company D", "E": dummy_iban("00000000080003"), "F": "DUMYBHBM", "G": "BHD", "H": "Yes", "I": "Yes", "J": "Call-back", "K": d(2025, 3, 1), "L": MANAGER},
 		],
 		config.KYC: [
 			{"A": "80001", "B": "Low", "C": "Dummy phase 2 note", "K": "Completed", "L": "Completed", "M": "Pending"},

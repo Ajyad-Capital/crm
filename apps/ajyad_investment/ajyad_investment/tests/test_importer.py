@@ -80,7 +80,7 @@ class TestImporter(IntegrationTestCase):
 			(person.bank_name, person.bank_country, person.account_holder_name, person.swift_code),
 			("Dummy Bank", "Bahrain", "Dummy Import Person A", "DUMYBHBM"),
 		)
-		self.assertEqual((person.account_currency, person.primary_account, person.bank_verified), (get_system_currency(), "Yes", "No"))
+		self.assertEqual((person.account_currency, person.primary_account, person.bank_verified), ("USD", "Yes", "No"))
 		contact = frappe.get_doc("Contact", person.contacts[0].contact)
 		self.assertEqual(contact.first_name, "Dummy Import Person A")  # no guessed split
 		self.assertEqual([p.phone for p in contact.phone_nos], ["+97330000001", "+97330000002"])  # code not doubled
@@ -156,16 +156,25 @@ class TestImporter(IntegrationTestCase):
 		for value in ("Dummy Unknown Manager", "BAD", "not-an-email", "Dummy Import", "DUMYBHBM", "Dummy Road"):
 			self.assertNotIn(value, errors)
 
-	def test_only_the_system_currency_is_accepted(self):
+	def test_only_the_system_currency_is_accepted_for_amounts(self):
 		def wrong_currency(rows):
-			rows["Bank Details"][0]["G"] = other_currency()
 			rows["Investments"][1]["F"] = other_currency()
 
-		result = run(**self.files(wrong_currency))
-		errors = "\n".join(result["errors"])
-		message = f"is not {get_system_currency()}, the system currency"
-		self.assertIn(f"tab 'Bank Details', row 7, column G (Currency): {message}", errors)
-		self.assertIn(f"tab 'Investments', row 8, column F (Currency): {message}", errors)
+		errors = "\n".join(run(**self.files(wrong_currency))["errors"])
+		self.assertIn(f"tab 'Investments', row 8, column F (Currency): is not {get_system_currency()}, the system currency", errors)
+
+	def test_the_bank_account_may_be_in_any_currency(self):
+		def other_bank_currency(rows):
+			rows["Bank Details"][0]["G"] = other_currency()
+
+		self.assertEqual(run(**self.files(other_bank_currency))["errors"], [])
+
+	def test_an_unknown_bank_currency_is_an_error(self):
+		def unknown(rows):
+			rows["Bank Details"][0]["G"] = "XQZ"
+
+		errors = "\n".join(run(**self.files(unknown))["errors"])
+		self.assertIn("tab 'Bank Details', row 7, column G (Currency): is not a known currency code", errors)
 
 	def test_a_product_in_another_currency_is_an_error(self):
 		frappe.db.set_value("Investment Product", PRODUCT, "currency", other_currency())

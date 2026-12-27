@@ -112,6 +112,7 @@ class Importer:
 		self.clients: dict[str, Client] = {}
 		self.by_name: dict[str, list[Client]] = {}
 		self.countries = {norm(c): c for c in frappe.get_all("Country", pluck="name")}
+		self.currencies = {norm(c): c for c in frappe.get_all("Currency", pluck="name")}
 		self.system_currency = get_system_currency()
 		self.sensitive = self._sensitive_values()
 
@@ -140,8 +141,16 @@ class Importer:
 			row.error(column, "is not a known country (add it to COUNTRY_ALIASES if it is another spelling)")
 		return name
 
+	def known_currency(self, row, column):
+		"""Any currency code: the bank account currency is information only (spec 4.6)."""
+		text = row.get(column)
+		if text and norm(text) not in self.currencies:
+			row.error(column, "is not a known currency code")
+			return None
+		return self.currencies.get(norm(text)) if text else None
+
 	def currency(self, row, column):
-		"""Only the system currency is accepted (spec 5); a blank cell means the system currency."""
+		"""Amounts: only the system currency is accepted (spec 5); a blank cell means the system currency."""
 		text = row.get(column)
 		if text and norm(text) != norm(self.system_currency):
 			row.error(column, f"is not {self.system_currency}, the system currency")
@@ -647,7 +656,7 @@ class Importer:
 				"account_holder_name": holder,
 				"iban": iban,
 				"swift_code": row.get("F"),
-				"account_currency": self.currency(row, "G"),
+				"account_currency": self.known_currency(row, "G"),
 				"primary_account": "Yes" if row.get("H", as_check) else "No",
 				"bank_verified": "Yes" if row.get("I", as_check) else "No",
 				"verification_method": row.get("J"),
